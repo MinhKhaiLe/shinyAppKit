@@ -1,0 +1,144 @@
+---
+title: "Enterprise Positioning"
+output:
+  html_document
+vignette: >
+  %\VignetteIndexEntry{Enterprise Positioning}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+# Enterprise Positioning
+
+ShinyAppKit is the enterprise framework layer for Shiny teams that need more
+than a project folder convention. It turns production readiness into generated,
+validated, and reviewable artifacts.
+
+The product claim is intentionally testable:
+
+* create an app with one command
+* validate readiness and release gates
+* benchmark against Golem and Rhino
+* produce release, operations, governance, and visual evidence
+* keep the generated app immediately runnable
+
+## The Short Claim
+
+For enterprise Shiny work, ShinyAppKit positions itself as:
+
+> the production framework around Shiny that connects app scaffolding,
+> governance, quality gates, operations, security, license decisions, workflow
+> contracts, and UX evidence into one repeatable lifecycle.
+
+This is different from saying that every generated app is finished. A generated
+app is a governed starting point with evidence hooks already in place.
+
+## Current Evidence Snapshot
+
+The current local repository evidence records:
+
+| Signal | Current Evidence |
+| --- | --- |
+| Enterprise readiness | `100`, `state_of_the_art_ready` |
+| Internal release candidate | `release_ready` for target version `2.0.0` |
+| Quality gates | `100`, passed |
+| Benchmark score | ShinyAppKit `100`, Rhino `70`, Golem `42` |
+| Benchmark gaps | `0` open ShinyAppKit gaps for the enterprise profile |
+| Showcase evidence | `governance/shinyappkit-showcase-evidence.yml` and `.md` |
+| Maintained demo app | `inst/examples/enterprise-demo`, `shinyappkit-demo.yml`, Readiness `100`, demo gates `100` |
+| Visual evidence | `release/visual/shinyappkit-visual-artifacts.yml` plus three PNG artifacts |
+| Browser capture readiness | Playwright config, visual spec, npm scripts, CI capture step, and `release/visual` artifact upload scaffolded |
+| License strategy | `governance/shinyappkit-license-strategy.yml` validates the internal license NOTE policy and blocks external distribution until legal approval |
+| Release candidate bundle | `governance/shinyappkit-release-candidate.yml` and `.md` aggregate final go/no-go checks for version `2.0.0` |
+| Documentation site | `docs/` rebuilt from the sandboxed offline pkgdown pipeline |
+| Package check | `R CMD check --no-manual`, only the internal license NOTE |
+
+The commands behind those signals are:
+
+```{r, eval = FALSE}
+validate_enterprise_readiness(".", quiet = TRUE)
+
+run_enterprise_quality_gates(
+  ".",
+  gates = c(
+    "parse",
+    "readiness",
+    "benchmark",
+    "frontend",
+    "feature_flags",
+    "operations_slo",
+    "performance_budget",
+    "dependency_inventory",
+    "data_governance",
+    "security_controls",
+    "license_strategy",
+    "workflow_contract",
+    "design_tokens",
+    "experience_contract",
+    "visual_review"
+  ),
+  quiet = TRUE
+)
+
+benchmark_enterprise_frameworks()
+
+validate_visual_review_artifacts(".")
+```
+
+## Why Not Just Golem Or Rhino?
+
+Golem and Rhino remain strong choices for disciplined Shiny application
+structure. ShinyAppKit is aimed at a broader enterprise surface:
+
+| Area | Golem/Rhino Baseline | ShinyAppKit Enterprise Position |
+| --- | --- | --- |
+| App scaffold | Project structure and Shiny conventions | One-command app plus enterprise stack and readiness report |
+| Maintained demo | Usually project-owned | Packaged enterprise demo app with manifest, routes, evidence, and CI artifact hook |
+| Governance | Mostly project-defined | Generated and validated governance artifacts |
+| Release gates | Mostly team-defined | `run_enterprise_quality_gates()` as structured CI evidence |
+| UX quality | Usually manual or project-specific | Design tokens, experience contracts, visual review, visual artifacts |
+| Browser evidence | Possible with external tooling | Playwright capture pipeline generated from the visual contract, with CI artifact upload |
+| Operations | Mostly application-specific | Operations SLOs, performance budgets, ops snapshot and panel |
+| Security/data/license/workflow | Project-specific | Security controls, data governance, license strategy, workflow contracts |
+| Positioning evidence | Narrative plus tests | Benchmark matrix, readiness score, release evidence, showcase evidence |
+
+The important distinction is not the number of helper functions. It is that
+ShinyAppKit treats enterprise readiness as a product surface that can be
+generated, reviewed, tested, and attached to releases.
+
+## Release Story
+
+A professional GitHub or release note should lead with the workflow, not the
+implementation details:
+
+1. Create the governed app.
+2. Run readiness and enterprise gates.
+3. Compare framework position against Golem and Rhino.
+4. Generate showcase or release evidence.
+5. Validate the packaged demo app.
+6. Build the release candidate bundle.
+7. Capture or publish visual evidence.
+8. Attach the evidence bundle to the PR or release.
+
+Example release wording:
+
+> ShinyAppKit 2.0 now provides a one-command enterprise Shiny app path with
+> readiness scoring, release gates, governance artifacts, visual-review
+> evidence, Playwright capture and CI artifact scaffolding, and a
+> benchmark-backed positioning matrix against Golem and Rhino.
+
+## What Remains Before External Launch
+
+The current claim is technically strong, but an external launch should still
+finish these items:
+
+* publish or attach the refreshed pkgdown site and reference pages
+* run the Playwright capture pipeline in CI and archive the uploaded
+  `release/visual` screenshots, manifest, and Playwright report
+* complete external license approval if the target audience changes from
+  internal use to public distribution
+* prepare a GitHub PR or release page with the candidate bundle attached
+
+This keeps the story credible: ShinyAppKit is already an enterprise framework
+candidate with local evidence, and the next work is launch hardening rather than
+basic framework parity.

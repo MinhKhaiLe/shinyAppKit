@@ -1,0 +1,284 @@
+---
+title: "Testing Strategy"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+vignette: >
+  %\VignetteIndexEntry{Testing Strategy}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## How to use this document
+
+This is a **testing playbook**.  
+Use it to:<ul>
+- decide *what* to test and *where*
+- create a consistent baseline for new modules
+- avoid slow, brittle tests that block development</ul>
+
+This document assumes you follow:<ul>
+- **Module Architecture**
+- **Do & Don’t by File**
+- **Workflow — How to Build a Module**</ul>
+
+---
+
+## The principle: test where failures are cheapest
+
+Every layer has a different cost profile:<ul>
+- **derive tests** are cheap and fast → test the most here
+- **server tests** validate orchestration → test critical flows
+- **UI tests** are expensive and brittle → keep them minimal</ul>
+
+A good strategy maximizes signal and minimizes maintenance effort.
+
+---
+
+## The testing pyramid (for shinyAppKit modules)
+
+```
+      UI / E2E (few)
+   Server integration
+Derive unit tests (many)
+```
+
+If your pyramid is upside down (lots of UI tests, few unit tests), the test suite will become slow and fragile.
+
+---
+
+## What to test at each layer
+
+### 1) `mod_*_derive` — unit tests (the main layer)
+
+**Goal:** prove correctness of decisions and models without Shiny.
+
+Test here:<ul>
+- model generation (choices, defaults, flags)
+- boundary handling (empty/no-data)
+- validation (expected errors)
+- deterministic behavior</ul>
+
+Do NOT test here:<ul>
+- UI update calls
+- reactive timing
+- session state</ul>
+
+**Why this layer matters**<ul>
+- fastest feedback loop
+- easiest to debug
+- highest coverage for lowest cost</ul>
+
+---
+
+### 2) `mod_*_server` — orchestration tests (`testServer()`)
+
+**Goal:** prove reactive wiring and API stability.
+
+Test here:<ul>
+- module initializes without errors with minimal fixture data
+- stable return contract (expected names and reactive types)
+- important input→state transitions
+- “no crash” behavior for key edge cases</ul>
+
+Do NOT test here:<ul>
+- full UI behavior pixel-by-pixel
+- deep business rules (should already be in derive tests)</ul>
+
+---
+
+### 3) UI smoke tests — only when necessary
+
+**Goal:** detect obvious rendering regressions.
+
+UI tests should be rare and intentional.  
+Test here:<ul>
+- module renders without JS errors
+- one or two representative snapshots
+- critical interaction flows (only if business-critical)</ul>
+
+Avoid:<ul>
+- lots of screenshots for every small state
+- brittle layout assertions
+- tests that fail due to minor styling changes</ul>
+
+---
+
+## The minimum test set for every module
+
+Every new module should start with this baseline.
+
+### A) Derive tests (required)
+- [ ] happy path model (typical input)
+- [ ] empty/no-data model
+- [ ] invalid input throws informative error
+- [ ] at least one edge case relevant to the domain
+
+### B) Server tests (required)
+- [ ] module initializes with minimal fixture data
+- [ ] return API names are stable
+- [ ] one key state transition works (`session$setInputs(...)`)
+
+### C) UI smoke tests (optional)
+- [ ] only if the module has high UI risk or frequent UI regressions
+
+---
+
+## Fixtures: how to create good test data
+
+Most bad Shiny tests fail because fixtures are unrealistic.
+
+A good fixture dataset is:<ul>
+- minimal (only required columns)
+- realistic (values represent real states)
+- explicit (clearly named)
+- stable (won’t change with minor refactors)</ul>
+
+### Recommended fixture pattern
+
+Create small helper functions in tests:
+
+```{r, eval=F}
+fixture_minimal_data <- function() {
+  data.frame(
+    id    = 1:3,
+    name  = c("A", "B", "C"),
+    value = c(1, 2, 3),
+    stringsAsFactors = FALSE
+  )
+}
+```
+Then reuse across tests.
+
+---
+
+## Derive testing patterns (high ROI)
+
+### 1) Model contract tests
+
+Test that the model has expected fields:
+
+```{r, eval=F}
+test_that("derive_choice_model returns expected structure", {
+  dt <- fixture_minimal_data()
+  m  <- derive_choice_model(dt, threshold = 2)
+
+  expect_true(is.list(m))
+  expect_named(m, c("choices", "selected"))
+})
+```
+
+### 2) Boundary behavior tests
+
+```{r, eval=F}
+test_that("derive_choice_model handles empty result", {
+  dt <- fixture_minimal_data()
+  m  <- derive_choice_model(dt, threshold = 999)
+
+  expect_equal(m$choices, character(0))
+  expect_true(is.null(m$selected))
+})
+```
+
+### 3) Validation tests
+
+```{r, eval=F}
+test_that("derive_choice_model validates inputs", {
+  expect_error(derive_choice_model("not a df", 2))
+  expect_error(derive_choice_model(fixture_minimal_data(), c(1, 2)))
+})
+```
+
+---
+
+## Server testing patterns (`testServer`)
+
+### 1) Initialization and API stability
+
+```{r, eval=F}
+test_that("module initializes and returns stable API", {
+  shiny::testServer(mod_example_server, args = list(data = shiny::reactive(fixture_minimal_data())), {
+    out <- session$getReturned()
+
+    expect_true(is.list(out))
+    expect_true("model" %in% names(out))
+    expect_true("choice" %in% names(out))
+  })
+})
+```
+
+### 2) Input-driven state changes
+
+Simulate user inputs:
+
+```{r, eval=F}
+test_that("threshold updates the derived model", {
+  shiny::testServer(mod_example_server, args = list(data = shiny::reactive(fixture_minimal_data())), {
+    session$setInputs(threshold = 2)
+    m1 <- model()
+
+    session$setInputs(threshold = 3)
+    m2 <- model()
+
+    expect_false(identical(m1$choices, m2$choices))
+  })
+})
+```
+
+---
+
+## What not to test (common traps)
+
+### Trap 1: Testing Shiny timing and internals
+
+If your test depends on reactive timing, it will be flaky.  
+**Fix:** test decisions in derive and validate outcomes in server with minimal transitions.
+
+### Trap 2: Screenshot explosion
+
+Too many UI snapshots makes the suite slow and fragile.  
+**Fix:** keep UI tests to a few smoke tests.
+
+### Trap 3: Testing implementation details
+
+If you test internal `rv_state` fields, refactors become painful.  
+**Fix:** test the public model and public API instead.
+
+---
+
+## A practical decision rule
+
+When you add a feature, decide like this:
+
+1. Can it be expressed as a deterministic decision?
+   → test in `derive`
+
+2. Does it change reactive wiring or module outputs?
+   → test in `server`
+
+3. Does it mainly affect rendering or layout?
+   → consider a UI smoke test
+
+---
+
+## Definition of Done (testing)
+
+A module is considered stable when:
+
+* [ ] derive layer covers core decisions and boundaries
+* [ ] server tests cover initialization and one key flow
+* [ ] tests run fast enough for daily use (seconds, not minutes)
+* [ ] failures are easy to interpret and locate
+
+---
+
+## If you remember one thing
+
+> **Most tests belong in `derive`.
+> Server tests protect orchestration.
+> UI tests are rare and intentional.**
+
+

@@ -1,0 +1,23 @@
+Binding: make_project_template
+Title: AIDI R Shiny Template!
+Icon: aidi_logo_red.png
+Subtitle: Create a new project template in RStudio.
+OpenFiles: README.md
+
+Parameter: title
+Widget: TextInput
+Label: App Title
+Default: MyShinyApp
+Position: left
+
+Parameter: desc
+Widget: TextInput
+Label: Description
+Default: A Shiny application built by using shinyAppKit framework.
+Position: left
+
+Parameter: renv
+Widget: CheckboxInput
+Label: renv
+Default: On
+Position: left

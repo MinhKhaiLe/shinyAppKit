@@ -1,0 +1,7 @@
+"key","en","de","context"
+"app.title","ShinyAppKit Enterprise Demo","ShinyAppKit Enterprise Demo","Application title"
+"app.subtitle","Modular Shiny application with quality gates, release evidence, and production UX defaults.","Modulare Shiny-Anwendung mit Quality Gates, Release Evidence und produktionsreifen UX-Standards.","Enterprise shell subtitle"
+"nav.overview","Overview","Uebersicht","Route title"
+"nav.operations","Operations","Betrieb","Route title"
+"status.production_ready","Production-ready","Produktionsbereit","Status badge"
+"action.refresh","Refresh","Aktualisieren","Primary action"

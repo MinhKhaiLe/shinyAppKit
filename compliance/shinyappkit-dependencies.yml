@@ -1,0 +1,229 @@
+schema_version: shinyappkit.dependencies.v1
+generated_at: '2026-06-03T09:24:06.320Z'
+project:
+  package: shinyAppKit
+  title: ShinyAppKit Enterprise Framework for Shiny
+  version: 2.0.0
+  license: Proprietary
+source:
+  description: DESCRIPTION
+  lockfile: renv.lock
+  lockfile_present: yes
+dependencies:
+- package: box
+  type: Imports
+  requirement: '>= 1.2.0'
+  installed_version: 1.2.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: bslib
+  type: Imports
+  requirement: '>= 0.6.0'
+  installed_version: 0.9.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: desc
+  type: Imports
+  requirement: '*'
+  installed_version: 1.4.3
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: dplyr
+  type: Imports
+  requirement: '>= 1.1.2'
+  installed_version: 1.1.4
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: fs
+  type: Imports
+  requirement: '>= 1.6.2'
+  installed_version: 1.6.6
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: glue
+  type: Imports
+  requirement: '>= 1.8.0'
+  installed_version: 1.8.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: jsonlite
+  type: Imports
+  requirement: '>= 1.7.2'
+  installed_version: 2.0.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: logger
+  type: Imports
+  requirement: '>= 0.2.2'
+  installed_version: 0.4.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: magrittr
+  type: Imports
+  requirement: '>= 2.0.1'
+  installed_version: 2.0.3
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: miniUI
+  type: Imports
+  requirement: '>= 0.1.1.1'
+  installed_version: 0.1.2
+  license: GPL-3
+  status: installed
+  source: installed package metadata
+- package: purrr
+  type: Imports
+  requirement: '>= 1.0.2'
+  installed_version: 1.0.4
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: renv
+  type: Imports
+  requirement: '>= 1.1.4'
+  installed_version: 1.1.4
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: rmarkdown
+  type: Imports
+  requirement: '>= 2.6'
+  installed_version: '2.29'
+  license: GPL-3
+  status: installed
+  source: installed package metadata
+- package: roxygen2
+  type: Imports
+  requirement: '>= 7.1.2'
+  installed_version: 7.3.2
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: rstudioapi
+  type: Imports
+  requirement: '>= 0.13'
+  installed_version: 0.17.1
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: shiny
+  type: Imports
+  requirement: '*'
+  installed_version: 1.10.0
+  license: GPL-3 | file LICENSE
+  status: installed
+  source: installed package metadata
+- package: shinyAce
+  type: Imports
+  requirement: '>= 0.4.4'
+  installed_version: 0.4.4
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: shinyjqui
+  type: Imports
+  requirement: '>= 0.4.1'
+  installed_version: 0.4.1
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: shinyjs
+  type: Imports
+  requirement: '>= 2.1.0'
+  installed_version: 2.1.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: stringr
+  type: Imports
+  requirement: '>= 1.4.0'
+  installed_version: 1.5.1
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: tibble
+  type: Imports
+  requirement: '>= 3.2.1'
+  installed_version: 3.2.1
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: usethis
+  type: Imports
+  requirement: '>= 3.1.0'
+  installed_version: 3.1.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: visNetwork
+  type: Imports
+  requirement: '>= 2.1.2'
+  installed_version: 2.1.2
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: xfun
+  type: Imports
+  requirement: '>= 0.20'
+  installed_version: '0.52'
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: yaml
+  type: Imports
+  requirement: '>= 2.2.1'
+  installed_version: 2.3.10
+  license: BSD_3_clause + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: DiagrammeR
+  type: Suggests
+  requirement: '*'
+  installed_version: 1.0.12
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: DT
+  type: Suggests
+  requirement: '*'
+  installed_version: '0.33'
+  license: GPL-3 | file LICENSE
+  status: installed
+  source: installed package metadata
+- package: pkgdown
+  type: Suggests
+  requirement: '>= 2.0.2'
+  installed_version: 2.1.3
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: pkgload
+  type: Suggests
+  requirement: '*'
+  installed_version: 1.4.0
+  license: GPL-3
+  status: installed
+  source: installed package metadata
+- package: testthat
+  type: Suggests
+  requirement: '>= 3.0.0'
+  installed_version: 3.3.2
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: withr
+  type: Suggests
+  requirement: '*'
+  installed_version: 3.0.2
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata

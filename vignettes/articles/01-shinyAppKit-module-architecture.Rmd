@@ -1,0 +1,269 @@
+---
+title: "shinyAppKit Module Architecture"
+output: html_document
+vignette: >
+  %\VignetteIndexEntry{shinyAppKit Module Architecture}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## How to read this document
+
+This is not a reference manual.  
+Read it once, top-down, to understand the **mental model**.  
+After that, individual sections can be used as a **checklist** when building or reviewing modules.
+
+---
+
+## Why this architecture exists
+
+Shiny applications rarely fail because of missing features.  
+They fail because **responsibilities blur over time**.  
+Typical symptoms:<ul>
+- logic slowly moves into observers
+- UI behavior depends on implicit state
+- debugging turns into trial-and-error
+- small changes cause unexpected regressions</ul>
+
+shinyAppKit addresses this with a single guiding principle:
+
+> **A Shiny module is a product with clear roles, contracts, and responsibilities.**
+
+Everything in this architecture follows from that statement.
+
+---
+
+## What you gain in practice
+
+If you follow this architecture, you gain very concrete benefits:<ul>
+- **Faster debugging**  
+  Bugs can be reproduced in isolation and located precisely.
+- **Safer changes**  
+  Logic is deterministic and testable without Shiny.
+- **Easier reviews**  
+  Each file answers a specific question.
+- **Team scalability**  
+  Modules look and behave the same across projects.
+- **Architectural stability**  
+  Templates and rules prevent slow structural decay.</ul>
+
+---
+
+## The core mental model
+
+A module consists of **five files**.  
+Each file has **exactly one responsibility**.
+
+```{css}
+mod_*_ui.R       → structure only
+mod_*_server.R   → orchestration only
+mod_*_derive.R   → decisions & models
+mod_*_apply.R    → UI side effects
+dev_*_app.R      → isolated development harness
+```
+
+The most important idea is this:
+<ul>
+> **`*_derive` decides.  
+> `*_apply` executes.  
+> `*_server` orchestrates.**</ul>
+
+Once this clicks, the rest becomes natural.
+
+---
+
+## The role of each file (intuitively)
+
+### UI — structure, not behavior
+
+`mod_*_ui.R` defines **what exists**, not **how it behaves**.  
+Think of it as *HTML with IDs*.  
+It contains:<ul>
+- layout
+- containers
+- inputs and outputs as placeholders</ul>
+
+It does **not** contain:<ul>
+- reactivity
+- data-dependent logic
+- decisions</ul>
+
+---
+
+### Server — orchestration, not decisions
+
+`mod_*_server.R` is the **traffic controller**.  
+It:<ul>
+- wires inputs to derived models
+- triggers UI updates
+- exposes a stable public API</ul>
+
+It does **not**:<ul>
+- contain business rules
+- perform complex transformations
+- build UI elements</ul>
+
+---
+
+### Derive — decisions made explicit
+
+`mod_*_derive.R` is where **thinking happens**.  
+It contains pure functions that:<ul>
+- take explicit inputs
+- return explicit models
+- have no side effects</ul>
+
+If a function can be unit-tested without Shiny, it belongs here.  
+This file answers the question:
+
+> *“Given this state, what should happen?”*
+
+---
+
+### Apply — effects, nothing else
+
+`mod_*_apply.R` translates decisions into **UI effects**.  
+It contains:<ul>
+- `update*()` calls
+- defensive guards
+- mapping from models to UI updates</ul>
+
+It does **not** decide *what* should happen — only *how* to apply it.
+
+---
+
+### Dev app — your safety net
+
+`dev_*_app.R` exists purely for development.
+
+It allows you to:
+
+- run the module in isolation
+- test edge cases
+- debug returned reactives
+- reproduce bugs quickly
+
+This file is optional for production — but essential for development.
+
+---
+
+## A minimal end-to-end example
+
+The following example shows the full flow: **derive → apply → server**.
+
+### Step 1: derive a model (pure logic)
+
+```{r, eval=F}
+derive_choice_model <- function(dt, threshold) {
+  stopifnot(is.data.frame(dt), length(threshold) == 1)
+
+
+  choices <- sort(unique(dt$name[dt$value >= threshold]))
+
+  list(
+    choices  = choices,
+    selected = if (length(choices)) choices[1] else NULL
+  )
+}
+```
+
+This function decides **what the UI should look like**.
+
+---
+
+### Step 2: apply the model (UI side effects)
+
+```{r, eval=F}
+apply_choice_model <- function(session, input_id, model) {
+  shiny::updateSelectInput(
+    session,
+    inputId  = input_id,
+    choices  = model$choices,
+    selected = model$selected
+  )
+}
+```
+
+This function performs **only effects**, no decisions.
+
+---
+
+### Step 3: orchestrate in the server
+
+```{r, eval=F}
+mod_example_server <- function(id, data) {
+  shiny::moduleServer(id, function(input, output, session) {
+
+    model <- shiny::reactive({
+      derive_choice_model(data(), input$threshold)
+    })
+
+    shiny::observeEvent(model(), {
+      apply_choice_model(session, "choice", model())
+    })
+
+    list(
+      model  = model,
+      choice = shiny::reactive(input$choice)
+    )
+  })
+}
+```
+
+The server connects decisions and effects.
+
+---
+
+## The module’s public API
+
+Every module server returns a **stable list of reactives**.  
+This list is the module’s contract with the outside world.  
+Rules:<ul>
+* names are stable
+* values are reactive or reactive-like
+* internal wiring remains private</ul>
+
+Typical entries:<ul>
+* scoped data
+* selected state
+* optional debug information
+</ul>
+---
+
+## How debugging works in this system
+
+When something breaks:<ul>
+1. Reproduce the issue in `dev_*_app.R`  
+2. Identify the category:
+   * decision bug → `*_derive`
+   * UI update bug → `*_apply`
+   * wiring bug → `server`
+3. Fix the smallest responsible unit
+4. Add a test if appropriate</ul>  
+Debugging becomes **location**, not exploration.
+
+---
+
+## How testing fits in
+
+The recommended order:<ul>
+1. **Derive unit tests**
+   Highest ROI, fastest feedback.
+2. **Server tests (`testServer`)**
+   Validate orchestration and API stability.
+3. **UI smoke tests**
+   Only where necessary.</ul>
+
+If you do only one thing:  
+**test `mod_*_derive` first.**
+
+---
+
+## If you remember one thing
+
+* `*_derive` decides
+* `*_apply` executes
+* `server` orchestrates
+* everything else is noise
+
+

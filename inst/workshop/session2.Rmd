@@ -1,0 +1,166 @@
+---
+title: "Session 2: Modulares Coding mit shinyAppKit"
+author: "Khai (MKLE)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  ioslides_presentation:
+    widescreen: true
+    incremental: true
+logo: "internal_logo.jpg"
+---
+
+## Überblick: shinyAppKit
+
+- ShinyAppKit ist ein R-Package, das ein **modulares Shiny-Template** bereitstellt.
+- **Ziel:** Schnelle Prototypen, leicht wartbare und skalierbare Apps.
+- **Use Cases:** Internal Dashboards, Reports, Datenanalyse-Apps mit vielen Modulen.
+
+
+
+## Herausforderungen klassischer Shiny-Apps
+
+- **Wachsende Komplexität:** Monolithische Shiny-Apps werden unübersichtlich.
+- **Namenskonflikte:** Gleiche Input/Output-IDs blockieren Modularität.
+- **Begrenzte Wiederverwendbarkeit:** Funktionen oft hart verdrahtet.
+
+
+# Unser Lösungsansatz mit shinyAppKit
+##
+shinyAppKit setzt direkt auf ein erprobtes Template: Bei Installation wählt der Anwender die Vorlage aus und erhält ohne weitere Scaffold-Schritte:
+
+- **Projektstruktur**
+  - `DESCRIPTION`, `global.R`, `ui.R` und `server.R` im Root
+  - Unterordner in `R/` für **layout/**, **data/**, **functions/** und **modules/**
+  - **Beispielmodul** `bugReportModule.R` im `modules/`-Verzeichnis
+  - **Assets** in `www/icon/` (Logos, Icons)
+
+- **Modularer Aufbau**
+  - **UI-Module** in `R/modules/` mit konsistentem Namespacing (`NS(id)`)
+  - **Server-Module** mit `moduleServer(id, ...)` zur Kapselung von Logik
+  - **box::use()** für präzisen Import und klare Abhängigkeiten
+- **Transparente Visualisierung**
+  - `map_dependency()` zeigt alle Module und ihre `box::use()`-Verknüpfungen als interaktives Netzwerk
+
+## Diese Kombination gewährleistet:
+    
+  1. **Schnelles Onboarding**: Struktur und Beispielcode sofort nutzbar
+  2. **Konsistente Architektur**: Klar definierte Pfade und Namensräume
+  3. **Einfache Wartung**: Modul- und Paketgrenzen sind eindeutig
+
+
+
+# Einrichtung neuer Projekte mit Template
+
+## 
+Wenn Anwender ein neues Projekt mit shinyAppKit starten, erzeugt das Template automatisch folgende Struktur:
+
+```
+MyShinyApp/                          # Hauptprojektverzeichnis
+├─ DESCRIPTION                       # R-Package-Metadaten (Name, Version, etc.)
+├─ global.R                          # Globale Einstellungen & Variablen
+├─ R/
+│  ├─ layout/
+│  │   ├─ aidi_dashboard_theme.R     # Custom Dashboard-Theme
+│  │   ├─ page1.R                    # UI-Definition für Seite 1
+│  │   └─ sidebar.R                  # Sidebar-Layout-Code
+│  ├─ data/                          # Datenlade- und Aufbereitungs-Skripte
+│  ├─ functions/                     # Wiederverwendbare Hilfsfunktionen
+│  └─ modules/                       # Shiny-Module
+│       └─ bugReportModule.R         # Beispiel-Modul für Bug-Reports
+├─ server.R                          # Haupt-Server-Logik (reaktive Ausdrücke & Observers)
+├─ ui.R                              # Haupt-UI-Definition
+└─ www/                              # Statische Assets (CSS, JS, Bilder)
+    └─ icon/                         # App-Icons
+        ├─ aidi_logo_red_circle.png
+        └─ ...
+```
+
+## Demo
+```r
+shinyAppKit::make_project_template("MyShinyApp", "Mein Projekt", "Beschreibung")
+```
+- Ergebnis: Struktur steht sofort bereit, inklusive `global.R`, Ordnerlayouts und Beispielmodul.
+
+
+
+# Abhängigkeits-Visualisierung
+##
+**Problem:** Wer nutzt welche Module?  
+**Demo:**
+```r
+library(shinyAppKit)
+map_dependency(app = FALSE)
+```
+- **Ergebnis:** Interaktive Karte aller `box::use()`-Verknüpfungen.  
+- **Vorteil:** Verstehen, Refactoring planen.
+
+
+
+# Kernmodule: UI & Server
+
+## Allgemein
+
+- UI-Module definieren Layout und Inputs/Outputs.  
+- Server-Module kapseln Logik und Reaktivität.
+
+## Beispielcode
+```r
+# R/hello_mod.R
+#' export
+mod_echo_ui <- function(id) {
+  ns <- NS(id)
+  fluidRow(
+    column(6, textInput(ns("txt"), "Eingabe:")),
+    column(6, textOutput(ns("out")))
+  )
+}
+
+#' export
+mod_echo_server <- function(id) {
+  moduleServer(id, function(input, output, session) {
+    output$out <- renderText(paste("Echo:", input$txt))
+  })
+}
+```
+## Import mit `box`
+```r
+box::use(
+  shiny[NS, moduleServer, textInput, textOutput, renderText],
+  hb = [R/hello_mod]
+)
+```
+
+
+# Hands-on: Dashboard-Modul
+##
+### Ziele:
+1. Eigenständiges Erstellen des Moduls `mod_dashboard.R` inklusive UI und Server  
+2. Sofortiges Ausprobieren und Debugging im Live-Editor
+
+### Ablauf:
+1. **UI-Funktion** definieren: `dashboard_ui(id)` mit `fluidRow`, `plotOutput`, `tableOutput`  
+2. **Server-Funktion** implementieren: `dashboard_server(id, data)` mit `moduleServer`, `renderPlot`, `renderTable`  
+3. **Integration** in `app.R`: Modul aufrufen mit `dashboard_ui("dash1")` & `dashboard_server("dash1", data_reactive)`  
+4. **Live-Test**: App starten und Interaktion prüfen  
+
+
+# Qualitätssicherung & Doku
+##
+### Testing:
+```r
+library(testthat)
+testServer(dashboard_server, args = list(id="t1", data=reactive(iris)))
+```  
+### Dokumentation:
+Roxygen2-Tags für Parameter, Return und @export.
+
+
+## Abschluss & Ausblick
+
+- **Vorteile:** Klar strukturierte Module, einfache Wartung, automatisierte Setups.  
+- **Hausaufgabe:** Erstelle ein eigenes Modul (z.B. Filter), teste es und dokumentiere mit Roxygen2.
+
+
+## Vielen Dank!
+
+- Session 3: Deployment & Best Practices folgt.

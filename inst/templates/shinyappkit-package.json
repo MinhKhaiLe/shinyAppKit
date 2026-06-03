@@ -1,0 +1,25 @@
+{
+  "name": "{{APP_NAME_LOWER}}",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass www/src/scss/main.scss:www/dist/app.css --style=compressed --no-source-map",
+    "build:js": "esbuild www/src/js/main.js --bundle --minify --outfile=www/dist/app.js",
+    "lint": "eslint www/src/js/**/*.js",
+    "format": "prettier --write www/src/**/*.{js,scss,css}",
+    "visual:install": "playwright install chromium",
+    "visual:capture": "playwright test --config=playwright.config.js",
+    "visual:report": "playwright show-report release/visual/playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@eslint/js": "^9.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "sass": "^1.75.0",
+    "yaml": "^2.4.0"
+  }
+}

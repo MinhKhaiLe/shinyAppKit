@@ -1,0 +1,75 @@
+/* ==========================================================================
+  Learning Path Sidebar – shared component
+========================================================================== */
+.lp-side{
+    background: #fff;
+      border: 1px solid rgba(0,0,0,0.10);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+  }
+
+.lp-side-title{
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.lp-side-group{ margin-top: 10px; }
+
+.lp-side-group-title{
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: rgba(17,24,39,0.60);
+  font-weight: 800;
+  margin: 10px 0 6px;
+}
+
+.lp-side-link{
+  display: block;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  color: #111827 !important;
+    border: 1px solid transparent;
+}
+
+.lp-side-link:hover{
+  background: rgba(169,0,61,0.06);
+  border-color: rgba(169,0,61,0.14);
+}
+
+.lp-side-link.is-active{
+  background: rgba(169,0,61,0.10);
+  border-color: rgba(169,0,61,0.18);
+}
+
+.lp-side-kicker{ font-weight: 800; display: block; }
+
+.lp-side-desc{
+  font-size: 0.9rem;
+  color: rgba(17,24,39,0.65);
+  display: block;
+  margin-top: 2px;
+}
+
+.lp-side-foot{
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: rgba(17,24,39,0.60);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding-top: 10px;
+}
+
+/* Optional: sticky only for certain pages */
+  body.lp-level-2 .lp-side{
+    position: sticky;
+    top: 90px;
+  }
+
+@media (max-width: 992px){
+  body.lp-level-2 .lp-side{
+    position: static;
+    margin-bottom: 16px;
+  }
+}

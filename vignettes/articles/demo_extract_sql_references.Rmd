@@ -1,0 +1,107 @@
+---
+title: "Demo: Extract SQL Table References"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+    theme: cerulean
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(shinyAppKit)
+```
+
+# Introduction
+
+This demo shows how to extract **referenced table names** from SQL scripts using the `extractSqlTableReferences()` function from the `shinyAppKit` package. 
+
+Three typical use cases are covered:
+
+1. Extract from a **SQL string**
+2. Extract from a **.sql file**
+3. Extract from a **folder containing multiple SQL files**
+
+This can help when auditing SQL scripts, analyzing dependencies, or documenting ETL processes.
+
+---
+
+# Example 1: Extract from a SQL String!
+
+```{r sql-string}
+# Define a SQL query as a string
+sql_string <- "
+-- Demo SQL query
+SELECT a.id, b.name
+FROM sales.orders a
+JOIN sales.customers b ON a.customer_id = b.id
+WHERE a.status = 'active'
+"
+
+# Extract table references and print in readable format
+extractSqlTableReferences(sqlScript = sql_string, output = "print")
+```
+
+---
+
+# Example 2: Extract from a SQL File
+
+```{r sql-file}
+# Save the SQL query to a temporary file
+tmp_sql_file <- tempfile(fileext = ".sql")
+writeLines(sql_string, tmp_sql_file)
+
+# Extract table references and return as a list
+result_list <- extractSqlTableReferences(sqlFilePath = tmp_sql_file, output = "list")
+print(result_list)
+
+# Clean up
+unlink(tmp_sql_file)
+```
+
+---
+
+# Example 3: Extract from a Directory of SQL Files
+
+```{r sql-dir}
+# Create temporary directory and populate it with two example SQL files
+tmp_sql_dir <- tempdir()
+file1 <- file.path(tmp_sql_dir, "query1.sql")
+file2 <- file.path(tmp_sql_dir, "query2.sql")
+
+writeLines(sql_string, file1)
+writeLines(gsub("customers", "products", sql_string), file2)  # Slight variation
+
+# Extract table references from all SQL files in the directory
+result_df <- extractSqlTableReferences(sqlDirectory = tmp_sql_dir, output = "table")
+print(result_df)
+```
+
+---
+
+# Summary
+
+| Use Case | Argument Used | Output Type | Typical Application |
+|----------|----------------|-------------|----------------------|
+| SQL string | `sqlScript =` | `"print"`, `"list"` | Quick checks, UI inputs |
+| SQL file   | `sqlFilePath =` | `"list"` or `"table"` | File-based workflows |
+| Folder of SQLs | `sqlDirectory =` | `"table"` | Batch processing, audits |
+
+---
+
+# Next Steps
+
+- Try using your own SQL files or directories.
+- For production usage, set `output = "table"` for best structure and integration.
+- Refer to `?extractSqlTableReferences` for additional parameters and options.
+
+> 💡 **Tip:** Use this function in combination with `dplyr::distinct()` or `tidyr::unnest()` to explore table usage across many files.
+
+---
+
+# Appendix: About `shinyAppKit`
+
+This function is part of the `shinyAppKit` package, which provides tools for SQL processing, data transformation, and more. Install it from your internal repository or load it directly in your R project.

@@ -1,0 +1,168 @@
+schema_version: shinyappkit.workflow.v1
+app: shinyAppKit
+intent:
+  scope: governed enterprise workflows that connect UI actions, permissions, data,
+    audit, and operations evidence
+  source_of_truth: route registry, action registry, data governance, security controls,
+    SLOs, and release evidence
+actors:
+  business_user:
+    label: Business user
+    role: viewer
+    responsibility: Review governed information and request approved outputs.
+  operator:
+    label: Operations user
+    role: operator
+    responsibility: Execute governed workflows and acknowledge operational exceptions.
+  maintainer:
+    label: Application maintainer
+    role: maintainer
+    responsibility: Maintain runbooks, releases, configuration, and workflow evidence.
+workflows:
+  decision_review:
+    label: Review decision dashboard
+    route: overview
+    action_id: go-overview
+    permission: app:view
+    actors:
+    - business_user
+    - operator
+    owner: Business Owner
+    trigger: User opens the control center to review current operational evidence.
+    data_sources: operational_metrics
+    audit_events:
+    - workflow_started
+    - data_access
+    - workflow_completed
+    criticality: high
+    success_outcome: User can assess readiness, status, and next action without support
+      escalation.
+    failure_outcome: User sees a blocked state with incident contact and evidence
+      link.
+    states:
+      ready:
+        label: Ready
+        user_message: Workflow can be started with visible owner, route, and permission
+          context.
+      running:
+        label: Running
+        user_message: Workflow is executing and preserves screen position plus audit
+          context.
+      blocked:
+        label: Blocked
+        user_message: Workflow is blocked with owner, escalation, and remediation
+          evidence.
+      completed:
+        label: Completed
+        user_message: Workflow completed and produced reviewable audit evidence.
+    slo:
+      target_minutes: 5.0
+      escalation: Escalate to workflow owner when target is exceeded.
+      evidence: workflow_duration_minutes metric and audit JSONL event trail
+  incident_triage:
+    label: Triage operations health
+    route: operations
+    action_id: go-operations
+    permission: ops:view
+    actors:
+    - operator
+    - maintainer
+    owner: Operations Owner
+    trigger: Quality gate, readiness, audit, or SLO signal requires investigation.
+    data_sources:
+    - operational_metrics
+    - runtime_audit_log
+    audit_events:
+    - workflow_started
+    - incident_acknowledge
+    - workflow_completed
+    criticality: regulated
+    success_outcome: Operator identifies failed gate, accountable owner, and remediation
+      evidence.
+    failure_outcome: Incident is escalated to maintainer with release evidence attached.
+    states:
+      ready:
+        label: Ready
+        user_message: Workflow can be started with visible owner, route, and permission
+          context.
+      running:
+        label: Running
+        user_message: Workflow is executing and preserves screen position plus audit
+          context.
+      blocked:
+        label: Blocked
+        user_message: Workflow is blocked with owner, escalation, and remediation
+          evidence.
+      completed:
+        label: Completed
+        user_message: Workflow completed and produced reviewable audit evidence.
+    slo:
+      target_minutes: 15.0
+      escalation: Escalate to workflow owner when target is exceeded.
+      evidence: workflow_duration_minutes metric and audit JSONL event trail
+  release_promotion:
+    label: Promote release evidence
+    route: operations
+    action_id: refresh-evidence
+    permission: release:review
+    actors: maintainer
+    owner: Release Owner
+    trigger: Release candidate is ready for quality or production promotion.
+    data_sources:
+    - release_evidence
+    - dependency_inventory
+    - visual_review
+    audit_events:
+    - workflow_started
+    - release_review
+    - workflow_completed
+    criticality: regulated
+    success_outcome: Release reviewer sees required gates, rollback policy, and evidence
+      status.
+    failure_outcome: Release is blocked with failed gate, owner, and remediation trail.
+    states:
+      ready:
+        label: Ready
+        user_message: Workflow can be started with visible owner, route, and permission
+          context.
+      running:
+        label: Running
+        user_message: Workflow is executing and preserves screen position plus audit
+          context.
+      blocked:
+        label: Blocked
+        user_message: Workflow is blocked with owner, escalation, and remediation
+          evidence.
+      completed:
+        label: Completed
+        user_message: Workflow completed and produced reviewable audit evidence.
+    slo:
+      target_minutes: 30.0
+      escalation: Escalate to workflow owner when target is exceeded.
+      evidence: workflow_duration_minutes metric and audit JSONL event trail
+approvals:
+  required_for:
+  - incident_triage
+  - release_promotion
+  approver_role: maintainer
+  segregation_of_duties: yes
+  evidence: Approval decision must be captured in release evidence or audit JSONL.
+rollback:
+  owner: Release Owner
+  trigger: Workflow failure affects release-blocking gate, regulated data, or operational
+    availability.
+  runbook: deploy/shinyappkit-deployment.yml rollback_policy plus ops/shinyappkit-slo.yml
+    rollback_runbook
+  communication: Notify business owner, operations owner, and security owner with
+    evidence link.
+  tested: yes
+observability:
+  metrics:
+  - workflow_duration_minutes
+  - workflow_success_rate
+  - workflow_blocked_count
+  audit_events:
+  - workflow_started
+  - workflow_completed
+  - workflow_failed
+  dashboard: shinyappkit_ops_panel()

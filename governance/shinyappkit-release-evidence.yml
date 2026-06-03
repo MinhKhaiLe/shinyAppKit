@@ -1,0 +1,1311 @@
+generated_at: 2026-06-03 11:24:14 +0200
+generator:
+  framework: ShinyAppKit
+  package: shinyAppKit
+  function_call: build_release_evidence()
+project:
+  root: D:/r_project/shinyAppKit
+  Package: shinyAppKit
+  Title: ShinyAppKit Enterprise Framework for Shiny
+  Version: 2.0.0
+  Description: Enterprise framework for building modular, observable, tested, and
+    production-ready Shiny applications with ShinyAppKit conventions.
+  License: Proprietary
+  URL: https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit
+  BugReports: ''
+  isProdRelease: 'TRUE'
+  BuildDate: 2026-06-03 11:21:25
+git:
+  available: yes
+  clean: no
+  branch: automation/enterprise-framework
+  commit: 2d10b191393b812fb70faa15122767f05b01487e
+  remote: git@git.example.invalid:pi_pkgs/shinyAppKit.git
+  status:
+  - ' M DESCRIPTION'
+  - ' M README.Rmd'
+  - ' M README.md'
+  - ' M compliance/shinyappkit-dependencies.yml'
+  - ' M deploy/shinyappkit-deployment.yml'
+  - ' M governance/shinyappkit-license-strategy.yml'
+  - ' M governance/shinyappkit-release-candidate.md'
+  - ' M governance/shinyappkit-release-candidate.yml'
+  - ' M governance/shinyappkit-release-evidence.md'
+  - ' M governance/shinyappkit-release-evidence.yml'
+  - ' M vignettes/articles/cheat_sheet.Rmd'
+  - ' M vignettes/articles/setup_short.Rmd'
+  - ?? automation.yml
+readiness:
+  profile: enterprise
+  score: 100.0
+  level: state_of_the_art_ready
+  checks:
+  - id: description
+    area: Architecture
+    label: DESCRIPTION has production metadata
+    passed: yes
+    weight: 8.0
+    evidence: DESCRIPTION
+    remediation: Create a complete DESCRIPTION with Package, Title, Version, and Description.
+  - id: dependency_policy
+    area: Architecture
+    label: Shiny, box, and bslib are explicit dependencies
+    passed: yes
+    weight: 7.0
+    evidence: shiny, box, bslib
+    remediation: 'Add explicit dependencies: '
+  - id: dependency_inventory
+    area: Governance
+    label: Dependency inventory captures supply-chain metadata
+    passed: yes
+    weight: 5.0
+    evidence: compliance/shinyappkit-dependencies.yml
+    remediation: Generate compliance/shinyappkit-dependencies.yml with build_dependency_inventory()
+      and validate it in CI.
+  - id: data_governance
+    area: Governance
+    label: Data governance register captures classification, access, retention, export,
+      and privacy controls
+    passed: yes
+    weight: 6.0
+    evidence: governance/shinyappkit-data-governance.yml
+    remediation: Generate governance/shinyappkit-data-governance.yml with use_data_governance()
+      and validate it in CI.
+  - id: security_controls
+    area: Governance
+    label: Security controls capture identity, roles, access, session, secrets, audit,
+      and review ownership
+    passed: yes
+    weight: 7.0
+    evidence: security/shinyappkit-security.yml
+    remediation: Generate security/shinyappkit-security.yml with use_security_controls()
+      and validate it in CI.
+  - id: license_strategy
+    area: Governance
+    label: License strategy captures distribution audience, obligations, and R CMD
+      check NOTE policy
+    passed: yes
+    weight: 5.0
+    evidence: governance/shinyappkit-license-strategy.yml
+    remediation: Generate governance/shinyappkit-license-strategy.yml with use_license_strategy()
+      and validate it in CI.
+  - id: workflow_contract
+    area: Governance
+    label: Workflow contract connects routes, actions, permissions, actors, data,
+      audit, SLOs, approvals, and rollback
+    passed: yes
+    weight: 7.0
+    evidence: governance/shinyappkit-workflows.yml
+    remediation: Generate governance/shinyappkit-workflows.yml with use_workflow_contract()
+      and validate it in CI.
+  - id: renv
+    area: Reproducibility
+    label: renv lockfile exists
+    passed: yes
+    weight: 8.0
+    evidence: renv.lock
+    remediation: Initialize and snapshot renv so production builds are reproducible.
+  - id: modularity
+    area: Architecture
+    label: Project uses modular code organization
+    passed: yes
+    weight: 10.0
+    evidence: box::use
+    remediation: Use box modules and R/modules or app/main.R to keep app code scalable.
+  - id: routing
+    area: Architecture
+    label: Route registry and deep-link navigation exist
+    passed: yes
+    weight: 6.0
+    evidence: router registry
+    remediation: Use shinyappkit_router() and shinyappkit_route() to define screens,
+      deep links, and permission metadata.
+  - id: module_contracts
+    area: Architecture
+    label: Modules expose explicit contracts
+    passed: yes
+    weight: 8.0
+    evidence: module contract markers
+    remediation: Generate modules with add_shiny_mod() or document return contracts
+      explicitly.
+  - id: config
+    area: Configuration
+    label: Environment-specific configuration exists
+    passed: yes
+    weight: 7.0
+    evidence: feature-flags.yml, enterprise_config.yml
+    remediation: Add config/shinyappkit.yml or config.yml with default, quality, and
+      production sections.
+  - id: tests
+    area: Quality
+    label: testthat runner and tests exist
+    passed: yes
+    weight: 10.0
+    evidence: 30 test files
+    remediation: Add tests/testthat.R and at least one tests/testthat/test-*.R file.
+  - id: e2e
+    area: Quality
+    label: E2E or browser-test hook exists
+    passed: yes
+    weight: 6.0
+    evidence: E2E hook
+    remediation: Add shinytest2, Cypress, or Playwright smoke tests for critical user
+      flows.
+  - id: ci
+    area: Automation
+    label: Continuous integration is configured
+    passed: yes
+    weight: 9.0
+    evidence: CI configuration
+    remediation: Generate a CI workflow with use_enterprise_stack(ci = 'github') or
+      add Jenkins/GitLab gates.
+  - id: deployment
+    area: Deployment
+    label: Deployment artifacts exist
+    passed: yes
+    weight: 8.0
+    evidence: Docker/compose artifacts
+    remediation: Add Dockerfile plus quality/productive deployment descriptors.
+  - id: deployment_manifest
+    area: Deployment
+    label: Deployment manifest captures promotion assumptions
+    passed: yes
+    weight: 7.0
+    evidence: deploy/shinyappkit-deployment.yml
+    remediation: Run build_deployment_manifest() and commit deploy/shinyappkit-deployment.yml.
+  - id: observability
+    area: Operations
+    label: Structured logging or telemetry hooks exist
+    passed: yes
+    weight: 7.0
+    evidence: logger/telemetry
+    remediation: Add logger-based session and event logging hooks.
+  - id: feature_flags
+    area: Governance
+    label: Feature flags and rollout controls exist
+    passed: yes
+    weight: 5.0
+    evidence: config/feature-flags.yml
+    remediation: Add config/feature-flags.yml with use_feature_flags() and gate risky
+      screens through shinyappkit_feature_enabled().
+  - id: operations_slo
+    area: Operations
+    label: SLO and incident runbooks exist
+    passed: yes
+    weight: 5.0
+    evidence: ops/shinyappkit-slo.yml
+    remediation: Add ops/shinyappkit-slo.yml with use_operations_slo() and validate
+      incident triage plus rollback runbooks.
+  - id: performance_budget
+    area: Operations
+    label: Performance budgets capture latency, capacity, load-test, and regression
+      policy
+    passed: yes
+    weight: 6.0
+    evidence: ops/shinyappkit-performance.yml
+    remediation: Generate ops/shinyappkit-performance.yml with use_performance_budget()
+      and validate it in CI.
+  - id: runtime_governance
+    area: Governance
+    label: Runtime policy and audit hooks exist
+    passed: yes
+    weight: 7.0
+    evidence: policy/audit hooks
+    remediation: Add runtime policy checks and JSONL audit events for production actions.
+  - id: linting
+    area: Quality
+    label: Lint or static analysis gate exists
+    passed: yes
+    weight: 5.0
+    evidence: lint gate
+    remediation: Add .lintr or a CI lint step for static analysis.
+  - id: frontend_pipeline
+    area: Frontend
+    label: JavaScript/Sass build pipeline exists
+    passed: yes
+    weight: 6.0
+    evidence: Node/esbuild/Sass pipeline
+    remediation: Add use_frontend_pipeline() to generate JS/Sass build, lint, and
+      dist assets.
+  - id: documentation
+    area: Enablement
+    label: Developer and user documentation exists
+    passed: yes
+    weight: 6.0
+    evidence: README/vignettes/docs
+    remediation: Add README, pkgdown, vignettes, and ADRs for delivery context.
+  - id: security
+    area: Governance
+    label: No obvious committed secrets in config files
+    passed: yes
+    weight: 7.0
+    evidence: no obvious config secrets
+    remediation: Move secrets to environment variables, keyring, vault, or deployment
+      secrets.
+  - id: internationalization
+    area: UX
+    label: Translation catalog and i18n hooks exist
+    passed: yes
+    weight: 5.0
+    evidence: i18n API usage
+    remediation: Add config/i18n.csv with use_i18n_catalog() and translate labels
+      through shinyappkit_i18n_translate().
+  - id: action_registry
+    area: UX
+    label: Action registry and command palette make governed workflows discoverable
+    passed: yes
+    weight: 6.0
+    evidence: action registry or command palette
+    remediation: Use shinyappkit_action(), shinyappkit_actions(), and shinyappkit_command_palette()
+      for discoverable governed workflows.
+  - id: design_tokens
+    area: UX
+    label: Design tokens capture color, typography, spacing, radius, states, and accessibility
+      constraints
+    passed: yes
+    weight: 5.0
+    evidence: ux/shinyappkit-design-tokens.yml
+    remediation: Generate ux/shinyappkit-design-tokens.yml with use_design_tokens()
+      and validate it in CI.
+  - id: experience_contract
+    area: UX
+    label: Experience contract captures users, workflows, accessibility, and states
+    passed: yes
+    weight: 5.0
+    evidence: ux/shinyappkit-experience.yml
+    remediation: Generate ux/shinyappkit-experience.yml with use_experience_contract()
+      and validate it in CI.
+  - id: visual_review
+    area: UX
+    label: Visual review contract captures responsive screenshots, layout assertions,
+      accessibility-visible behavior, and regression policy
+    passed: yes
+    weight: 6.0
+    evidence: ux/shinyappkit-visual-review.yml
+    remediation: Generate ux/shinyappkit-visual-review.yml with use_visual_review()
+      and validate it in CI.
+  - id: ux
+    area: UX
+    label: Accessible bslib-based UX foundation exists
+    passed: yes
+    weight: 6.0
+    evidence: theme/accessibility markers
+    remediation: Use shinyappkit_theme() and accessible controls as the default UI
+      foundation.
+benchmark:
+  profile: enterprise
+  score:
+  - framework: golem
+    score: 42
+  - framework: rhino
+    score: 70
+  - framework: shinyappkit
+    score: 100
+  gaps: []
+  matrix:
+  - id: project_scaffold
+    area: Bootstrap
+    capability: One-command app/project creation
+    weight: 8.0
+    golem: 3.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: create_golem() and RStudio template
+    rhino_note: rhino::init() app bootstrap
+    shinyappkit_note: create_shinyappkit_app() with enterprise stack
+  - id: package_structure
+    area: Architecture
+    capability: Production app as package or package-like product
+    weight: 7.0
+    golem: 3.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: package-first Shiny application model
+    rhino_note: application framework with package-like engineering conventions
+    shinyappkit_note: DESCRIPTION-first app plus package tooling
+  - id: box_modules
+    area: Architecture
+    capability: Box/Shiny module architecture
+    weight: 8.0
+    golem: 1.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: Shiny modules; box is not the central convention
+    rhino_note: Box modules are a core architecture convention
+    shinyappkit_note: box::use scaffolding and module contracts
+  - id: module_contracts
+    area: Architecture
+    capability: Explicit module interface contracts
+    weight: 8.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: module tests available, contracts are project-defined
+    rhino_note: strong module structure; explicit return contracts are project-defined
+    shinyappkit_note: Contract.marker and generated contract tests
+  - id: routing
+    area: Architecture
+    capability: Route registry and deep-link navigation
+    weight: 6.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: navbar and routing patterns are project-defined
+    rhino_note: application structure supports routing, but route metadata is project-defined
+    shinyappkit_note: shinyappkit_router(), route registry, hash navigation, and permission
+      metadata
+  - id: renv
+    area: Reproducibility
+    capability: Dependency lockfile workflow
+    weight: 8.0
+    golem: 2.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: renv deployment helpers
+    rhino_note: renv configuration is a documented core area
+    shinyappkit_note: readiness gate and generator support
+  - id: ci
+    area: Automation
+    capability: CI quality gates
+    weight: 8.0
+    golem: 2.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: CI helpers and dev scripts
+    rhino_note: GitHub Actions automation out of the box
+    shinyappkit_note: generated GitHub Actions readiness/test/lint/check gates
+  - id: unit_tests
+    area: Quality
+    capability: Unit and module tests
+    weight: 8.0
+    golem: 2.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: recommended tests and module test helpers
+    rhino_note: testthat workflow through rhino::test_r()
+    shinyappkit_note: testthat bootstrap plus contract-oriented test generation
+  - id: e2e
+    area: Quality
+    capability: Browser/E2E tests
+    weight: 7.0
+    golem: 1.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: possible with external shinytest2 setup
+    rhino_note: Cypress E2E workflow and shinytest2 guidance
+    shinyappkit_note: generated shinytest2 smoke hook plus readiness gate
+  - id: linting
+    area: Quality
+    capability: Static analysis and linting
+    weight: 6.0
+    golem: 1.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: style guidance and package checks
+    rhino_note: R, Sass, and JavaScript lint commands
+    shinyappkit_note: .lintr, CI lint gate, readiness gate
+  - id: deployment
+    area: Deployment
+    capability: Deployment artifacts and Docker path
+    weight: 8.0
+    golem: 3.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: deployment script and Docker helpers
+    rhino_note: deployment guidance and app run parameters
+    shinyappkit_note: Dockerfile, quality/productive templates, deployment manifest,
+      healthcheck and rollback evidence
+  - id: configuration
+    area: Operations
+    capability: Environment configuration
+    weight: 7.0
+    golem: 3.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: golem configuration workflow
+    rhino_note: rhino.yml and config management guidance
+    shinyappkit_note: config helpers, generated config, readiness gate
+  - id: observability
+    area: Operations
+    capability: Logging, monitoring, and runtime evidence
+    weight: 7.0
+    golem: 1.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: project-defined logging
+    rhino_note: logging and monitoring are named quality capabilities
+    shinyappkit_note: logger dependency, JSONL audit events, runtime policy hooks,
+      operations snapshot/panel, observability template, readiness gate
+  - id: operations_slo
+    area: Operations
+    capability: Service-level objectives and incident runbooks
+    weight: 5.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: operational runbooks are project-defined
+    rhino_note: monitoring guidance exists; SLO/runbook artifacts are project-defined
+    shinyappkit_note: use_operations_slo(), validate_operations_slo(), objectives,
+      support ownership, incident triage, and rollback runbooks
+  - id: performance_budget
+    area: Operations
+    capability: Performance budgets and capacity policy
+    weight: 6.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: performance and load testing are project-defined
+    rhino_note: quality automation exists; performance budget artifacts are project-defined
+    shinyappkit_note: use_performance_budget(), validate_performance_budget(), latency,
+      startup, memory, concurrency, load-test evidence, and regression policy
+  - id: feature_flags
+    area: Governance
+    capability: Feature flags and controlled rollout metadata
+    weight: 5.0
+    golem: 1.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: rollout controls are app-defined
+    rhino_note: rollout controls can be built from config, but are app-defined
+    shinyappkit_note: use_feature_flags(), validate_feature_flags(), environment/role
+      gates, and deterministic rollout percentage
+  - id: dependency_inventory
+    area: Governance
+    capability: Dependency inventory and supply-chain evidence
+    weight: 5.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: dependency metadata is available through package tooling but no first-class
+      app inventory
+    rhino_note: renv and dependency hygiene are documented; inventory artifacts are
+      project-defined
+    shinyappkit_note: build_dependency_inventory(), validate_dependency_inventory(),
+      CI gate, release evidence, installed version and license metadata
+  - id: data_governance
+    area: Governance
+    capability: Data classification, retention, export, and privacy register
+    weight: 6.0
+    golem: 0.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: data governance is project-defined
+    rhino_note: architecture and config can support governance, but register artifacts
+      are project-defined
+    shinyappkit_note: use_data_governance(), validate_data_governance(), data classifications,
+      owners, access roles, retention, export review, privacy review, and CI gate
+  - id: security_controls
+    area: Governance
+    capability: Security controls, identity, RBAC, sessions, secrets, and audit baseline
+    weight: 7.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: secret and access-control governance are project-defined
+    rhino_note: configuration and architecture can support security controls, but
+      baseline artifacts are project-defined
+    shinyappkit_note: use_security_controls(), validate_security_controls(), identity
+      provider, role catalog, session hardening, secret handling, audit requirements,
+      and review ownership
+  - id: workflow_contract
+    area: Governance
+    capability: Governed workflow contracts across routes, actions, permissions, data,
+      audit, and rollback
+    weight: 7.0
+    golem: 0.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: workflow governance is project-defined
+    rhino_note: application architecture can support workflows, but workflow contracts
+      are project-defined
+    shinyappkit_note: use_workflow_contract(), validate_workflow_contract(), actors,
+      route/action links, permissions, data sources, audit events, workflow SLOs,
+      approvals, and rollback policy
+  - id: js_sass
+    area: Frontend
+    capability: JavaScript/Sass build pipeline
+    weight: 5.0
+    golem: 2.0
+    rhino: 3.0
+    shinyappkit: 3.0
+    golem_note: JS/CSS/Sass helpers
+    rhino_note: Node.js tooling with Sass and ES6 support
+    shinyappkit_note: use_frontend_pipeline() generates esbuild, Sass, ESLint, Prettier,
+      source and dist assets
+  - id: ux_system
+    area: UX
+    capability: Opinionated enterprise UX foundation
+    weight: 7.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: UI structure is app-defined
+    rhino_note: UI quality guidance and bslib/shiny.fluent guides
+    shinyappkit_note: shinyappkit_theme(), screen shell, action bars, status badges,
+      metric grid, density and accessibility defaults
+  - id: action_registry
+    area: UX
+    capability: Action registry and searchable command palette
+    weight: 6.0
+    golem: 0.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: app commands and palettes are project-defined
+    rhino_note: frontend architecture can support command surfaces, but registry and
+      palette are project-defined
+    shinyappkit_note: shinyappkit_action(), shinyappkit_actions(), shinyappkit_command_palette(),
+      route/input actions, permissions, search, and Shiny event hooks
+  - id: design_tokens
+    area: UX
+    capability: Machine-readable design tokens and UI governance
+    weight: 6.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: theme and UI styling are project-defined
+    rhino_note: Sass and UI guidance exist; token governance artifacts are project-defined
+    shinyappkit_note: use_design_tokens(), validate_design_tokens(), WCAG contrast,
+      component sizing, radius, typography, and interaction-state tokens
+  - id: experience_contract
+    area: UX
+    capability: Machine-readable UX workflow and accessibility contract
+    weight: 6.0
+    golem: 0.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: UX workflow contracts are project-defined
+    rhino_note: UI quality guidance exists; machine-readable UX review artifacts are
+      project-defined
+    shinyappkit_note: use_experience_contract(), validate_experience_contract(), critical
+      workflows, states, accessibility, and usability signals
+  - id: visual_review
+    area: UX
+    capability: Visual review and screenshot regression evidence
+    weight: 6.0
+    golem: 0.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: visual review and screenshot evidence are project-defined
+    rhino_note: E2E tooling can support screenshots, but visual review contracts are
+      project-defined
+    shinyappkit_note: use_visual_review(), build_visual_review_artifacts(), use_visual_capture_pipeline(),
+      validate_visual_review_artifacts(), validate_visual_capture_pipeline(), responsive
+      viewports, browser screenshots, screenshot assertions, accessibility-visible
+      behavior, and visual regression policy
+  - id: internationalization
+    area: UX
+    capability: Translation catalog and locale-aware labels
+    weight: 5.0
+    golem: 1.0
+    rhino: 2.0
+    shinyappkit: 3.0
+    golem_note: possible through app-defined translation tooling
+    rhino_note: can be integrated through app architecture, but not a primary generated
+      artifact
+    shinyappkit_note: use_i18n_catalog(), shinyappkit_i18n_catalog(), and translate/fallback
+      helpers
+  - id: readiness_scoring
+    area: Governance
+    capability: Machine-readable production readiness scoring
+    weight: 9.0
+    golem: 0.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: package checks but no single readiness score
+    rhino_note: diagnostics exist; production readiness score is project-defined
+    shinyappkit_note: validate_enterprise_readiness()
+  - id: release_evidence
+    area: Governance
+    capability: ADR and release evidence trail
+    weight: 7.0
+    golem: 1.0
+    rhino: 1.0
+    shinyappkit: 3.0
+    golem_note: project documentation conventions
+    rhino_note: project documentation conventions
+    shinyappkit_note: build_release_evidence() generates ADR, readiness, benchmark,
+      Git, and quality-gate evidence
+  sources:
+  - framework: Rhino
+    url: https://appsilon.github.io/rhino/
+    evidence: Rhino documents clear code, quality, automation, Box modules, renv,
+      CI, config, Sass/JS, E2E, logging and monitoring.
+  - framework: golem
+    url: https://thinkr-open.github.io/golem/
+    evidence: golem documents production-grade Shiny apps from creation to deployment.
+  - framework: golem
+    url: https://thinkr-open.r-universe.dev/golem
+    evidence: golem exports deployment, Docker, renv, JS/CSS and recommended-test
+      helpers.
+  - framework: shinytest2
+    url: https://rstudio.github.io/shinytest2/articles/shinytest2.html
+    evidence: shinytest2 documents automated browser testing integrated with testthat.
+performance_budget:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/ops/shinyappkit-performance.yml
+  checks:
+  - id: file
+    label: Performance budget YAML exists
+    passed: yes
+    evidence: shinyappkit-performance.yml
+    remediation: Generate ops/shinyappkit-performance.yml with use_performance_budget().
+  - id: parse
+    label: Performance budget YAML is readable
+    passed: yes
+    evidence: shinyappkit.performance.v1
+    remediation: Fix ops/shinyappkit-performance.yml so it can be parsed.
+  - id: schema
+    label: Performance budget schema is current
+    passed: yes
+    evidence: shinyappkit.performance.v1
+    remediation: Use schema_version shinyappkit.performance.v1.
+  - id: targets
+    label: Latency, startup, memory, and concurrency targets are release-ready
+    passed: yes
+    evidence: interactive_latency_ms, startup_time_ms, memory_mb, concurrent_sessions
+    remediation: Define interactive_latency_ms p95 <= 2000, startup_time_ms p95 <=
+      5000, memory_mb, concurrent_sessions, and evidence fields.
+  - id: critical_flows
+    label: Critical flows have route, budget, steps, and evidence
+    passed: yes
+    evidence: overview_load, operations_health
+    remediation: Define at least two critical flows with route, budget_ms <= 5000,
+      steps, and evidence.
+  - id: load_test
+    label: Load-test tool, command, cadence, and artifact are defined
+    passed: yes
+    evidence: shinyloadtest or equivalent internal load harness / before_release
+    remediation: Define load_test.tool, command, cadence, and artifact.
+  - id: capacity
+    label: Capacity plan defines tier, session density, scale-out, and cache policy
+    passed: yes
+    evidence: 25 sessions/process
+    remediation: Define capacity.deployment_tier, max_sessions_per_process, scale_out_trigger,
+      and cache_policy.
+  - id: regression_policy
+    label: Regression policy blocks releases above tolerated degradation
+    passed: yes
+    evidence: threshold <= 10%
+    remediation: Define regression_policy.threshold_percent <= 10, block_release true,
+      and owner.
+  - id: observability
+    label: Runtime performance metrics and dashboard are defined
+    passed: yes
+    evidence: p95_latency_ms, session_count, memory_mb, error_rate
+    remediation: Define at least three observability.metrics and an observability.dashboard.
+dependency_inventory:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/compliance/shinyappkit-dependencies.yml
+  checks:
+  - id: file
+    label: Dependency inventory YAML exists
+    passed: yes
+    evidence: shinyappkit-dependencies.yml
+    remediation: Generate compliance/shinyappkit-dependencies.yml with build_dependency_inventory().
+  - id: parse
+    label: Dependency inventory YAML is readable
+    passed: yes
+    evidence: shinyappkit.dependencies.v1
+    remediation: Fix compliance/shinyappkit-dependencies.yml so it can be parsed.
+  - id: schema
+    label: Dependency inventory schema is current
+    passed: yes
+    evidence: shinyappkit.dependencies.v1
+    remediation: Use schema_version shinyappkit.dependencies.v1.
+  - id: project
+    label: Project package, version, and license are captured
+    passed: yes
+    evidence: shinyAppKit 2.0.0
+    remediation: Capture project package, version, and license in the dependency inventory.
+  - id: dependencies
+    label: Dependency entries are present
+    passed: yes
+    evidence: box, bslib, desc, dplyr, fs, glue, jsonlite, logger, magrittr, miniUI,
+      purrr, renv, rmarkdown, roxygen2, rstudioapi, shiny, shinyAce, shinyjqui, shinyjs,
+      stringr, tibble, usethis, visNetwork, xfun, yaml, DiagrammeR, DT, pkgdown, pkgload,
+      testthat, withr
+    remediation: Record DESCRIPTION dependencies with package, type, and version metadata.
+  - id: required_framework_deps
+    label: Shiny, box, and bslib dependencies are inventoried
+    passed: yes
+    evidence: shiny, box, bslib
+    remediation: Ensure shiny, box, and bslib are explicit dependencies and rebuild
+      the inventory.
+  - id: metadata
+    label: Dependency type and install status are captured
+    passed: yes
+    evidence: type/status metadata
+    remediation: Rebuild the inventory so each dependency includes type and status.
+data_governance:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/governance/shinyappkit-data-governance.yml
+  checks:
+  - id: file
+    label: Data governance YAML exists
+    passed: yes
+    evidence: shinyappkit-data-governance.yml
+    remediation: Generate governance/shinyappkit-data-governance.yml with use_data_governance().
+  - id: parse
+    label: Data governance YAML is readable
+    passed: yes
+    evidence: shinyappkit.data_governance.v1
+    remediation: Fix governance/shinyappkit-data-governance.yml so it can be parsed.
+  - id: schema
+    label: Data governance schema is current
+    passed: yes
+    evidence: shinyappkit.data_governance.v1
+    remediation: Use schema_version shinyappkit.data_governance.v1.
+  - id: classification_model
+    label: Classification model defines enterprise data levels
+    passed: yes
+    evidence: public, internal, confidential, restricted
+    remediation: Define classification_model with public, internal, confidential,
+      and restricted levels.
+  - id: data_sources
+    label: Data sources define owner, purpose, classification, access, retention,
+      and lineage
+    passed: yes
+    evidence: operational_metrics, user_context
+    remediation: Define at least one data source with label, owner, purpose, classification,
+      access_roles, retention, lineage, and pii.
+  - id: export_controls
+    label: Export controls are explicit and reviewed for sensitive classes
+    passed: yes
+    evidence: exports reviewed
+    remediation: Define export.allowed and export.review_required for each data source;
+      require review for restricted, personal, or sensitive data.
+  - id: controls
+    label: Masking, row-level access, secret handling, and audit events are defined
+    passed: yes
+    evidence: data_access, export_request, policy_denied
+    remediation: Define controls.masking, controls.row_level_access, controls.secret_handling,
+      and at least two controls.audit_events.
+  - id: privacy
+    label: Privacy owner, personal-data decision, DPI review, and cadence are defined
+    passed: yes
+    evidence: Data Protection Owner / required
+    remediation: Define privacy.personal_data, privacy.privacy_owner, privacy.dpi_review,
+      and privacy.review_cadence.
+security_controls:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/security/shinyappkit-security.yml
+  checks:
+  - id: file
+    label: Security controls YAML exists
+    passed: yes
+    evidence: shinyappkit-security.yml
+    remediation: Generate security/shinyappkit-security.yml with use_security_controls().
+  - id: parse
+    label: Security controls YAML is readable
+    passed: yes
+    evidence: shinyappkit.security.v1
+    remediation: Fix security/shinyappkit-security.yml so it can be parsed.
+  - id: schema
+    label: Security schema is current
+    passed: yes
+    evidence: shinyappkit.security.v1
+    remediation: Use schema_version shinyappkit.security.v1.
+  - id: identity_provider
+    label: Identity provider requires authenticated users, MFA, and role claims
+    passed: yes
+    evidence: enterprise_sso / Azure AD, Okta, Keycloak, or SAML/OIDC gateway
+    remediation: Define identity_provider with required authentication, MFA, provider,
+      type, and user_id/email/roles claims.
+  - id: roles
+    label: Role catalog defines least-privilege permissions and review ownership
+    passed: yes
+    evidence: viewer, operator, maintainer, admin
+    remediation: Define viewer, operator, maintainer, and admin roles with permissions,
+      descriptions, and review_owner.
+  - id: access_control
+    label: Access control is deny-by-default and tied to route permission metadata
+    passed: yes
+    evidence: viewer
+    remediation: Set access_control.default_role to a known role and enable deny_by_default,
+      least_privilege, production_requires_authentication, and route_permission_metadata.
+  - id: session
+    label: Session hardening defines timeouts, secure cookies, CSRF, and audit events
+    passed: yes
+    evidence: 30m idle / 8h absolute
+    remediation: Define session idle and absolute timeouts, secure_cookies, csrf_protection,
+      and at least two audit_session_events.
+  - id: secrets
+    label: Secret handling forbids committed values and defines rotation plus scanning
+    passed: yes
+    evidence: quarterly
+    remediation: 'Define secrets.storage, rotation_cadence, scanning, at least two
+      required_env entries, and committed_values_allowed: false.'
+  - id: audit
+    label: Audit trail defines required events, retention, and tamper-evidence handling
+    passed: yes
+    evidence: authorization_denied, data_access, export_request, admin_action
+    remediation: Define audit.path, retention, tamper_evidence, and at least three
+      required_events including authorization_denied.
+  - id: review
+    label: Security owner, review cadence, incident contact, and threat-model decision
+      are defined
+    passed: yes
+    evidence: Security Owner / required
+    remediation: Define review.owner, cadence, incident_contact, and threat_model
+      as required or completed.
+license_strategy:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/governance/shinyappkit-license-strategy.yml
+  checks:
+  - id: file
+    label: License strategy YAML exists
+    passed: yes
+    evidence: shinyappkit-license-strategy.yml
+    remediation: Generate governance/shinyappkit-license-strategy.yml with use_license_strategy().
+  - id: parse
+    label: License strategy YAML is readable
+    passed: yes
+    evidence: shinyappkit.license_strategy.v1
+    remediation: Fix governance/shinyappkit-license-strategy.yml so it can be parsed.
+  - id: schema
+    label: License strategy schema is current
+    passed: yes
+    evidence: shinyappkit.license_strategy.v1
+    remediation: Use schema_version shinyappkit.license_strategy.v1.
+  - id: package
+    label: Package license metadata and expected R CMD check NOTE policy are captured
+    passed: yes
+    evidence: shinyAppKit / Proprietary
+    remediation: Define package.name, package.version, package.license, package.non_standard_license,
+      and package.r_cmd_check_note_expected.
+  - id: audience
+    label: Distribution audience, owner, and review cadence are explicit
+    passed: yes
+    evidence: Legal Owner / per release
+    remediation: Define audience.internal_use, audience.external_distribution, audience.commercial_distribution,
+      audience.owner, and audience.review_cadence.
+  - id: decision
+    label: Release license decision and approver role are recorded
+    passed: yes
+    evidence: approved_internal / Legal Owner
+    remediation: Define decision.status, decision.approver_role, decision.evidence,
+      and external_release_blocked_until for non-standard licenses.
+  - id: obligations
+    label: License notice, dependency review, and R CMD check NOTE obligations are
+      defined
+    passed: yes
+    evidence: license_notice, dependency_license_review, r_cmd_check_note_review,
+      external_distribution_review
+    remediation: Define license_notice, dependency_license_review, and r_cmd_check_note_review
+      obligations with labels, required flags, and evidence.
+  - id: release_controls
+    label: Release controls cover license NOTE review, dependency licenses, and legal
+      approval
+    passed: yes
+    evidence: R CMD check license NOTE reviewed, dependency inventory license review,
+      legal approval before external release
+    remediation: Define release_controls.required_checks with R CMD check NOTE, dependency,
+      and legal review; block external release for non-standard licenses.
+  - id: external_distribution_guard
+    label: Non-standard licenses cannot be externally distributed without explicit
+      approval
+    passed: yes
+    evidence: approved_internal
+    remediation: Set audience.external_distribution to false or decision.status to
+      approved_external after legal approval.
+workflow_contract:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/governance/shinyappkit-workflows.yml
+  checks:
+  - id: file
+    label: Workflow contract YAML exists
+    passed: yes
+    evidence: shinyappkit-workflows.yml
+    remediation: Generate governance/shinyappkit-workflows.yml with use_workflow_contract().
+  - id: parse
+    label: Workflow contract YAML is readable
+    passed: yes
+    evidence: shinyappkit.workflow.v1
+    remediation: Fix governance/shinyappkit-workflows.yml so it can be parsed.
+  - id: schema
+    label: Workflow schema is current
+    passed: yes
+    evidence: shinyappkit.workflow.v1
+    remediation: Use schema_version shinyappkit.workflow.v1.
+  - id: actors
+    label: Actors map business personas to runtime roles and responsibilities
+    passed: yes
+    evidence: business_user, operator, maintainer
+    remediation: Define at least business_user, operator, and maintainer actors with
+      label, role, and responsibility.
+  - id: workflows
+    label: Workflows define route, action, permission, actors, data, audit, owner,
+      outcomes, and criticality
+    passed: yes
+    evidence: decision_review, incident_triage, release_promotion
+    remediation: Define at least three workflows with route, action_id, permission,
+      actors, data_sources, audit_events, owner, trigger, success/failure outcomes,
+      and criticality.
+  - id: states
+    label: Workflow states document ready, running, blocked, and completed user-visible
+      behavior
+    passed: yes
+    evidence: ready, running, blocked, completed
+    remediation: Define ready, running, blocked, and completed states with label and
+      user_message for every workflow.
+  - id: slo
+    label: Workflow SLOs define target time, escalation, and evidence
+    passed: yes
+    evidence: workflow SLOs defined
+    remediation: Define slo.target_minutes, slo.escalation, and slo.evidence for every
+      workflow.
+  - id: approvals
+    label: Approval policy covers critical workflows with role and segregation-of-duties
+      evidence
+    passed: yes
+    evidence: incident_triage, release_promotion
+    remediation: 'Define approvals.required_for, approver_role, evidence, and segregation_of_duties:
+      true.'
+  - id: rollback
+    label: Rollback policy defines owner, trigger, runbook, communication, and test
+      evidence
+    passed: yes
+    evidence: deploy/shinyappkit-deployment.yml rollback_policy plus ops/shinyappkit-slo.yml
+      rollback_runbook
+    remediation: 'Define rollback.owner, trigger, runbook, communication, and tested:
+      true.'
+  - id: observability
+    label: Workflow observability defines metrics, audit events, and dashboard evidence
+    passed: yes
+    evidence: workflow_duration_minutes, workflow_success_rate, workflow_blocked_count
+    remediation: Define observability.metrics, dashboard, and audit_events including
+      workflow_started, workflow_completed, and workflow_failed.
+design_tokens:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/ux/shinyappkit-design-tokens.yml
+  checks:
+  - id: file
+    label: Design token YAML exists
+    passed: yes
+    evidence: shinyappkit-design-tokens.yml
+    remediation: Generate ux/shinyappkit-design-tokens.yml with use_design_tokens().
+  - id: parse
+    label: Design token YAML is readable
+    passed: yes
+    evidence: shinyappkit.design_tokens.v1
+    remediation: Fix ux/shinyappkit-design-tokens.yml so it can be parsed.
+  - id: schema
+    label: Design token schema is current
+    passed: yes
+    evidence: shinyappkit.design_tokens.v1
+    remediation: Use schema_version shinyappkit.design_tokens.v1.
+  - id: colors
+    label: Semantic colors are complete hex tokens
+    passed: yes
+    evidence: primary, accent, neutral, surface, surface_muted, border, success, warning,
+      danger, info
+    remediation: Define primary, accent, neutral, surface, surface_muted, border,
+      success, warning, danger, and info as hex colors.
+  - id: contrast
+    label: Core text and action colors meet WCAG AA contrast on surface
+    passed: yes
+    evidence: neutral/primary/accent on surface >= 4.5
+    remediation: Choose neutral, primary, and accent colors with contrast ratio >=
+      4.5 on the surface color.
+  - id: status_contrast
+    label: Status foreground/background pairs meet WCAG AA contrast
+    passed: yes
+    evidence: success, warning, danger, info
+    remediation: Define success, warning, danger, and info status foreground/background
+      pairs with contrast >= 4.5.
+  - id: typography
+    label: Typography forbids viewport scaling and negative spacing
+    passed: yes
+    evidence: body >= 14px, line-height >= 1.4, letter-spacing 0
+    remediation: Set typography.body_min_px >= 14, line_height >= 1.4, letter_spacing
+      to 0, and viewport_scaled to false.
+  - id: radius
+    label: Radius tokens stay within enterprise UI constraints
+    passed: yes
+    evidence: max 8px
+    remediation: Keep reusable radius tokens at or below 8px.
+  - id: components
+    label: Components define stable sizing, tooltips, and touch targets
+    passed: yes
+    evidence: target >= 44px
+    remediation: Define components.target_min_px >= 44, button/input min heights >=
+      44, button.icon_tooltips true, and stable_layout true.
+  - id: states
+    label: Interactive and content states are explicitly designed
+    passed: yes
+    evidence: focus, hover, disabled, loading, empty, error
+    remediation: Define focus, hover, disabled, loading, empty, and error states.
+experience_contract:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/ux/shinyappkit-experience.yml
+  checks:
+  - id: file
+    label: Experience contract YAML exists
+    passed: yes
+    evidence: shinyappkit-experience.yml
+    remediation: Generate ux/shinyappkit-experience.yml with use_experience_contract().
+  - id: parse
+    label: Experience contract YAML is readable
+    passed: yes
+    evidence: shinyappkit.experience.v1
+    remediation: Fix ux/shinyappkit-experience.yml so it can be parsed.
+  - id: schema
+    label: Experience contract schema is current
+    passed: yes
+    evidence: shinyappkit.experience.v1
+    remediation: Use schema_version shinyappkit.experience.v1.
+  - id: product_context
+    label: Primary users and decisions are explicit
+    passed: yes
+    evidence: business_user, operator, maintainer
+    remediation: Define product.primary_users and product.decisions so UX reviews
+      start from real users and decisions.
+  - id: navigation
+    label: Governed screen registry is described
+    passed: yes
+    evidence: overview, operations
+    remediation: Add navigation.screens with route, label, purpose, and roles.
+  - id: workflows
+    label: Critical workflows define persona, entry, and success
+    passed: yes
+    evidence: decision_review, incident_triage
+    remediation: Define at least two workflows with label, persona, entry_point, success_outcome,
+      and criticality.
+  - id: states
+    label: Empty, loading, error, and success states are designed
+    passed: yes
+    evidence: empty, loading, error, success
+    remediation: Document empty, loading, error, and success states for each workflow.
+  - id: accessibility
+    label: Accessibility contract targets keyboard, focus, contrast, and labels
+    passed: yes
+    evidence: 2.2 AA
+    remediation: Set accessibility.wcag, keyboard_navigation, focus_visible, color_contrast,
+      and screen_reader_labels.
+  - id: interaction
+    label: Interaction defaults cover density, feedback, destructive actions, and
+      recovery
+    passed: yes
+    evidence: feedback <= 250ms
+    remediation: Define interaction density, latency_feedback_ms <= 500, destructive_actions,
+      and recovery_pattern.
+  - id: measurement
+    label: Usability signals and review cadence are defined
+    passed: yes
+    evidence: task_completion, time_to_decision, error_recovery
+    remediation: Define at least three measurement.usability_signals and measurement.review_cadence.
+visual_review:
+  available: yes
+  passed: yes
+  file: D:/r_project/shinyAppKit/ux/shinyappkit-visual-review.yml
+  artifact_manifest: D:/r_project/shinyAppKit/release/visual/shinyappkit-visual-artifacts.yml
+  artifact_count: 3
+  capture_pipeline:
+    available: no
+    passed: no
+    checks: []
+  checks:
+  - id: file
+    label: Visual review YAML exists
+    passed: yes
+    evidence: shinyappkit-visual-review.yml
+    remediation: Generate ux/shinyappkit-visual-review.yml with use_visual_review().
+  - id: parse
+    label: Visual review YAML is readable
+    passed: yes
+    evidence: shinyappkit.visual_review.v1
+    remediation: Fix ux/shinyappkit-visual-review.yml so it can be parsed.
+  - id: schema
+    label: Visual review schema is current
+    passed: yes
+    evidence: shinyappkit.visual_review.v1
+    remediation: Use schema_version shinyappkit.visual_review.v1.
+  - id: viewports
+    label: Desktop, tablet, and mobile viewports are defined with stable dimensions
+    passed: yes
+    evidence: desktop, tablet, mobile
+    remediation: Define desktop, tablet, and mobile viewports with width, height,
+      and density.
+  - id: scenarios
+    label: Critical scenarios define route, viewport, state, screenshot, and assertions
+    passed: yes
+    evidence: overview_default, command_palette_search, operations_health_mobile
+    remediation: Define at least three scenarios with route, viewport, state, screenshot,
+      and at least three assertions.
+  - id: layout
+    label: Layout rules cover no-overlap, density modes, touch targets, breakpoints,
+      and command palette visibility
+    passed: yes
+    evidence: comfortable, compact
+    remediation: Define layout.no_overlap_required, command_palette_visible, touch_target_min_px,
+      responsive_breakpoints, and comfortable plus compact density modes.
+  - id: accessibility
+    label: Visual accessibility expectations cover WCAG, focus, keyboard path, contrast,
+      and reduced motion
+    passed: yes
+    evidence: WCAG 2.2 AA
+    remediation: Set accessibility.wcag, focus_visible, keyboard_path, color_contrast_reviewed,
+      and reduced_motion_safe.
+  - id: regression_policy
+    label: Visual regression policy defines tool, baseline, threshold, reviewer, and
+      release blocking
+    passed: yes
+    evidence: 0.5% threshold
+    remediation: 'Define regression_policy.tool, baseline_branch, diff_threshold_percent
+      <= 0.5, reviewer, and block_release: true.'
+  - id: evidence
+    label: Screenshot evidence defines artifact directory, owner, cadence, and required
+      artifacts
+    passed: yes
+    evidence: release/visual
+    remediation: Define evidence.artifact_dir, owner, review_cadence, screenshots_required,
+      and at least two required_artifacts.
+  artifact_checks:
+  - id: contract
+    label: Visual review contract validates before artifact checks
+    passed: yes
+    evidence: shinyappkit-visual-review.yml
+    remediation: Fix ux/shinyappkit-visual-review.yml before validating screenshot
+      artifacts.
+  - id: artifact_dir
+    label: Visual artifact directory exists
+    passed: yes
+    evidence: release/visual
+    remediation: Run build_visual_review_artifacts() or capture browser screenshots
+      into the configured artifact directory.
+  - id: manifest
+    label: Visual artifact manifest exists
+    passed: yes
+    evidence: release/visual/shinyappkit-visual-artifacts.yml
+    remediation: Run build_visual_review_artifacts() so screenshot files are recorded
+      with checksums.
+  - id: manifest_schema
+    label: Visual artifact manifest schema is current and covers all scenarios
+    passed: yes
+    evidence: 3 artifacts
+    remediation: Use schema_version shinyappkit.visual_artifacts.v1 and include every
+      visual scenario.
+  - id: files
+    label: All visual scenarios have non-empty PNG artifacts
+    passed: yes
+    evidence: 3/3 files
+    remediation: Capture or generate one PNG artifact for every declared visual scenario.
+  - id: checksums
+    label: Manifest checksums match current visual artifacts
+    passed: yes
+    evidence: sha256 verified
+    remediation: Regenerate the visual artifact manifest after changing screenshot
+      files.
+  artifacts:
+  - id: overview_default
+    route: overview
+    viewport: desktop
+    state: default
+    contract_screenshot: visual/overview-desktop.png
+    file: D:/r_project/shinyAppKit/release/visual/overview-desktop.png
+    relative_path: release/visual/overview-desktop.png
+    width: 1440
+    height: 900
+    action: existing
+    source: captured_or_existing_screenshot
+    exists: yes
+    size: 21878
+    sha256: 02f30d8b3f3d9f300e1251b2c7d764da8fe43c9825a2536f9686974a111bf2dd
+  - id: command_palette_search
+    route: overview
+    viewport: tablet
+    state: command_search
+    contract_screenshot: visual/command-palette-tablet.png
+    file: D:/r_project/shinyAppKit/release/visual/command-palette-tablet.png
+    relative_path: release/visual/command-palette-tablet.png
+    width: 1024
+    height: 768
+    action: existing
+    source: captured_or_existing_screenshot
+    exists: yes
+    size: 20221
+    sha256: 447a79c4178fb9d9fe0bc89da31ece5dccd0dbdd094e1bf166a19eab36fa2e25
+  - id: operations_health_mobile
+    route: operations
+    viewport: mobile
+    state: health_snapshot
+    contract_screenshot: visual/operations-mobile.png
+    file: D:/r_project/shinyAppKit/release/visual/operations-mobile.png
+    relative_path: release/visual/operations-mobile.png
+    width: 390
+    height: 844
+    action: existing
+    source: captured_or_existing_screenshot
+    exists: yes
+    size: 14705
+    sha256: 10a8c00675e179d39f15006e03f80fa9355c4d427f29ae9a69918c6874ecf758
+quality_gates:
+- id: enterprise_gates
+  command: run_enterprise_quality_gates('.')
+  required: yes
+- id: ops_snapshot
+  command: shinyappkit_ops_snapshot('.')
+  required: yes
+- id: deployment_manifest
+  command: validate_deployment_manifest('.')
+  required: yes
+- id: feature_flags
+  command: validate_feature_flags('.')
+  required: yes
+- id: operations_slo
+  command: validate_operations_slo('.')
+  required: yes
+- id: performance_budget
+  command: validate_performance_budget('.')
+  required: yes
+- id: dependency_inventory
+  command: validate_dependency_inventory('.')
+  required: yes
+- id: data_governance
+  command: validate_data_governance('.')
+  required: yes
+- id: security_controls
+  command: validate_security_controls('.')
+  required: yes
+- id: license_strategy
+  command: validate_license_strategy('.')
+  required: yes
+- id: workflow_contract
+  command: validate_workflow_contract('.')
+  required: yes
+- id: design_tokens
+  command: validate_design_tokens('.')
+  required: yes
+- id: experience_contract
+  command: validate_experience_contract('.')
+  required: yes
+- id: visual_review
+  command: validate_visual_review_artifacts('.')
+  required: yes
+- id: install
+  command: R CMD INSTALL --no-multiarch --with-keep.source .
+  required: yes
+- id: check
+  command: R CMD check --no-manual --ignore-vignettes .
+  required: yes
+- id: tests
+  command: testthat::test_dir('tests/testthat')
+  required: yes
+- id: readiness
+  command: validate_enterprise_readiness('.', quiet = TRUE)
+  required: yes
+- id: demo_app
+  command: validate_enterprise_demo_app('inst/examples/enterprise-demo')
+  required: yes
+- id: ci
+  command: Run configured CI workflow
+  required: yes
+session: []

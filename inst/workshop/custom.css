@@ -1,0 +1,5 @@
+.slide .title {
+  position: static !important;
+  top: auto !important;
+  transform: none !important;
+}

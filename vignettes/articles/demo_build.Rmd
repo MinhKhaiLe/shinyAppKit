@@ -1,0 +1,304 @@
+---
+title: "Build Document Site"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+    theme: cerulean
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+# library(shinyAppKit)
+```
+
+# Overview
+
+`build()` is the public build orchestrator.
+
+It produces:
+
+  * `man/*.Rd` and `NAMESPACE` via **{roxygen2}**
+  * a **pkgdown site** via **{pkgdown}**
+  * and deploys the result to an intranet destination
+
+Hard guarantee:
+
+  > The repository is never modified.
+  > All work happens in a temporary **sandbox copy**.
+
+---
+
+# Mental Model
+
+**Three workspaces. One direction.**
+
+1. **Repo (source of truth)**
+Humans edit code and vignettes here.
+
+2. **Sandbox (build workspace)**
+  A temporary copy where all mutations are allowed.
+
+3. **Intranet (published artifact)**
+  A mirrored copy of `docs/` from the sandbox.
+
+Build contract:
+
+* `DESCRIPTION` defines **identity** (Package, Title) and **dependencies**
+* `man/*.Rd` defines **reference navigation** (topics → groups)
+* `vignettes/<area>/...` defines **articles navigation** (areas → tabs)
+
+---
+
+# Design Rules
+
+These rules are enforced by the build system:
+
+* The repo is never modified.
+* `_pkgdown.yml` is always generated in the sandbox (sandbox-owned).
+* Offline is enforced (`options(pkgdown.internet = FALSE)` plus additional guards).
+* Missing Imports/Depends fail fast.
+* `box` is temporarily removed from Imports during roxygenise to avoid attach errors.
+* Vignettes are **flatten-only**: pkgdown must only see `vignettes/<area>__*.Rmd|md`.
+
+If one of these rules is inconvenient, the correct fix is **changing the pipeline**, not bypassing it manually.
+
+---
+
+# Vignettes Policy: Flatten-only
+
+Source of truth:
+
+```{text}
+vignettes/<area>/...
+```
+
+Build-time shadow copies (pkgdown consumes these):
+
+```{text}
+vignettes/<area>__*.Rmd
+vignettes/<area>__*.md
+```
+
+Why this exists:
+
+* pkgdown dislikes “nested vignettes” when slugs collide
+* area folders are a **human organization tool**
+* pkgdown needs a **flat, deterministic** input set
+
+Build behavior:
+
+* materialize `vignettes/<area>__index.*` landing pages
+* flatten area folders into `vignettes/<area>__*`
+* hide/neutralize original area dirs in the sandbox to prevent duplicate slugs
+* disable hidden sources so pkgdown does not accidentally pick them up
+
+---
+
+# What `build()` Actually Does
+
+`build()` runs a deterministic pipeline (13 stages).
+
+## Stage map
+
+1. Reconcile Imports in `DESCRIPTION` from code usage
+2. Sync `renv.lock` (optional, if renv project detected)
+3. Rewrite `renv.lock` URLs for intranet (optional, best-effort)
+4. Fail fast if Imports/Depends are not installed
+5. Flatten `R/` subfolders (sandbox-only)
+6. Roxygenise (Rd + NAMESPACE), temporarily dropping `box`
+7. Materialize vignette area landings
+8. Flatten vignette area folders (sandbox-only)
+9. Hide vignette area folders (flatten-only enforcement)
+10. Disable hidden vignette sources
+11. Generate `_pkgdown.yml` (sandbox-owned)
+12. Build pkgdown site (offline)
+13. Deploy to intranet via mirror copy
+
+Pipeline principle:
+
+  > Earlier stages build **contracts**.
+> Later stages consume contracts.
+
+---
+
+# Inputs
+
+`build()` uses only these inputs:
+
+* `DESCRIPTION` (required)
+* project code under `R/` and common Shiny entry points (`global.R`, `server.R`, `ui.R`, `app.R`, `inst`)
+* `vignettes/` (optional)
+* `renv.lock` (optional)
+
+---
+
+# Outputs
+
+In the sandbox:
+
+* `man/` and `NAMESPACE` created by roxygen
+* `docs/` (pkgdown output)
+* `_pkgdown.yml` generated from discovered reference topics and vignette areas
+
+Deployed output:
+
+  * a mirrored copy of `docs/` into:
+
+```{text}
+<destination_root>/<pkg>            (release mode)
+<destination_root>/<pkg>/dev        (dev mode)
+```
+
+Also note:
+
+  * in `mode = "dev"`, pkgdown is expected to create `docs/dev/`
+
+---
+
+# Offline & Determinism
+
+Offline is non-negotiable.
+
+The build must succeed in a sandbox without internet.
+
+Implications:
+
+  * assets must be present locally (synced into sandbox before discovery)
+* reference and articles navigation must be derivable from the sandbox contents
+* failures are signals of missing local build inputs, not “network glitches”
+
+---
+
+# Reference Navigation Rules
+
+Reference is derived from **real topics**:
+
+* pkgdown sees `man/*.Rd`
+* grouping is computed from those topics
+* `preferred` only influences **ordering**, not reality
+
+Default top-level ordering matches the app mental model:
+
+```{r , eval=FALSE}
+preferred = c("modules", "pages", "layout", "functions", "sql", "data", "Other")
+```
+
+Rule:
+
+  > If a topic doesn’t exist in `man/`, it doesn’t exist in navigation.
+
+---
+
+# Articles Navigation Rules
+
+Articles are derived from **vignette areas**:
+
+* one folder under `vignettes/` equals one area tab
+* build consumes only flattened `vignettes/<area>__*.Rmd|md`
+
+Rule:
+
+  > Humans edit area folders.
+> pkgdown consumes flattened shadow files.
+
+---
+
+# Usage
+
+## Typical development build (dev site)
+
+```{r build-dev, eval=FALSE}
+build(
+  path = ".",
+  destination_root = "/common/department/pi/intranet/leitstand/pi/rdocs",
+  base_url = "https://intranet.example.invalid/leitstand/pi/rdocs/",
+  mode = "dev",
+  verbose = "stage"
+)
+```
+
+## Release build
+
+```{r build-release, eval=FALSE}
+build(
+  path = ".",
+  destination_root = "/common/department/pi/intranet/leitstand/pi/rdocs",
+  base_url = "https://intranet.example.invalid/leitstand/pi/rdocs/",
+  mode = "release",
+  verbose = "stage"
+)
+```
+
+---
+
+# Parameter Semantics
+
+| Argument           | Meaning                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `path`             | Project root (must contain `DESCRIPTION`).                                              |
+| `destination_root` | Intranet root directory where the site is deployed.                                     |
+| `base_url`         | Base URL used for pkgdown `url` calculation. Always normalized to end with `/`.         |
+| `mode`             | `"release"` deploys to `<pkg>`, `"dev"` deploys to `<pkg>/dev` and expects `docs/dev/`. |
+| `clean`            | If `TRUE`, removes sandbox `docs/` before building.                                     |
+| `verbose`          | `"stage"` prints stage headers, `"full"` prints more, `"quiet"` prints minimal output.  |
+| `preferred`        | Desired top-level ordering of reference groups (ordering only).                         |
+
+---
+
+# Failure Model
+
+`build()` fails fast when correctness is at risk.
+
+It is intentionally strict.
+
+## Common hard failures
+
+* no `DESCRIPTION` at `path`
+* `Package` missing in `DESCRIPTION`
+* required build deps missing: `desc`, `roxygen2`, `pkgdown`, `yaml`
+* Imports/Depends not installed (fail before pkgdown)
+* pkgdown did not create `docs/` (or `docs/dev/` in dev mode)
+
+## Best-effort steps (warnings, not failures)
+
+* `renv.lock` URL rewriting (repository metadata)
+If this fails, the build continues.
+
+---
+
+# Troubleshooting Checklist
+
+When something breaks, start here:
+
+1. **Sandbox path printed?**
+If yes: inspect sandbox contents.
+
+2. **Imports/Depends installed?**
+  The build checks this before roxygen/pkgdown.
+
+3. **Vignettes flatten-only correct?**
+  Ensure `vignettes/<area>/...` exists and the build produced `vignettes/<area>__*`.
+
+4. **Does pkgdown create docs/?**
+  If not: the issue is in pkgdown inputs or offline asset availability.
+
+5. **Dev mode expects docs/dev/**
+  If missing, the build fails by design.
+
+---
+
+# Summary
+
+`build()` is a controlled publisher.
+
+It enforces one rule:
+
+> The repo is source-of-truth.
+> The sandbox is the only place where builds mutate files.
+> The intranet is a pure mirror of sandbox `docs/`.
+
+

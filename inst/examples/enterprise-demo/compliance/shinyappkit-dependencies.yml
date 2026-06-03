@@ -1,0 +1,61 @@
+schema_version: shinyappkit.dependencies.v1
+generated_at: '2026-06-03T08:20:28.924Z'
+project:
+  package: enterprisedemo
+  title: ShinyAppKit Enterprise Demo
+  version: 0.0.0.9000
+  license: Proprietary
+source:
+  description: DESCRIPTION
+  lockfile: renv.lock
+  lockfile_present: yes
+dependencies:
+- package: box
+  type: Imports
+  requirement: '*'
+  installed_version: 1.2.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: bslib
+  type: Imports
+  requirement: '*'
+  installed_version: 0.9.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: shinyAppKit
+  type: Imports
+  requirement: '*'
+  installed_version: 0.1.6.9117
+  license: Proprietary
+  status: installed
+  source: installed package metadata
+- package: logger
+  type: Imports
+  requirement: '*'
+  installed_version: 0.4.0
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: shiny
+  type: Imports
+  requirement: '*'
+  installed_version: 1.10.0
+  license: GPL-3 | file LICENSE
+  status: installed
+  source: installed package metadata
+- package: testthat
+  type: Suggests
+  requirement: '>= 3.0.0'
+  installed_version: 3.3.2
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata
+- package: withr
+  type: Suggests
+  requirement: '*'
+  installed_version: 3.0.2
+  license: MIT + file LICENSE
+  status: installed
+  source: installed package metadata

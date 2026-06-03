@@ -1,0 +1,366 @@
+---
+title: "Foundations (Short)"
+output:
+  html_document
+vignette: >
+  %\VignetteIndexEntry{Foundations (Short)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{=html}
+<style>
+/* pkgdown-safe, scoped to this page only */
+body.lp-foundations-short .lp-side{
+  position: sticky;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+}
+body.lp-foundations-short .lp-side-title{
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+body.lp-foundations-short .lp-side-group{
+  margin-top: 10px;
+}
+body.lp-foundations-short .lp-side-group-title{
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: rgba(17,24,39,0.60);
+  font-weight: 800;
+  margin: 10px 0 6px;
+}
+body.lp-foundations-short .lp-side{
+  position: sticky;
+  top: 96px;                 /* must exist; tune to navbar height */
+  align-self: start;         /* important if parent is flex/grid */
+
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+}
+
+body.lp-foundations-short .lp-side-link:hover{
+  background: rgba(169,0,61,0.06);
+  border-color: rgba(169,0,61,0.14);
+}
+body.lp-foundations-short .lp-side-link.is-active{
+  background: rgba(169,0,61,0.10);
+  border-color: rgba(169,0,61,0.18);
+}
+body.lp-foundations-short .lp-side-kicker{
+  display: block;
+  font-weight: 800;
+}
+body.lp-foundations-short .lp-side-desc{
+  display: block;
+  font-size: 0.90rem;
+  color: rgba(17,24,39,0.65);
+  margin-top: 2px;
+}
+body.lp-foundations-short .lp-side-foot{
+  margin-top: 12px;
+  font-size: 0.90rem;
+  color: rgba(17,24,39,0.60);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding-top: 10px;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.body.classList.add("lp-foundations-short");
+
+  // Prefer the real sidebar column if present
+  var sidebarCol = document.querySelector(".container.template-article .col-md-3");
+  if (!sidebarCol) return;
+
+  var side = document.createElement("nav");
+  side.className = "lp-side";
+  side.setAttribute("aria-label", "Learning Path");
+
+  side.innerHTML = `
+    <div class="lp-side-title">Learning Path</div>
+
+    <div class="lp-side-group">
+      <div class="lp-side-group-title">Level 1 — Foundations</div>
+
+      <a class="lp-side-link" href="articles__level_01_foundations.html">
+        <span class="lp-side-kicker">Foundations overview</span>
+        <span class="lp-side-desc">Outcomes, guides, and next step.</span>
+      </a>
+      
+      <a class="lp-side-link is-active" href="articles__setup_short.html">
+        <span class="lp-side-kicker">Foundations (Short)</span>
+        <span class="lp-side-desc">Fast start via RStudio template.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_01_foundations.html#outcome">
+        <span class="lp-side-kicker">What you will have</span>
+        <span class="lp-side-desc">The result you’re building towards.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_01_foundations.html#start">
+        <span class="lp-side-kicker">Start here</span>
+        <span class="lp-side-desc">Jump straight to the first guide.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_01_foundations.html#metadata">
+        <span class="lp-side-kicker">Metadata discipline</span>
+        <span class="lp-side-desc">Keep DESCRIPTION/README correct.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_01_foundations.html#failure-modes">
+        <span class="lp-side-kicker">Failure modes</span>
+        <span class="lp-side-desc">Common mistakes this level prevents.</span>
+      </a>
+    </div>
+
+    <div class="lp-side-group">
+      <div class="lp-side-group-title">Next levels</div>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html">
+        <span class="lp-side-kicker">Level 2 — Modular Thinking</span>
+        <span class="lp-side-desc">Adopt a coherent module system.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_03_architecture_automation.html">
+        <span class="lp-side-kicker">Level 3 — Architecture & Automation</span>
+        <span class="lp-side-desc">Consistency across teams.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_04_deployment_production.html">
+        <span class="lp-side-kicker">Level 4 — Deployment & Production</span>
+        <span class="lp-side-desc">Ship reliably and reduce risk.</span>
+      </a>
+    </div>
+
+    <div class="lp-side-foot">
+      Tip: Start at Level 1. Jump when you need a specific topic.
+    </div>
+  `;
+
+  // Replace default toc with our learning path nav
+  sidebarCol.innerHTML = "";
+  sidebarCol.appendChild(side);
+});
+</script>
+```
+# What this gives you
+
+You get a Shiny project that is:
+
+* **structured for change**
+* **ready for modules**
+* **ready for Docker when needed**
+* **documentable with pkgdown**
+
+This path assumes you start via the **RStudio project template**.
+
+---
+
+# 1. Install `shinyAppKit`
+
+## Option A . internalDevtools (recommended)
+
+```{r , eval=F}
+internalDevtools::install_newest_version("shinyAppKit")
+```
+
+## Option B . renv
+
+```{r , eval=F}
+renv::install("git@git.example.invalid:pi_pkgs/shinyAppKit.git@2.0.0")
+```
+
+## If installation fails
+
+Some environments require pre-installing specific system-facing packages.
+
+```{r prepackages, include=T,eval = FALSE}
+remotes::install_version("curl", version = "6.3.0")
+```
+
+**Then restart RStudio.**
+Don’t debug half-loaded packages.
+
+---
+
+# 2. Create the project (Template workflow)
+
+## Step 1 . Create a new project
+
+```{r fig:step1, fig.cap="Click the **_blue R cube_** in the top-left to start a new Project", echo=FALSE}
+knitr::include_graphics("step1.png")
+```
+
+## Step 2 . New Directory
+
+```{r fig:step2, fig.cap="Click on **_New Directory_** to start a new project folder", echo=FALSE}
+knitr::include_graphics("step2.png")
+```
+
+## Step 3 . Select the template
+
+Pick the template that matches the `shinyAppKit` Shiny project template (your internal naming may vary).
+
+```{r fig:step3, fig.cap="In the list, scroll and look for a template with a name like **_AIDI R Shiny Template!_**", echo=FALSE}
+knitr::include_graphics("step3.png")
+```
+
+## Step 4 . Name it and create
+
+```{r fig:step4, fig.cap="Fill in the project details", echo=FALSE}
+knitr::include_graphics("step4.png")
+
+```
+
+Click **Create Project**.
+
+---
+
+# 3. Know the structure (mental model)
+
+This project structure is optimized for one thing: **changing the app without breaking it**.
+
+```{text}
+MyShinyApp/
+│
+├── DESCRIPTION
+├── global.R
+├── ui.R
+├── server.R
+│
+├── R/
+│   ├── layout/
+│   ├── modules/
+│   ├── functions/
+│   └── data/
+│
+└── www/
+    └── icon/
+```
+
+**Rules:**
+
+* `ui.R` and `server.R` orchestrate.
+* `R/modules/` contains feature units (Shiny modules).
+* `R/functions/` contains pure helpers (no Shiny dependencies).
+* `R/layout/` owns navigation and composition.
+* `www/` is static assets only.
+
+---
+
+# 4. Add modules (start simple, scale when needed)
+
+Modules are the basic building blocks of a scalable Shiny app.  
+Start simple. Introduce structure only when the feature demands it.
+
+---
+
+## 4.1 Default: classic Shiny module
+
+Use a classic Shiny module for **small, local features**.
+
+```{r, eval = FALSE}
+add_shiny_mod(name = "my_module")
+```
+
+**What this gives you:**
+
+* A ready-to-use module template under `R/modules/`
+* A single `ui()` and `server()` pair
+* Fast implementation with minimal overhead
+
+**Use this when:**
+
+* the feature fits into one server function
+* state is minimal
+* logic is unlikely to grow or branch
+
+---
+
+## 4.2 Upgrade path: structured modules with `create_module()`
+
+When a module becomes **stateful, long-lived, or complex**, switch to the structured module architecture.
+
+```{r, eval = FALSE}
+create_module(name = "my_module")
+```
+
+This creates a module with **explicit separation of concerns**:
+
+* **UI** — collects user input
+* **Derive** — computes deterministic state
+* **Apply** — performs side effects (saving, triggering, updating)
+* **Server** — orchestrates the flow
+
+**Use this when:**
+
+* multiple outputs depend on shared derived state
+* logic branches or grows over time
+* you want testable, Shiny-independent business logic
+* the module is expected to evolve
+
+> Rule of thumb:
+> If you expect to touch this module again in a few weeks, use `create_module()`.
+
+---
+
+## 4.3 Mixing both is expected
+
+Most apps use **both** patterns:
+
+* simple modules for small UI features
+* structured modules for core workflows
+
+Start simple. Upgrade intentionally.
+
+---
+
+# 5. Docker setup (only when you need it)
+
+```{r , eval=F}
+# Get all the files for a docker container
+init_docker_setup()
+```
+
+Use this when deployment is the priority.
+Don’t introduce container complexity on day one if you don’t ship.
+
+---
+
+# 6. Build documentation
+
+```{r , eval=F}
+# Builds the app, generates documentation, and can deploy it
+build()
+```
+
+Use this when you want a reproducible workflow:
+
+* prepares documentation output (pkgdown)
+* keeps metadata consistent
+
+---
+
+# FAQ 
+
+## Where do I start coding?
+
+* App orchestration: `ui.R`, `server.R`
+* Actual features: `R/modules/`
+
+## What is the fastest “good” next step?
+
+Add one small module, wire it into the UI, and ship it.
+
+## Is this only for large apps?
+
+No. It’s for apps that should still work in 6 months.

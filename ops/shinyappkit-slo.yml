@@ -1,0 +1,40 @@
+schema_version: shinyappkit.slo.v1
+app: ShinyAppKit
+service_tier: business-critical
+support:
+  owner: Application Owner
+  contact: owner@example.com
+  escalation: on-call-primary -> product-owner -> platform-team
+objectives:
+  availability:
+    label: Monthly app availability
+    target: '>= 99.5%'
+    window: 30d
+    evidence: deployment healthcheck and operations snapshot
+  latency:
+    label: Interactive response time
+    target: p95 <= 2s
+    window: 7d
+    evidence: frontend telemetry or Shiny server access logs
+  error_rate:
+    label: User-visible server errors
+    target: <= 1%
+    window: 7d
+    evidence: audit log failures and incident review
+runbooks:
+  incident_triage:
+    title: Incident triage
+    trigger: SLO breach, failed healthcheck, or operator escalation
+    steps:
+    - Open the operations panel and review readiness, gates, and audit tail.
+    - Check the deployment manifest healthcheck URL and latest release evidence.
+    - Classify impact, assign owner, and record audit event incident:triage.
+    - Escalate according to support.escalation if impact is production-critical.
+  rollback:
+    title: Rollback
+    trigger: Release causes critical workflow or availability regression
+    steps:
+    - Freeze new rollout flags in config/feature-flags.yml.
+    - Promote the previous approved image from deploy/shinyappkit-deployment.yml.
+    - Re-run run_enterprise_quality_gates() and validate_deployment_manifest().
+    - Document the rollback and corrective action in release evidence.

@@ -1,0 +1,383 @@
+---
+title: "Scaffolding & Templates"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+vignette: >
+  %\VignetteIndexEntry{Scaffolding & Templates}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+<div id="progress-bar"></div>
+```{=html}
+<style>
+/* =============================================================================
+   Learning Path Sidebar (Level 2)
+   pkgdown-safe, Bootstrap 3 compatible
+   Scope: body.lp-level-2
+   ========================================================================== */
+
+body.lp-level-2 .lp-side{
+  position: sticky;
+  top: 90px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+}
+
+body.lp-level-2 .lp-side-title{
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+body.lp-level-2 .lp-side-group{
+  margin-top: 10px;
+}
+
+body.lp-level-2 .lp-side-group-title{
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: rgba(17,24,39,0.60);
+  font-weight: 800;
+  margin: 10px 0 6px;
+}
+
+body.lp-level-2 .lp-side-link{
+  display: block;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  color: #111827 !important;
+  border: 1px solid transparent;
+}
+
+body.lp-level-2 .lp-side-link:hover{
+  background: rgba(169,0,61,0.06);
+  border-color: rgba(169,0,61,0.14);
+}
+
+body.lp-level-2 .lp-side-link.is-active{
+  background: rgba(169,0,61,0.10);
+  border-color: rgba(169,0,61,0.18);
+}
+
+body.lp-level-2 .lp-side-kicker{
+  display: block;
+  font-weight: 800;
+}
+
+body.lp-level-2 .lp-side-desc{
+  display: block;
+  font-size: 0.90rem;
+  color: rgba(17,24,39,0.65);
+  margin-top: 2px;
+}
+
+body.lp-level-2 .lp-side-foot{
+  margin-top: 12px;
+  font-size: 0.90rem;
+  color: rgba(17,24,39,0.60);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding-top: 10px;
+}
+
+@media (max-width: 992px){
+  body.lp-level-2 .lp-side{
+    position: static;
+    top: auto;
+    margin-bottom: 16px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.body.classList.add("lp-level-2");
+
+  var sidebarCol = document.querySelector(".container.template-article .col-md-3");
+  if (!sidebarCol) return;
+
+  var side = document.createElement("nav");
+  side.className = "lp-side";
+  side.setAttribute("aria-label", "Learning Path");
+
+  side.innerHTML = `
+    <div class="lp-side-title">Learning Path</div>
+
+    <div class="lp-side-group">
+      <div class="lp-side-group-title">Level 2 — Modular Thinking</div>
+
+      <a class="lp-side-link is-active" href="articles__level_02_modular_thinking.html">
+        <span class="lp-side-kicker">Level 2 overview</span>
+        <span class="lp-side-desc">Make change safe. Make ownership clear.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#outcome">
+        <span class="lp-side-kicker">What you will have</span>
+        <span class="lp-side-desc">The result you’re building towards.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#start">
+        <span class="lp-side-kicker">Start the sequence</span>
+        <span class="lp-side-desc">Read top to bottom. No skipping.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#prereq">
+        <span class="lp-side-kicker">Prerequisite: box::use()</span>
+        <span class="lp-side-desc">Do this first if imports are new to you.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#failure-modes">
+        <span class="lp-side-kicker">Failure modes</span>
+        <span class="lp-side-desc">What this level prevents.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#next">
+        <span class="lp-side-kicker">Next step</span>
+        <span class="lp-side-desc">Continue to Level 3 when repetition hurts.</span>
+      </a>
+    </div>
+
+    <div class="lp-side-group">
+      <div class="lp-side-group-title">Context</div>
+
+      <a class="lp-side-link" href="articles__level_01_foundations.html">
+        <span class="lp-side-kicker">Back to Level 1 — Foundations</span>
+        <span class="lp-side-desc">Structure first. Then modularity.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__index.html">
+        <span class="lp-side-kicker">Back to Learning Path overview</span>
+        <span class="lp-side-desc">All levels at a glance.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_03_architecture_automation.html">
+        <span class="lp-side-kicker">Jump to Level 3 — Architecture</span>
+        <span class="lp-side-desc">Enforce consistency. Automate repetition.</span>
+      </a>
+    </div>
+
+    <div class="lp-side-foot">
+      Recommended order: Level 1 → 4. Jump when you need a specific topic.
+    </div>
+  `;
+
+  // Replace default TOC with Learning Path sidebar
+  sidebarCol.innerHTML = "";
+  sidebarCol.appendChild(side);
+});
+</script>
+```
+
+## How to use this document
+
+This document explains how shinyAppKit keeps module architecture **consistent at scale**.  
+Use it to:<ul>
+- understand why scaffolding exists (beyond convenience)
+- adopt templates as a team standard
+- evolve templates safely without breaking modules</ul>
+
+This is not a tutorial for Shiny itself.
+
+---
+
+## Why scaffolding matters (it’s not about speed)
+
+Scaffolding is often treated as a “nice-to-have” automation.  
+In shinyAppKit it is a **governance mechanism**.
+
+The real purpose is to prevent structural drift:<ul>
+- modules start consistent but slowly diverge
+- boundaries blur under time pressure
+- every module becomes “special”
+- onboarding and reviews become expensive</ul>
+
+Templates solve this by encoding the architecture into the filesystem.
+
+> **If the structure is created by default, discipline becomes the path of least resistance.**
+
+---
+
+## What scaffolding guarantees
+
+When a module is scaffolded, you get:<ul>
+- the correct file set (`ui`, `server`, `derive`, `apply`, `dev`)
+- correct naming conventions (`mod_<name>_*`)
+- default headers and docstrings
+- standard import patterns (`box::use`)
+- a ready-to-run dev harness
+- a minimal testing baseline (if enabled)</ul>
+
+This means you can focus on *business logic*, not housekeeping.
+
+---
+
+## The module template set
+
+A scaffolded module consists of:
+
+```{css}
+R/modules/<name>*mod/
+mod_*_<name>_ui.R
+mod_*_<name>_server.R
+mod_*_<name>_derive.R
+mod_*_<name>_apply.R
+dev_*_<name>_app.R
+```
+
+Optional (recommended):
+
+```{css}
+tests/testthat/
+test-<name>-derive.R
+test-<name>-server.R
+test-<name>-ui.R   (optional smoke test stub)
+```
+
+---
+
+## Template philosophy (strict and intentional)
+
+Templates should be:<ul>
+- **opinionated** (encode the system)
+- **minimal** (no unnecessary “demo logic”)
+- **safe by default** (no DB calls, no hidden globals)
+- **easy to customize** (clear TODO markers)
+- **stable** (small changes, backward-friendly)</ul>
+
+Avoid “smart templates” that generate complex code.
+The point is consistency, not magic.
+
+---
+
+## What each template must contain
+
+### `mod_*_ui.R` template must provide
+- a namespaced UI function (`mod_<name>_ui`)
+- a minimal container structure (`tagList`)
+- placeholder comments showing where inputs/outputs go
+- zero business logic
+
+### `mod_*_derive.R` template must provide
+- pure function placeholders (`derive_*`)
+- a validation pattern (explicit inputs, fail loudly)
+- explicit return models (list/data frame)
+- no Shiny imports
+
+### `mod_*_apply.R` template must provide
+- apply function placeholders (`apply_*`)
+- explicit mapping model → UI updates
+- defensive guard pattern (empty choices, invalid selection)
+- no derive logic
+
+### `mod_*_server.R` template must provide
+- server wrapper (`moduleServer`)
+- a recommended orchestration skeleton:
+  1) inputs/state
+  2) derived model
+  3) apply updates
+  4) return stable API
+- minimal comments that guide implementation
+- no UI creation inside server
+
+### `dev_*_app.R` template must provide
+- a runnable minimal app
+- a simple mock dataset fixture
+- a scenario switch (at least “minimal” and “empty”)
+- optional debug view for module API
+- no infrastructure dependency by default
+
+---
+
+## What scaffolding must NOT do
+
+### ❌ Do not generate “business code”
+Templates should never:<ul>
+- hardcode domain logic
+- guess data structures
+- include fake complexity</ul>
+
+### ❌ Do not create hidden coupling
+Avoid:<ul>
+- auto-wiring to global options
+- auto-loading DB credentials
+- referencing other modules by default</ul>
+
+### ❌ Do not enforce style through complexity
+Templates should not be so clever that developers are afraid to edit them.
+
+---
+
+## Using templates as a team standard
+
+If you want consistency, treat scaffolding like a policy:<ul>
+- new modules must be created via `create_module()`
+- PR reviews enforce file responsibilities (see Do & Don’t)
+- template updates happen intentionally, not ad-hoc</ul>
+
+**Recommended practice**<ul>
+- only a small set of maintainers can change templates
+- template changes require a short rationale
+- add “migration notes” if changes affect existing modules</ul>
+
+---
+
+## How to evolve templates safely
+
+Templates are infrastructure.  
+Changing them impacts how the codebase grows.
+
+Use this approach:<ul>
+1. **Propose change**  
+   Describe the drift/problem you want to prevent.
+
+2. **Change template minimally**  
+   Prefer additive changes over restructuring.
+
+3. **Validate on one real module**  
+   Scaffold a module and confirm the workflow is improved.
+
+4. **Update docs and checklist**  
+   If a rule changes, it must show up in:
+   - Module Architecture (if conceptual)
+   - Do & Don’t (if enforcement)
+   - Workflow (if process)</ul>
+
+---
+
+## The “template drift” warning signs
+
+Your templates likely need attention if:<ul>
+- developers frequently delete sections of generated files
+- modules start missing files (e.g., no dev app)
+- PRs contain repeated “structure fixes”
+- people ask “where should this logic go?” again and again</ul>
+
+Templates exist to prevent exactly these questions.
+
+---
+
+## A practical checklist (for maintainers)
+
+When reviewing a template change:<ul>
+- [ ] does it enforce architecture boundaries?
+- [ ] is it minimal and readable?
+- [ ] does it avoid hidden dependencies?
+- [ ] does it keep the dev app runnable by default?
+- [ ] does it keep test stubs realistic and helpful?
+- [ ] does it reduce future drift?</ul>
+
+If the answer is “no” to any, simplify.
+
+---
+
+## If you remember one thing
+
+> **Templates are not a convenience feature.  
+> They are how the architecture stays real as the project grows.**

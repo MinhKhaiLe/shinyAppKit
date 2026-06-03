@@ -1,0 +1,58 @@
+schema_version: shinyappkit.data_governance.v1
+app: ShinyAppKit Enterprise Demo
+classification_model:
+- public
+- internal
+- confidential
+- restricted
+data_sources:
+  operational_metrics:
+    label: Operational metrics
+    classification: internal
+    owner: Application Owner
+    purpose: Display app health, readiness, quality gates, and support signals.
+    access_roles:
+    - operator
+    - maintainer
+    - admin
+    pii: no
+    retention: P90D
+    refresh: on_demand
+    lineage: operations snapshot, release evidence, and runtime audit log
+    export:
+      allowed: no
+      review_required: yes
+      channel: support ticket attachment after owner approval
+  user_context:
+    label: Runtime user context
+    classification: restricted
+    owner: Platform Owner
+    purpose: Authorize governed screens and write audit events for production actions.
+    access_roles:
+    - operator
+    - maintainer
+    - admin
+    pii: yes
+    retention: P30D
+    refresh: per_session
+    lineage: authentication provider and session metadata
+    export:
+      allowed: no
+      review_required: yes
+      channel: privacy-approved incident evidence only
+controls:
+  masking: Mask direct identifiers in UI logs and support exports unless an incident
+    owner approves disclosure.
+  row_level_access: Apply shinyappkit_policy() roles before rendering governed routes
+    or data extracts.
+  secret_handling: Reference deployment secret names only; never commit values in
+    config, manifests, logs, or evidence.
+  audit_events:
+  - data_access
+  - export_request
+  - policy_denied
+privacy:
+  personal_data: yes
+  privacy_owner: Data Protection Owner
+  dpi_review: required
+  review_cadence: quarterly

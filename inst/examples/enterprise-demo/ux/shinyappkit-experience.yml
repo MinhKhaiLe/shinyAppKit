@@ -1,0 +1,72 @@
+schema_version: shinyappkit.experience.v1
+app: ShinyAppKit Enterprise Demo
+product:
+  primary_users:
+  - business_user
+  - operator
+  - maintainer
+  decisions:
+  - Understand current operational state
+  - Move from signal to responsible action
+navigation:
+  screens:
+  - route: overview
+    label: Overview
+    purpose: Give users an immediate view of current status, priority metrics, and
+      next actions.
+    roles:
+    - business_user
+    - operator
+    - maintainer
+  - route: operations
+    label: Operations
+    purpose: Expose readiness, quality gates, audit tail, and release health to support
+      users.
+    roles:
+    - operator
+    - maintainer
+    - admin
+workflows:
+  decision_review:
+    label: Review status and choose next action
+    persona: business_user
+    entry_point: overview route
+    success_outcome: The user can identify state, risk, and the next accountable action
+      without leaving the screen.
+    criticality: high
+    states:
+      empty: Show a calm empty state with the expected data source and owner.
+      loading: Show progress within 250ms and keep the layout stable.
+      error: Show a recoverable error with support context and no lost navigation
+        state.
+      success: Show status, trend, and action affordances in the primary scan path.
+  incident_triage:
+    label: Triage production health
+    persona: operator
+    entry_point: operations route
+    success_outcome: The operator can classify impact, find evidence, and start rollback
+      or escalation.
+    criticality: business-critical
+    states:
+      empty: Explain which health evidence is missing and how to generate it.
+      loading: Keep quality, readiness, and audit regions visually anchored while
+        data refreshes.
+      error: Show failed evidence source, remediation, and escalation owner.
+      success: Group readiness, gates, incidents, and release evidence by urgency.
+accessibility:
+  wcag: 2.2 AA
+  keyboard_navigation: yes
+  focus_visible: yes
+  color_contrast: '>= 4.5:1'
+  screen_reader_labels: yes
+interaction:
+  density: comfortable
+  latency_feedback_ms: 250.0
+  destructive_actions: Require confirmation, role permission, and audit event.
+  recovery_pattern: Prefer undo, rollback, or clear remediation over dead-end errors.
+measurement:
+  usability_signals:
+  - task_completion
+  - time_to_decision
+  - error_recovery
+  review_cadence: quarterly

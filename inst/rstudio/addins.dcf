@@ -1,0 +1,24 @@
+Name: Box Module Navigator
+Description: Öffnet alle in Box::use() referenzierten Moduldateien, die einen "/" enthalten.
+Binding: open_module_links_in_gadget
+Interactive: true
+
+Name: Show .R files in the project (Tree View)
+Description: Zeigt alle .R-Dateien im Projektbaum in einer Shiny-Gadget-Baumansicht.
+Binding: browse_project_scripts_tree
+Interactive: true
+
+Name: Update box::use()
+Description: Aktualisiert dein aktuelles Skript mit der box::use()-Anweisung.
+Binding: update_box_use_statements_in_script
+Interactive: true
+
+Name: Set Description
+Description: Startet eine R Shiny App zur Bearbeitung des Description file.
+Binding: set_description
+Interactive: true
+
+Name: Go To Module
+Description: Navigate to the module under the cursor based on box::use() reference
+Binding: go_to_module
+Interactive: false

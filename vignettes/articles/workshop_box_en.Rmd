@@ -1,0 +1,157 @@
+---
+title: "Introduction to `box::use()` in R"
+output: html_document
+---
+
+# Introduction to `box::use()`
+
+In this workshop, you will learn how to use the **`box`** package in R to organize and structure your code in a modular way. Even if you have little experience with R or Shiny, you'll understand how **`box::use()`** can help you write clean and reusable code.
+
+
+
+## What is `box::use()`?
+
+**`box::use()`** is a function from the **`box`** package in R that allows you to modularize and organize different parts of your R code. This helps make your code cleaner and easier to maintain, especially in larger projects.
+
+Imagine you are building a complex house. Instead of putting everything in one large room, you divide it into different rooms. **`box::use()`** does something similar for your code: it breaks it into modules, where each module handles a specific task.
+
+
+
+## Why use `box::use()`?
+
+Here are a few reasons why you should use **`box::use()`** in your R project:
+
+- **Modularity**: Instead of placing all your code in one file, you can split it into various modules. Each module handles a specific task, such as reading data, performing calculations, or creating plots.
+  
+- **Reusability**: Once you've written a module, you can reuse it in different projects. There's no need to rewrite the same code.
+
+- **Maintainability**: Modular code is easier to understand and maintain. If you need to fix an error or extend your code, you only need to modify the specific module.
+
+
+
+## How does `box::use()` work?
+
+With **`box::use()`**, you can include other R scripts and functions into your project. This works similarly to how you import libraries in other programming languages.
+
+Here's a simple example:
+
+```{r  , eval=F}
+box::use(
+  ./R/math_functions  # Import a module containing mathematical functions
+)
+
+# Use a function from the module
+result <- math_functions$sum_numbers(c(1, 2, 3, 4, 5))
+print(result)
+```
+
+In this example, the **`math_functions`** module is imported, and then we use the **`sum_numbers()`** function from that module to calculate the sum of a list of numbers.
+
+
+
+## A practical example: Calculate the sum
+
+Let’s walk through a practical example to understand how **`box::use()`** works in practice.
+
+Imagine you have a module called **`math_functions`**, which contains a function for calculating the sum of a list of numbers. The module looks like this:
+
+**File: `R/math_functions.r`**
+
+```{r  , eval=F}
+box::export(sum_numbers)
+
+sum_numbers <- function(numbers) {
+  sum(numbers)
+}
+```
+
+To use this module in your main script, you can import it with **`box::use()`**:
+
+```{r  , eval=F}
+# Import the module
+box::use(
+  ./R/math_functions
+)
+
+# Use the function from the module
+numbers <- c(10, 20, 30, 40, 50)
+result <- math_functions$sum_numbers(numbers)
+
+cat("The sum is:", result)
+```
+
+
+
+## Benefits of `box::use()` in Shiny
+
+When working with **Shiny**, **`box::use()`** helps you modularize the server and UI code. This is especially useful when building larger **Shiny** applications, as it allows you to split different parts of the application into separate modules.
+
+Here’s a simple example of how you can create a Shiny module using **`box::use()`**:
+
+```{r  , eval=F}
+box::use(
+  shiny [fluidPage, textInput, textOutput, renderText, shinyApp]
+)
+
+# UI Module
+mod_ui <- function(id) {
+  ns <- NS(id)
+  fluidPage(
+    textInput(ns("text"), "Enter text:"),
+    textOutput(ns("output"))
+  )
+}
+
+# Server Module
+mod_server <- function(id) {
+  moduleServer(id, function(input, output, session) {
+    output$output <- renderText({
+      paste("You entered:", input$text)
+    })
+  })
+}
+
+# Main Shiny App
+ui <- fluidPage(
+  mod_ui("mod1")
+)
+
+server <- function(input, output, session) {
+  mod_server("mod1")
+}
+
+shinyApp(ui, server)
+```
+
+In this example, we split the UI and server logic into separate modules. This makes the code more organized and easier to maintain.
+
+
+
+## Summary
+
+You have now learned what **`box::use()`** is, how it works, and its benefits. Here are the key points:
+
+- **Modular code** is cleaner and easier to maintain.
+- **Reusability** means you can use the same modules in multiple projects.
+- **`box::use()`** helps you organize your code in R and **Shiny**.
+
+When working on larger projects in R, **`box::use()`** will help you stay organized and keep your code efficient.
+
+
+
+## Next Steps
+
+Now that you know the basics of **`box::use()`**, you can:
+
+1. Write your own modules and integrate them into different projects.
+2. Learn more about the **box** package by reading the [documentation](https://klmr.me/box/).
+3. Build and organize modular **Shiny** applications.
+
+Experiment with **`box::use()`** and see how it helps you keep your R code clean and maintainable!
+
+
+
+## Additional Resources
+
+- [Official Documentation for the `box` Package](https://klmr.me/box/)
+- [Shiny Website](https://shiny.rstudio.com/)

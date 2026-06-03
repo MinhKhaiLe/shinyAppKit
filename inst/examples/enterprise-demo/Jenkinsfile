@@ -1,0 +1,24 @@
+pipeline {
+  agent any
+
+  stages {
+    stage('Enterprise Gates') {
+      steps {
+        sh "Rscript -e \"shinyAppKit::validate_enterprise_readiness('.', quiet = TRUE); shinyAppKit::run_enterprise_quality_gates('.', gates = c('parse', 'readiness', 'benchmark', 'frontend'), quiet = TRUE)\""
+      }
+    }
+
+    stage('Visual Evidence') {
+      steps {
+        sh 'npm ci'
+        sh 'npm run lint'
+        sh 'npm run visual:capture'
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'release/visual/**/*.png, release/visual/shinyappkit-visual-artifacts.yml, release/visual/playwright-report/**', fingerprint: true, allowEmptyArchive: false
+        }
+      }
+    }
+  }
+}

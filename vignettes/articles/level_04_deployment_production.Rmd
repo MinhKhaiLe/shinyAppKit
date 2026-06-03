@@ -1,0 +1,244 @@
+---
+title: "Level 4 — Deployment & Production"
+output: html_document
+---
+
+```{=html}
+<section class="level-hero">
+  <div class="lp-card">
+    <div class="lp-card__body">
+      <div class="level-hero-left">
+        <div class="level-kicker">
+          <span class="badge text-bg-danger">Level 4</span>
+          <span class="ms-2">Deployment &amp; Production</span>
+        </div>
+    
+        <h1 class="level-title">Ship with confidence. Reduce operational risk.</h1>
+    
+        <p class="level-subtitle">
+          Outcome: A reproducible, observable, and predictable deployment setup.
+          You know what is running, why it is running, and how to fix it.
+        </p>
+    
+        <div class="level-cta d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-primary btn-lg" href="#start">Open deployment guide</a>
+          <a class="btn btn-outline-secondary btn-lg" href="ariticles__index.html">Back to overview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">What you will have after this level</h2>
+  <p class="lp-section__hint">Concrete outcomes. This is what “done” means.</p>
+
+  <div class="lp-card__body">
+    <ul class="mb-0">
+      <li>a deployment process you can explain and repeat</li>
+      <li>fewer “hotfix in prod” situations</li>
+      <li>a clear separation between build, deploy, and runtime</li>
+      <li>operational confidence instead of reactive firefighting</li>
+    </ul>
+  </div>
+</section>
+```
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">Who this level is for</h2>
+  <p class="lp-section__hint">
+    If this is your situation, follow the guide. Otherwise, skim and move on.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li>Your app is used by others — not just by you.</li>
+          <li>Downtime or wrong results have real consequences.</li>
+          <li>You want fewer surprises after deployment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="start" style="margin-top:156px;">
+  <h2 class="lp-section__title">The production mindset</h2>
+  <p class="lp-section__hint">
+    Production is not about tooling. It is about <strong>risk management</strong>.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <h3 class="h5 mb-2">Core principles</h3>
+        <ul class="mb-0">
+          <li><strong>Reproducibility beats heroics.</strong> If it cannot be reproduced, it is not fixed.</li>
+          <li><strong>Explicit beats implicit.</strong> Configuration, versions, and dependencies must be visible.</li>
+          <li><strong>Fail fast, fail contained.</strong> Errors should be detectable and local.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="deployment-guide">
+  <h2 class="lp-section__title">Shiny deployment guide (checklist-driven)</h2>
+  <p class="lp-section__hint">
+    This guide is intentionally opinionated. It favors clarity and repeatability over flexibility.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+
+        <h3 class="h5 mb-2">Shiny Deployment Guide</h3>
+        <p class="text-muted mb-3">
+          A practical, experience-driven checklist for deploying Shiny applications
+          reliably and securely using Docker.
+        </p>
+
+        <ul class="mb-3">
+          <li>Build vs. runtime separation</li>
+          <li>Configuration via environment</li>
+          <li>Deterministic package installation</li>
+          <li>Minimal images and clear entrypoints</li>
+        </ul>
+
+        <a class="btn btn-primary btn-sm" href="ariticles__docker_shiny_app_deployment_guide.html">
+          Open deployment guide
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="non-goals">
+  <h2 class="lp-section__title">What this level deliberately does not cover</h2>
+  <p class="lp-section__hint">
+    Non-goals protect the baseline. These topics add complexity without reducing risk until the basics are stable.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-3">
+          <li>Cluster orchestration (Kubernetes, etc.)</li>
+          <li>Autoscaling strategies</li>
+          <li>Advanced monitoring stacks</li>
+        </ul>
+        <p class="text-muted mb-0">
+          These topics build on a stable deployment baseline.
+          Without that baseline, they add complexity without reducing risk.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="failure-modes">
+  <h2 class="lp-section__title">Common production failures this level prevents</h2>
+  <p class="lp-section__hint">These are the failure modes the baseline is designed to remove.</p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li><strong>“Works on my machine”</strong> → missing reproducibility.</li>
+          <li><strong>Unknown versions in production</strong> → no rollback path.</li>
+          <li><strong>Hidden configuration</strong> → debugging by guesswork.</li>
+          <li><strong>Manual deployment steps</strong> → fragile and error-prone.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="completion">
+  <h2 class="lp-section__title">Completion criteria</h2>
+  <p class="lp-section__hint">You can consider this level complete when these statements are true.</p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <h3 class="h5 mb-2">Definition of done</h3>
+        <ul class="mb-0">
+          <li>You can rebuild the production image from scratch.</li>
+          <li>You know exactly which code version is running.</li>
+          <li>Configuration changes do not require code changes.</li>
+          <li>A failed deploy does not require emergency fixes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="wrap-up">
+  <h2 class="lp-section__title">Where this leaves you</h2>
+  <p class="lp-section__hint">
+    At this point, you have a complete system: architecture, workflows, automation, and production readiness.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <p class="mb-0">
+          Further improvements are context-specific — not framework problems.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="next">
+  <h2 class="lp-section__title">Next step</h2>
+  <p class="lp-section__hint">Close the loop. Return to the framework overview.</p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+          <div>
+            <div class="doc-nav-label">Previous</div>
+            <a class="btn btn-outline-secondary" href="ariticles__level_03_architecture_automation.html">← Level 3</a>
+          </div>
+
+          <div class="text-end ms-auto">
+            <div class="doc-nav-label">Next</div>
+            <a class="btn btn-primary" href="ariticles__index.html">Back to framework overview</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+

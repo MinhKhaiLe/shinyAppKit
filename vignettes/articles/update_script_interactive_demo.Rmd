@@ -1,0 +1,113 @@
+---
+title: "Interactive Demo: update_box_use_statements_in_script"
+output:
+  html_document:
+    theme: cerulean
+runtime: shiny
+---
+
+
+
+
+```{r, include=FALSE}
+# (Optional) Falls du pakete wie shinyAce noch nicht installiert hast:
+# install.packages("shinyAce")
+library(shiny)
+library(bslib)
+library(shinyAce)       # Für ein schönes Code-Editor-Feld
+
+```
+
+Interaktive Demo
+Gib im Textfeld ein R-Skript ein – idealerweise enthält es bereits ein box::use()-Statement (oder auch nicht). Beim Klick auf den Button wird das Skript über update_box_use_statements_in_script() aktualisiert und das Ergebnis angezeigt.
+
+```{r, echo=FALSE}
+# Quelle der Update-Funktion (Passe den Pfad ggf. an)
+source("../R/update_box_use_statements_in_script.R")
+
+# Beispielinhalt für ein R-Skript als Zeichenkette
+sample_script <- "
+#' ============================================================================
+#' UI PART OF MODULE
+#' ============================================================================
+
+#' UI Module
+#' 
+#' This function creates the UI for the t module. It is responsible for
+#' defining all UI components that will be rendered in the app.
+#' 
+#' @param id Namespace ID to create unique identifiers for UI components.
+#' @return A tagList containing the UI elements for this module.
+#' @export
+mod_t_ui <- function(id) {
+
+  # Create a namespace function for the module to avoid ID collisions
+  ns <- NS(id)
+
+  # Return a tagList containing all UI components for the module
+  tagList(
+    # Numeric input for charge number
+    numericInput(ns('charge'),
+                 label = 'Charge Number',
+                 value = NULL,
+                 min = 99999)
+  )
+}
+
+
+#' ============================================================================
+#' SERVER PART OF MODULE
+#' ============================================================================
+
+#' Server Module
+#' 
+#' This function defines the server-side logic for the t module.
+#' It handles reactive expressions and interactions with the UI defined in
+#' `mod_t_ui`.
+#' 
+#' @param id Namespace ID to create unique identifiers for inputs/outputs.
+#' @return Reactive values and other server-side logic for the module.
+#' @export
+mod_t_server <- function(id) {
+
+  moduleServer(id, function(input, output, session) {
+
+    data_output <- reactiveValues(charge = NULL)
+
+    observe({
+      print(input$charge)
+      data_output$charge <- input$charge
+    })
+
+    return(data_output)
+  })
+}
+
+
+# ========================================================================
+# OPTIONAL: STANDALONE APP (für Testzwecke)
+# ========================================================================
+if (interactive()) {
+
+  ui <- page_navbar(
+    title = 'Shiny App with bslib',
+    theme = bs_theme(bootswatch = 'cosmo'),
+    nav_panel(
+      title = 'Main Panel',
+      mod_t_ui('t_module')
+    )
+  )
+
+  server <- function(input, output, session) {
+    mod_t_server('t_module')
+  }
+
+  shinyApp(ui, server)
+}
+
+"
+tmp <- tempfile(fileext = ".R")
+writeLines(sample_script, tmp)
+update_box_use_statements_in_script(tmp,app = T)
+
+```

@@ -1,0 +1,36 @@
+schema_version: shinyappkit.demo_app.v1
+app:
+  title: ShinyAppKit Enterprise Demo
+  description: Maintained enterprise demo app for ShinyAppKit.
+  package: enterprisedemo
+  version: 0.0.0.9000
+entrypoint: app.R
+run:
+  local: shiny::runApp('.')
+  installed: shiny::runApp(system.file('examples', 'enterprise-demo', package = 'shinyAppKit'))
+routes:
+- overview
+- operations
+required_quality_gates:
+- parse
+- readiness
+- benchmark
+- frontend
+- feature_flags
+- operations_slo
+- performance_budget
+- dependency_inventory
+- data_governance
+- security_controls
+- license_strategy
+- workflow_contract
+- design_tokens
+- experience_contract
+- visual_review
+evidence_files:
+- governance/shinyappkit-data-governance.yml
+- governance/shinyappkit-license-strategy.yml
+- governance/shinyappkit-workflows.yml
+- security/shinyappkit-security.yml
+- release/visual/shinyappkit-visual-artifacts.yml
+- Jenkinsfile

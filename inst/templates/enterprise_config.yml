@@ -1,0 +1,36 @@
+default:
+  app:
+    name: "{{APP_NAME}}"
+    env: "default"
+    log_level: "INFO"
+  features:
+    beta: false
+    diagnostics_panel: false
+  security:
+    secrets_provider: "environment"
+    require_authenticated_user: true
+
+quality:
+  app:
+    name: "{{APP_NAME}}"
+    env: "quality"
+    log_level: "DEBUG"
+  features:
+    beta: true
+    diagnostics_panel: true
+  security:
+    secrets_provider: "environment"
+    require_authenticated_user: true
+
+production:
+  app:
+    name: "{{APP_NAME}}"
+    env: "production"
+    log_level: "WARN"
+  features:
+    beta: false
+    diagnostics_panel: false
+  security:
+    secrets_provider: "environment"
+    require_authenticated_user: true
+

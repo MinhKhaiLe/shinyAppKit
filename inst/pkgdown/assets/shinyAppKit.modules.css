@@ -1,0 +1,168 @@
+.module-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:1.6rem;
+  margin-top:1.6rem;
+}
+
+.module-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:1.25rem 1.25rem 1rem 1.25rem;
+  box-shadow:0 2px 10px rgba(0,0,0,0.04);
+}
+
+.module-card:hover{
+  box-shadow:0 6px 22px rgba(0,0,0,0.07);
+}
+
+.module-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem;}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  font-size:.75rem;
+  padding:.25rem .6rem;
+  border-radius:999px;
+  font-weight:600;
+  border:1px solid transparent;
+}
+
+/* maturity */
+.badge-experimental{background:#fff7ed;color:#9a5b13;border-color:#fed7aa;}
+.badge-stable{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+.badge-production{background:#eef2ff;color:#3730a3;border-color:#c7d2fe;}
+.badge-unknown{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb;}
+
+/* domain */
+.badge-domain{background:#f8fafc;color:#475569;border-color:#e2e8f0;}
+
+.module-title{margin:0 0 .35rem 0;font-size:1.25rem;}
+.module-outcome{margin:0 0 1rem 0;color:#4b5563;min-height:2.6em;}
+
+.module-footer{
+  border-top:1px solid #f1f5f9;
+  padding-top:.9rem;
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+}
+
+.module-owner{color:#6b7280;font-size:.85rem;}
+.module-reviewed{color:#9ca3af;font-size:.8rem;}
+.module-link{font-weight:600;text-decoration:none;}
+.module-link:hover{text-decoration:underline;}
+
+.module-meta {
+  margin-bottom: 0.75rem;
+}
+.module-owner {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  color: #6b7280;
+}
+
+.module-reviewed {
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+  color: #9ca3af;
+}
+
+.domain {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.status-production {
+  background: #e6f4ea;
+  color: #1e7e34;
+}
+
+.status-experimental {
+  background: #fff4e5;
+  color: #b26a00;
+}
+
+.status-deprecated {
+  background: #fde8e8;
+  color: #b91c1c;
+}
+
+.domain-core {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+/* shinyAppKit consumer API cards */
+
+.eak-card{
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fafafa;
+  margin: 12px 0;
+}
+
+.eak-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom: 6px;
+}
+
+.eak-name code{
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: transparent;
+  padding: 0;
+}
+
+.eak-badge{
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.eak-body{
+  margin: 6px 0 8px 0;
+}
+
+.eak-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin: 6px 0 4px 0;
+}
+
+.eak-chip{
+  font-size: 0.85rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #eaeaea;
+  background: #fff;
+}
+
+.eak-chip code{
+  background: transparent;
+  padding: 0;
+}
+
+.eak-shape{
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #ededed;
+}
+
+.eak-shape > div{
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.eak-shape ul{
+  margin: 0;
+  padding-left: 18px;
+}

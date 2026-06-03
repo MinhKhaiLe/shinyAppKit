@@ -1,0 +1,58 @@
+schema_version: shinyappkit.design_tokens.v1
+app: shinyAppKit
+colors:
+  primary: '#A9003D'
+  accent: '#006B5F'
+  neutral: '#2B2F33'
+  surface: '#FFFFFF'
+  surface_muted: '#F7F8FA'
+  border: '#D6DADE'
+  success: '#287D3C'
+  warning: '#B7791F'
+  danger: '#B42318'
+  info: '#175CD3'
+status:
+  success:
+    foreground: '#05603A'
+    background: '#ECFDF3'
+  warning:
+    foreground: '#93370D'
+    background: '#FFFAEB'
+  danger:
+    foreground: '#B42318'
+    background: '#FEF3F2'
+  info:
+    foreground: '#175CD3'
+    background: '#EFF8FF'
+typography:
+  family: Inter, Segoe UI, Arial, sans-serif
+  body_min_px: 14.0
+  line_height: 1.45
+  letter_spacing: '0'
+  viewport_scaled: no
+spacing:
+  compact: 0.65rem
+  comfortable: 0.9rem
+  section: 1.25rem
+radius:
+  control: 8px
+  card: 8px
+  badge: 8px
+components:
+  target_min_px: 44.0
+  stable_layout: yes
+  button:
+    min_height_px: 44.0
+    icon_tooltips: yes
+  input:
+    min_height_px: 44.0
+  card:
+    max_radius_px: 8.0
+    nested_cards: no
+states:
+  focus: 3px visible outline with 2px offset
+  hover: border and color change without layout shift
+  disabled: reduced emphasis while keeping text readable
+  loading: stable skeleton or progress indicator within the existing layout
+  empty: actionable empty state with expected source and owner
+  error: recoverable message with remediation and escalation context

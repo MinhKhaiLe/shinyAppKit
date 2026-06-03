@@ -1,0 +1,177 @@
+---
+title: "Schnellstart mit dem Shiny Framework"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+number_sections: true
+vignette: >
+  %\VignetteIndexEntry{Schnellstart mit dem Shiny Framework}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+<div id="progress-bar"></div>
+
+## 1. Shiny Apps, die langfristig funktionieren
+
+<img src="shinyAppKit_badges.png" alt="ShinyAppKit Badges" align="right" width="150"/>
+
+Fast jede Shiny-App startet gleich:  
+Eine gute Idee, ein schneller Prototyp – und dann wächst das Projekt.
+
+Was oft fehlt, ist **eine Struktur, die mitwächst**.
+
+- Wo gehört Logik hin?
+- Wie bleiben Änderungen lokal?
+- Wie vermeiden wir „nur kurz fixen“-Architektur?
+
+**shinyAppKit** ist kein Shortcut –  
+es ist ein **Framework für nachhaltige Entscheidungen**.
+
+---
+
+## 2. Was shinyAppKit bewusst *nicht* macht
+
+shinyAppKit versucht **nicht**, dir alles abzunehmen.
+
+Es gibt:<ul>
+- ❌ keinen magischen One-Click-Setup
+- ❌ keinen „Best-Practice-Generator“
+- ❌ kein Framework, das Denken ersetzt</ul>
+
+Stattdessen bekommst du:<ul>
+- ein klares Projektgerüst
+- Werkzeuge für sauberes Wachstum
+- Architektur, die erklärbar bleibt</ul>
+
+---
+
+## 3. Der empfohlene Einstieg: Projekt-Template
+
+Der Startpunkt ist **immer gleich**:
+
+> **Neues RStudio-Projekt → shinyAppKit Template**
+
+Dieses Template setzt:<ul>
+- eine klare Projektstruktur
+- saubere Trennung von UI, Logik und Modulen
+- alles, was du brauchst – nichts, was du noch nicht brauchst</ul>
+
+So entsteht von Anfang an ein Projekt, das **verstanden werden kann**.
+
+---
+
+## 4. Das mentale Modell der Projektstruktur
+
+Nach dem Anlegen sieht dein Projekt grob so aus:
+
+```{text}
+MyShinyApp/
+├── DESCRIPTION
+├── global.R
+├── server.R
+├── ui.R
+├── R/
+│   ├── modules/
+│   ├── functions/
+│   ├── layout/
+│   └── data/
+└── www/
+```
+
+Diese Struktur ist kein Selbstzweck.
+
+Sie sorgt dafür, dass:
+
+* Änderungen lokal bleiben
+* Module unabhängig wachsen können
+* neue Teammitglieder sich schnell orientieren
+
+---
+
+## 5. Module richtig aufbauen (wichtig!)
+
+Nicht jedes Modul braucht maximale Architektur.
+
+shinyAppKit bietet **zwei Wege** – bewusst.
+
+---
+
+### 5.1. Einfache Module: schnell & pragmatisch
+
+Für kleine, überschaubare Funktionalität:
+
+```{r, eval =FALSE}
+add_shiny_module(name = "my_module")
+```
+
+Geeignet wenn:
+
+* ein Modul eine klare Aufgabe hat
+* Logik überschaubar bleibt
+* schnelle Umsetzung wichtiger ist als Abstraktion
+
+👉 **Empfehlung:**
+So starten die meisten Module.
+
+---
+
+### 5.2. Größere Module: strukturiert & skalierbar
+
+Wenn Module wachsen, Teams größer werden oder Logik komplex wird:
+
+```{r, eval =FALSE}
+create_module(name = "quality_analysis")
+```
+
+Diese Module folgen dem **Derive / Apply / Server**-Prinzip:
+
+* **Derive**: Daten vorbereiten
+* **Apply**: Regeln & Transformationen
+* **Server**: Reaktive Orchestrierung
+
+Geeignet wenn:
+
+* Logik komplex ist
+* mehrere Personen am Modul arbeiten
+* Wartbarkeit entscheidend ist
+
+👉 Wichtig:
+Das ist **kein Overengineering**, sondern ein Werkzeug für den richtigen Zeitpunkt.
+
+---
+
+## 6. Build, Dokumentation & Deployment
+
+Wenn dein Projekt wächst, wächst auch der Anspruch:
+
+```{r, eval =FALSE}
+build()
+```
+
+Das erledigt für dich:
+
+* Build der App
+* Generierung der Dokumentation (pkgdown)
+* Vorbereitung für Deployment
+
+Die Dokumentation ist kein Extra –
+sie ist **Teil des Produkts**.
+
+---
+
+## 7. Fazit: Ein Framework, das mitdenkt
+
+shinyAppKit gibt dir:
+
+* Struktur ohne Starrheit
+* Freiheit ohne Chaos
+* einfache Wege – und klare Upgrades
+
+Du startest **einfach**
+und skalierst **bewusst**.
+
+Genau so entstehen Shiny-Apps,
+die nicht nur funktionieren – sondern bleiben.
+

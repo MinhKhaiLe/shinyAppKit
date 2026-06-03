@@ -1,0 +1,367 @@
+---
+title: "Do & Don’t by File"
+output: html_document
+vignette: >
+  %\VignetteIndexEntry{Do & Don’t by File}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+<div id="progress-bar"></div>
+```{=html}
+<style>
+/* =============================================================================
+   Learning Path Sidebar (Level 2)
+   pkgdown-safe, Bootstrap 3 compatible
+   Scope: body.lp-level-2
+   ========================================================================== */
+
+body.lp-level-2 .lp-side{
+  position: sticky;
+  top: 90px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+}
+
+body.lp-level-2 .lp-side-title{
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+body.lp-level-2 .lp-side-group{
+  margin-top: 10px;
+}
+
+body.lp-level-2 .lp-side-group-title{
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: rgba(17,24,39,0.60);
+  font-weight: 800;
+  margin: 10px 0 6px;
+}
+
+body.lp-level-2 .lp-side-link{
+  display: block;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  color: #111827 !important;
+  border: 1px solid transparent;
+}
+
+body.lp-level-2 .lp-side-link:hover{
+  background: rgba(169,0,61,0.06);
+  border-color: rgba(169,0,61,0.14);
+}
+
+body.lp-level-2 .lp-side-link.is-active{
+  background: rgba(169,0,61,0.10);
+  border-color: rgba(169,0,61,0.18);
+}
+
+body.lp-level-2 .lp-side-kicker{
+  display: block;
+  font-weight: 800;
+}
+
+body.lp-level-2 .lp-side-desc{
+  display: block;
+  font-size: 0.90rem;
+  color: rgba(17,24,39,0.65);
+  margin-top: 2px;
+}
+
+body.lp-level-2 .lp-side-foot{
+  margin-top: 12px;
+  font-size: 0.90rem;
+  color: rgba(17,24,39,0.60);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding-top: 10px;
+}
+
+@media (max-width: 992px){
+  body.lp-level-2 .lp-side{
+    position: static;
+    top: auto;
+    margin-bottom: 16px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.body.classList.add("lp-level-2");
+
+  var sidebarCol = document.querySelector(".container.template-article .col-md-3");
+  if (!sidebarCol) return;
+
+  var side = document.createElement("nav");
+  side.className = "lp-side";
+  side.setAttribute("aria-label", "Learning Path");
+
+  side.innerHTML = `
+    <div class="lp-side-title">Learning Path</div>
+
+    <div class="lp-side-group">
+      <div class="lp-side-group-title">Level 2 — Modular Thinking</div>
+
+      <a class="lp-side-link is-active" href="articles__level_02_modular_thinking.html">
+        <span class="lp-side-kicker">Level 2 overview</span>
+        <span class="lp-side-desc">Make change safe. Make ownership clear.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#outcome">
+        <span class="lp-side-kicker">What you will have</span>
+        <span class="lp-side-desc">The result you’re building towards.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#start">
+        <span class="lp-side-kicker">Start the sequence</span>
+        <span class="lp-side-desc">Read top to bottom. No skipping.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#prereq">
+        <span class="lp-side-kicker">Prerequisite: box::use()</span>
+        <span class="lp-side-desc">Do this first if imports are new to you.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#failure-modes">
+        <span class="lp-side-kicker">Failure modes</span>
+        <span class="lp-side-desc">What this level prevents.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_02_modular_thinking.html#next">
+        <span class="lp-side-kicker">Next step</span>
+        <span class="lp-side-desc">Continue to Level 3 when repetition hurts.</span>
+      </a>
+    </div>
+
+    <div class="lp-side-group">
+      <div class="lp-side-group-title">Context</div>
+
+      <a class="lp-side-link" href="articles__level_01_foundations.html">
+        <span class="lp-side-kicker">Back to Level 1 — Foundations</span>
+        <span class="lp-side-desc">Structure first. Then modularity.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__index.html">
+        <span class="lp-side-kicker">Back to Learning Path overview</span>
+        <span class="lp-side-desc">All levels at a glance.</span>
+      </a>
+
+      <a class="lp-side-link" href="articles__level_03_architecture_automation.html">
+        <span class="lp-side-kicker">Jump to Level 3 — Architecture</span>
+        <span class="lp-side-desc">Enforce consistency. Automate repetition.</span>
+      </a>
+    </div>
+
+    <div class="lp-side-foot">
+      Recommended order: Level 1 → 4. Jump when you need a specific topic.
+    </div>
+  `;
+
+  // Replace default TOC with Learning Path sidebar
+  sidebarCol.innerHTML = "";
+  sidebarCol.appendChild(side);
+});
+</script>
+```
+
+
+## How to use this document
+
+This is **not** a learning guide.  
+Use it as:<ul>
+- a **review checklist** (PRs)
+- a **refactoring guardrail**
+- a **shared standard** for team consistency</ul>
+
+If you are new to this system, read **Module Architecture** first.
+
+---
+
+## The rule behind all rules
+
+Each file has **one responsibility**.  
+If you violate that boundary, the module will still *run* — but it will slowly become:  <ul>
+- harder to debug
+- harder to test
+- harder to review
+- harder to maintain</ul>
+
+These rules exist to prevent *structural decay*.
+
+---
+
+## Quick map (where things belong)
+
+| If you are doing… | It belongs in… |
+|---|---|
+| defining layout and containers | `mod_*_ui.R` |
+| wiring reactives / observers | `mod_*_server.R` |
+| making decisions / computing a model | `mod_*_derive.R` |
+| calling `update*()` / `renderUI` | `mod_*_apply.R` |
+| reproducing bugs / scenarios | `dev_*_app.R` |
+
+---
+
+## `mod_*_ui.R` — UI structure only
+
+**Goal:** define what exists, not how it behaves.
+
+### ✅ DO  
+- define layout and containers (`tagList`, `div`, `bslib` components, etc.)
+- define input/output *placeholders* (e.g., `selectInput`, `uiOutput`, `plotOutput`)
+- keep everything namespaced with `NS(id)`
+- keep UI code declarative and predictable
+- keep optional UI pieces *structural* (e.g., panels that exist regardless of data)
+
+### ❌ DON’T
+- no `reactive()`, `observe*()`, `render*()`
+- no data access or filtering
+- no conditional UI based on data state (“if data empty…” belongs to server/apply)
+- no mutation of module state
+- no side effects (file IO, DB calls)
+
+### Review blockers (PR should not pass)
+- any Shiny server function used in UI file
+- UI created based on dataset or reactive values
+
+---
+
+## `mod_*_server.R` — orchestration only
+
+**Goal:** wire inputs → derive model → apply updates → expose API.
+
+### ✅ DO
+- use `moduleServer()`
+- define reactive flows (`reactive`, `eventReactive`, `observeEvent`)
+- call `*_derive` functions for all decisions
+- call `*_apply` functions for UI updates
+- expose a stable return list (public API)
+- keep reactive graph readable (few, named reactives; avoid “spaghetti”)
+
+### ❌ DON’T
+- don’t hide business rules inside observers
+- don’t compute complex transformations inside server
+- don’t build UI here (UI belongs to UI file; apply only updates existing controls)
+- don’t rely on global state
+- don’t introduce “silent” dependencies (things that only work if some other module ran first)
+
+### Review blockers
+- complex filtering/aggregation not delegated to `*_derive`
+- direct `update*()` calls scattered everywhere instead of via `*_apply`
+- return list changes without a documented reason
+
+---
+
+## `mod_*_derive.R` — decisions & models (pure)
+
+**Goal:** make every decision explicit and testable.
+
+### ✅ DO
+- write pure functions with explicit inputs and outputs
+- validate inputs early (and fail loudly)
+- return a **model**: list/data.frame/vectors that describe what should happen
+- keep functions small and composable
+- name functions for decisions (e.g., `derive_choices_model`, `derive_defaults`, `derive_visibility`)
+
+### ❌ DON’T
+- no Shiny imports (`input`, `output`, `session`, `update*`, `showNotification`)
+- no side effects (no file IO, DB writes, options(), global assignment)
+- no random results unless explicitly injected (e.g., pass a seed or RNG as input)
+- no hidden assumptions (e.g., “column X always exists” without checks)
+
+### Review blockers
+- any reference to Shiny session/input/output
+- “derive” function that mutates data in-place without returning a model
+- logic implemented in server that could be a pure derive function
+
+---
+
+## `mod_*_apply.R` — UI side effects only
+
+**Goal:** translate models into UI updates predictably.
+
+### ✅ DO
+- perform `update*()` calls (selectInput/selectizeInput/numericInput, etc.)
+- map model → UI:
+  - choices and selection
+  - labels and tooltips
+  - enable/disable/show/hide
+- guard defensively:
+  - empty choice sets
+  - invalid selections
+  - missing values
+- keep functions small and idempotent where possible
+
+### ❌ DON’T
+- don’t decide what should happen (that belongs in derive)
+- don’t perform data filtering/aggregation
+- don’t create UI elements (layout belongs to UI file)
+- don’t embed complex branching logic (it should already be in the model)
+
+### Review blockers
+- business rules living in apply (“if threshold > 3 then…”)
+- apply functions that fetch data or compute models
+
+---
+
+## `dev_*_app.R` — isolated development harness
+
+**Goal:** enable fast iteration, reliable reproduction, and low-friction debugging.
+
+### ✅ DO
+- run the module in isolation with mock/example data
+- include a small set of scenarios:
+  - minimal valid state
+  - empty/no-data state
+  - edge-case state (invalid flags, multiple selections, etc.)
+- optionally show returned module API in a debug panel
+- keep it runnable without infrastructure dependencies by default
+
+### ❌ DON’T
+- don’t wire production DB/credentials by default
+- don’t embed production routing or app navigation
+- don’t include unrelated modules unless needed for reproduction
+
+### Review blockers
+- dev app requires DB access to start
+- dev app diverges from module API (e.g., uses internal state directly)
+
+---
+
+## Naming conventions (strict but simple)
+
+- UI function: `mod_<name>_ui(id, ...)`
+- Server function: `mod_<name>_server(id, ...)`
+- Derive file: `mod_<name>_derive.R` with `derive_*` functions
+- Apply file: `mod_<name>_apply.R` with `apply_*` functions
+- Dev harness: `dev_<name>_app.R`
+
+---
+
+## PR review checklist (copy/paste)
+
+Use this list in every review:
+
+- [ ] UI file contains no reactivity and no data logic  
+- [ ] Server contains orchestration, not decisions  
+- [ ] Decisions live in `*_derive` and are unit-testable  
+- [ ] UI updates live in `*_apply`  
+- [ ] Module returns a stable public API (list of reactives)  
+- [ ] dev app runs in isolation and includes at least one minimal scenario  
+- [ ] Any new rule is documented in this file (if it affects standards)
+
+---
+
+## If you remember one thing
+
+- `derive_*` decides  
+- `apply_*` executes  
+- `server` orchestrates  
+- `ui` provides structure  
+- `dev` keeps you safe

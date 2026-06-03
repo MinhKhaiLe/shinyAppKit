@@ -1,0 +1,48 @@
+schema_version: shinyappkit.visual_artifacts.v1
+generated_at: 2026-06-03 00:41:59 +0200
+app: shinyAppKit
+review_file: ux/shinyappkit-visual-review.yml
+artifact_dir: release/visual
+artifacts:
+- id: overview_default
+  route: overview
+  viewport: desktop
+  state: default
+  contract_screenshot: visual/overview-desktop.png
+  file: release/visual/overview-desktop.png
+  relative_path: release/visual/overview-desktop.png
+  width: 1440
+  height: 900
+  action: overwritten
+  source: generated_contract_preview
+  exists: yes
+  size: 21878
+  sha256: 02f30d8b3f3d9f300e1251b2c7d764da8fe43c9825a2536f9686974a111bf2dd
+- id: command_palette_search
+  route: overview
+  viewport: tablet
+  state: command_search
+  contract_screenshot: visual/command-palette-tablet.png
+  file: release/visual/command-palette-tablet.png
+  relative_path: release/visual/command-palette-tablet.png
+  width: 1024
+  height: 768
+  action: overwritten
+  source: generated_contract_preview
+  exists: yes
+  size: 20221
+  sha256: 447a79c4178fb9d9fe0bc89da31ece5dccd0dbdd094e1bf166a19eab36fa2e25
+- id: operations_health_mobile
+  route: operations
+  viewport: mobile
+  state: health_snapshot
+  contract_screenshot: visual/operations-mobile.png
+  file: release/visual/operations-mobile.png
+  relative_path: release/visual/operations-mobile.png
+  width: 390
+  height: 844
+  action: overwritten
+  source: generated_contract_preview
+  exists: yes
+  size: 14705
+  sha256: 10a8c00675e179d39f15006e03f80fa9355c4d427f29ae9a69918c6874ecf758

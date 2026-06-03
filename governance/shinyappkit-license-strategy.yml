@@ -1,0 +1,49 @@
+schema_version: shinyappkit.license_strategy.v1
+app: ShinyAppKit
+package:
+  name: shinyAppKit
+  version: 2.0.0
+  license: Proprietary
+  non_standard_license: yes
+  r_cmd_check_note_expected: yes
+audience:
+  internal_use: yes
+  external_distribution: no
+  commercial_distribution: no
+  owner: Legal Owner
+  review_cadence: per release
+decision:
+  status: approved_internal
+  approver_role: Legal Owner
+  evidence: DESCRIPTION uses a non-standard internal license; the R CMD check license
+    NOTE is expected and accepted for internal distribution.
+  external_release_blocked_until: Legal approves an external distribution license
+    or DESCRIPTION is standardized before publication.
+obligations:
+  license_notice:
+    label: Keep license notice and ownership visible in DESCRIPTION and release evidence.
+    required: yes
+    evidence: DESCRIPTION License field and release/shinyappkit-release-evidence.yml
+  dependency_license_review:
+    label: Review dependency licenses before release and archive the dependency inventory.
+    required: yes
+    evidence: compliance/shinyappkit-dependencies.yml
+  r_cmd_check_note_review:
+    label: Review the R CMD check license NOTE during every release candidate.
+    required: yes
+    evidence: R CMD check log and release evidence summary
+  external_distribution_review:
+    label: Require legal approval before publishing outside the internal audience.
+    required: yes
+    evidence: Release PR legal approval or standardized DESCRIPTION License
+release_controls:
+  required_checks:
+  - R CMD check license NOTE reviewed
+  - dependency inventory license review
+  - legal approval before external release
+  blocks_external_release: yes
+  note_policy: known_internal_note
+  evidence_files:
+  - DESCRIPTION
+  - compliance/shinyappkit-dependencies.yml
+  - release/shinyappkit-release-evidence.yml

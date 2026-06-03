@@ -1,0 +1,215 @@
+---
+title: "Introduction to `box::use()` in R"
+output: html_document
+---
+
+# Introduction to `box::use()`
+
+*Explicit dependencies. Predictable structure.*
+
+---
+
+## 1. The mental model (read this first)
+
+> **A `box` module is a namespace. It is not a script.**
+
+If you think in terms of *“sourcing files”*, you will misuse `box`.
+
+**Implications:**
+
+* Code inside a module does **not** leak into the global environment
+* Only explicitly exported objects are accessible
+* Every dependency must be imported explicitly
+* File boundaries are **architectural boundaries**
+
+This is intentional. Friction here prevents architectural decay later.
+
+---
+
+## 2. What problem `box::use()` actually solves
+
+`box::use()` exists to enforce **structural discipline** in R.
+
+It prevents:
+
+* hidden dependencies
+* accidental name clashes
+* “works because it was sourced earlier” bugs
+* unreviewable, entangled scripts
+
+If your codebase grows, these failures are inevitable without explicit imports.
+
+---
+
+## 3. Core rules (non-negotiable)
+
+1. **Modules depend downward, never sideways**
+2. **Imports are explicit, local, and minimal**
+3. **Access is always qualified** (`module$function`)
+4. **Exports define the public API — nothing else**
+
+If one of these feels annoying, that’s the point.
+
+---
+
+## 4. Minimal, correct example (no Shiny yet)
+
+### File structure
+
+```{text}
+R/
+  math.r
+  stats.r
+main.R
+```
+
+
+---
+
+### `R/math.r`
+
+```{r, eval=FALSE}
+#' Title
+#'
+#' @param x 
+#'
+#' @returns
+#' @export
+#'
+#' @examples
+sum_numbers <- function(x) {
+  sum(x)
+}
+```
+
+What this means:
+
+* `sum_numbers()` is public
+* everything else (if added later) is private by default
+
+---
+
+### `R/stats.r`
+
+```{r, eval=FALSE}
+box::use(
+  R/math
+)
+
+
+#' Title
+#'
+#' @param x 
+#'
+#' @returns
+#' @export
+#'
+#' @examples
+mean_numbers <- function(x) {
+  math$sum_numbers(x) / length(x)
+}
+```
+
+Key points:
+
+* `stats` **depends on** `math`
+* the dependency is explicit
+* access is qualified (`math$…`)
+* this file is now testable in isolation
+
+---
+
+### `main.R`
+
+```{r, eval=FALSE}
+options(box.path = getwd())
+box::use(
+  R/stats
+)
+
+stats$mean_numbers(1:4)
+```
+
+Nothing is “magically available”.
+If you don’t import it, you can’t use it.
+
+---
+
+## 5. Why this is better than `source()`
+
+| `source()`          | `box::use()`        |
+| ------------------- | ------------------- |
+| implicit            | explicit            |
+| order-dependent     | order-independent   |
+| global side effects | isolated namespaces |
+| fragile refactoring | safe refactoring    |
+
+`source()` optimizes for speed today.
+`box` optimizes for correctness tomorrow.
+
+---
+
+## 6. How this fits into Shiny (important boundary)
+
+> **Shiny orchestrates. Modules compute.**
+
+### Do **not**:
+
+* put `box::use()` everywhere blindly
+* turn `ui.R` or `server.R` into giant box modules
+
+### Do:
+
+* use `box` for **business logic**
+* keep Shiny files thin and declarative
+
+Example pattern:
+
+```
+ui.R        → layout + wiring
+server.R   → orchestration
+R/modules/ → box modules (logic, state, effects)
+```
+
+Shiny imports modules.
+Modules must **not** depend on Shiny unless explicitly intended.
+
+---
+
+## 7. Common mistakes (and why they hurt)
+
+* **Importing everything “just in case”**
+  → you reintroduce hidden dependencies.
+
+* **Calling functions without qualification**
+  → you lose traceability.
+
+* **Letting modules mutate global state**
+  → testing and refactoring become unsafe.
+
+* **Thinking “it’s just one file”**
+  → that’s how large apps die slowly.
+
+---
+
+## 8. When you should *not* use `box`
+
+* throwaway scripts
+* exploratory one-off analysis
+* code you plan to delete next week
+
+If structure does not matter, don’t force it.
+
+---
+
+## 9. Key takeaway
+
+> **`box::use()` is not about convenience.
+> It is about making structure enforceable.**
+
+If your code must survive change, reviews, and time:
+use `box`.
+
+If not: don’t.
+
+

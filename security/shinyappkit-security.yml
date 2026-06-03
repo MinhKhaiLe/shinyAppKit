@@ -1,0 +1,80 @@
+schema_version: shinyappkit.security.v1
+app: shinyAppKit
+identity_provider:
+  type: enterprise_sso
+  provider: Azure AD, Okta, Keycloak, or SAML/OIDC gateway
+  required: yes
+  mfa: yes
+  session_claims:
+  - user_id
+  - email
+  - display_name
+  - roles
+roles:
+  viewer:
+    description: Can view approved app screens and non-sensitive operational status.
+    permissions:
+    - app:read
+    - data:read
+    - export:read
+    review_owner: Application Owner
+  operator:
+    description: Can run governed workflows and acknowledge incidents.
+    permissions:
+    - app:read
+    - data:read
+    - workflow:execute
+    - incident:acknowledge
+    review_owner: Operations Owner
+  maintainer:
+    description: Can maintain app configuration, release evidence, and operational
+      runbooks.
+    permissions:
+    - app:*
+    - workflow:*
+    - incident:*
+    - release:*
+    review_owner: Platform Owner
+  admin:
+    description: Can administer roles, regulated settings, and emergency access.
+    permissions: '*'
+    review_owner: Security Owner
+access_control:
+  default_role: viewer
+  deny_by_default: yes
+  least_privilege: yes
+  production_requires_authentication: yes
+  route_permission_metadata: yes
+session:
+  idle_timeout_minutes: 30.0
+  absolute_timeout_hours: 8.0
+  secure_cookies: yes
+  csrf_protection: yes
+  audit_session_events:
+  - session_start
+  - session_end
+  - role_switch
+secrets:
+  storage: deployment secret store or enterprise vault
+  committed_values_allowed: no
+  rotation_cadence: quarterly
+  required_env:
+  - APP_ENV
+  - SHINYAPPKIT_AUDIT_LOG
+  - SHINYAPPKIT_AUTH_PROVIDER
+  scanning: CI secret scan before merge and release
+audit:
+  path: logs/audit.jsonl
+  required_events:
+  - authorization_denied
+  - data_access
+  - export_request
+  - admin_action
+  retention: P90D
+  tamper_evidence: archive audit JSONL to immutable storage during release evidence
+    collection
+review:
+  owner: Security Owner
+  cadence: quarterly
+  incident_contact: Security Operations
+  threat_model: required

@@ -1,0 +1,199 @@
+/* =============================================================================
+   learning-path.css
+   Landing page styling for the Overview / Learning Path
+   Purpose: break out of pkgdown + Bootstrap 3 article layout
+   Scope: body.lp-page only (no side effects)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   0) Page background (create contrast to see cards & shadows)
+   ------------------------------------------------------------------------ */
+
+body.lp-page {
+  background: #f7f8fb;
+  color: #111827;
+}
+
+/* ---------------------------------------------------------------------------
+   1) BREAK OUT of pkgdown article + Bootstrap 3 grid
+   ------------------------------------------------------------------------ */
+
+/* Remove container constraints */
+body.lp-page .container.template-article {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Remove row gutters */
+body.lp-page .container.template-article .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Turn content column into full-width block (kill float grid) */
+body.lp-page .container.template-article .contents {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Hide right sidebar / TOC column if present */
+body.lp-page .container.template-article .col-md-3 {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   2) Landing container
+   ------------------------------------------------------------------------ */
+
+body.lp-page .lp-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ---------------------------------------------------------------------------
+   3) Hero
+   ------------------------------------------------------------------------ */
+
+body.lp-page .lp-hero {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+  padding: 32px;
+  margin-bottom: 28px;
+}
+
+body.lp-page .lp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 850;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a9003d;
+  margin-bottom: 10px;
+}
+
+body.lp-page .lp-kicker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #a9003d;
+  box-shadow: 0 0 0 6px rgba(169,0,61,0.12);
+}
+
+body.lp-page .lp-title {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  margin: 0 0 12px 0;
+  font-size: clamp(2rem, 2.6vw, 3rem);
+}
+
+body.lp-page .lp-subtitle {
+  max-width: 74ch;
+  font-size: 1.05rem;
+  color: rgba(0,0,0,0.65);
+  margin-bottom: 18px;
+}
+
+/* ---------------------------------------------------------------------------
+   4) CTA buttons
+   ------------------------------------------------------------------------ */
+
+body.lp-page .lp-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+body.lp-page .lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-weight: 800;
+  text-decoration: none !important;
+  border: 1px solid transparent;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+body.lp-page .lp-btn-primary {
+  background: #a9003d;
+  color: #ffffff !important;
+  box-shadow: 0 10px 20px rgba(169,0,61,0.20);
+}
+
+body.lp-page .lp-btn-primary:hover {
+  box-shadow: 0 14px 28px rgba(169,0,61,0.26);
+}
+
+body.lp-page .lp-btn-ghost {
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(0,0,0,0.18);
+  color: #111827 !important;
+}
+
+/* ---------------------------------------------------------------------------
+   5) Meta line
+   ------------------------------------------------------------------------ */
+
+body.lp-page .lp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.92rem;
+  color: rgba(17,24,39,0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   6) Grid + cards
+   ------------------------------------------------------------------------ */
+
+body.lp-page .lp-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 16px;
+}
+
+@media (max-width: 992px) {
+  body.lp-page .lp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.lp-page .lp-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.10);
+  padding: 18px;
+}
+
+body.lp-page .lp-card h2 {
+  margin-top: 0;
+  font-weight: 900;
+}
+
+body.lp-page .lp-muted {
+  color: rgba(17,24,39,0.6);
+}
+
+body.lp-page .lp-link {
+  font-weight: 850;
+  color: #a9003d !important;
+  text-decoration: none !important;
+}
+
+body.lp-page .lp-link:hover {
+  text-decoration: underline !important;
+}

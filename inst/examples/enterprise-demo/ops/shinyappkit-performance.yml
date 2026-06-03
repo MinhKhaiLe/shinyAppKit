@@ -1,0 +1,59 @@
+schema_version: shinyappkit.performance.v1
+app: ShinyAppKit Enterprise Demo
+profile: business-critical
+targets:
+  interactive_latency_ms:
+    p95: 2000.0
+    p99: 4000.0
+    evidence: load-test summary or frontend telemetry p95
+  startup_time_ms:
+    p95: 5000.0
+    p99: 8000.0
+    evidence: cold-start smoke trace
+  memory_mb:
+    per_session: 256.0
+    process_limit: 2048.0
+    evidence: session memory profile and deployment metrics
+  concurrent_sessions:
+    baseline: 25.0
+    peak: 75.0
+    evidence: load-test concurrency trace
+critical_flows:
+  overview_load:
+    route: overview
+    budget_ms: 2000.0
+    steps:
+    - Open the overview route.
+    - Wait for primary metrics and status badges.
+    - Confirm no layout shift after data resolves.
+    evidence: shinytest2 or Playwright trace plus timing summary
+  operations_health:
+    route: operations
+    budget_ms: 2500.0
+    steps:
+    - Open the operations route.
+    - Render readiness, quality gates, audit tail, and release evidence.
+    - Confirm failed-state remediation text remains visible.
+    evidence: operations smoke test and quality-gate output
+load_test:
+  tool: shinyloadtest or equivalent internal load harness
+  command: Rscript tests/performance/run-load-smoke.R
+  cadence: before_release
+  artifact: performance/shinyappkit-load-summary.md
+capacity:
+  deployment_tier: business-critical
+  max_sessions_per_process: 25.0
+  scale_out_trigger: p95 latency > 2000ms or memory > 75% for 10 minutes
+  cache_policy: cache shared reference data; never cache user-specific restricted
+    data
+regression_policy:
+  threshold_percent: 10.0
+  block_release: yes
+  owner: Performance Owner
+observability:
+  metrics:
+  - p95_latency_ms
+  - session_count
+  - memory_mb
+  - error_rate
+  dashboard: shinyappkit_ops_panel

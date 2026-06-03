@@ -1,0 +1,222 @@
+---
+title: "Workflow — How to Build a Module"
+output: html_document
+vignette: >
+  %\VignetteIndexEntry{Workflow — How to Build a Module}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## How to use this document
+
+This is a **practical workflow**, not a theory guide.  
+Use it when you:<ul>
+- build a new module from scratch
+- refactor an existing module into the standard structure
+- debug and stabilize a module after changes</ul>
+
+If you are new to the architecture, read:<ul>
+1) **Module Architecture**  
+2) **Do & Don’t by File**  </ul>
+before using this workflow.
+
+---
+
+## The workflow in one sentence
+
+> **Scaffold → Derive → Apply → Orchestrate → Prove (tests) → Stabilize (dev app)**
+
+This order is intentional:<ul>
+- decisions first (`derive_*`)
+- side effects second (`apply_*`)
+- wiring last (`server`)
+- correctness continuously (`tests`)
+- reproducibility always (`dev_*_app`)
+</ul>
+---
+
+## The workflow at a glance (the only path)
+
+### Phase 0 — Define the module boundary (5 minutes)
+Before writing code, write down:<ul>
+- **What does the module own?** (inputs, outputs, state)
+- **What does it return?** (public API)
+- **What does it NOT own?** (explicitly out of scope)</ul>
+
+**Deliverable:** 5–10 lines in the module header comment.
+
+If this is unclear, everything that follows becomes messy.
+
+---
+
+### Phase 1 — Scaffold (structure first)
+Create the module with your scaffolding/template tool.
+
+You should get:<ul>
+- `mod_*_ui.R`
+- `mod_*_server.R`
+- `mod_*_derive.R`
+- `mod_*_apply.R`
+- `dev_*_app.R`
+- test stubs (if enabled)
+</ul>
+**Rule:**  
+Do not write “real” logic until the structure exists.
+
+---
+
+### Phase 2 — Implement `derive_*` (decisions & model)
+Start with the pure functions first.
+
+#### What you do here
+- define input validation for the derive functions
+- compute models such as:
+  - choices + selection
+  - defaults
+  - visibility flags
+  - derived state
+  - derived datasets (filtered/summarized)
+
+#### What you deliver
+A small set of functions that can be unit-tested without Shiny.
+
+**Checklist**<ul>
+- [ ] inputs are explicit (no hidden globals)
+- [ ] output is a model (list/data.frame/vectors)
+- [ ] deterministic behavior
+- [ ] clear names: `derive_*_model`, `derive_*_state`
+</ul>
+---
+
+### Phase 3 — Implement `apply_*` (UI updates)
+Write the UI-update functions second.
+
+#### What you do here
+- map your models to UI updates:
+  - `updateSelectInput`, `updateSelectizeInput`, etc.
+  - labels/tooltips
+  - enable/disable, show/hide (if applicable)
+
+#### What you deliver
+Small, predictable functions that perform UI side effects.
+
+**Checklist**<ul>
+- [ ] apply does not compute decisions
+- [ ] apply does not touch data
+- [ ] defensive guards (empty choices, invalid selected)
+- [ ] idempotent where possible</ul>
+
+---
+
+### Phase 4 — Orchestrate in `server` (wiring only)
+Now wire everything together in `mod_*_server.R`.
+
+#### Recommended pattern
+1) create reactive inputs/state
+2) call `derive_*` reactively to compute the model
+3) call `apply_*` in observers to update UI
+4) expose the public API (stable return list)
+
+**Checklist**<ul>
+- [ ] complex logic moved to derive
+- [ ] all UI updates go through apply
+- [ ] reactive graph is readable (named reactives)
+- [ ] return list is stable and intentional</ul>
+
+---
+
+### Phase 5 — Prove correctness (tests)
+Write tests as you build, not after.
+
+#### Test order
+1) **derive tests** (fast, high ROI)
+2) **server tests** (`testServer`) for orchestration and API stability
+3) **UI smoke tests** only where necessary
+
+**Minimum test set for a new module**<ul>
+- [ ] derive: “happy path” model
+- [ ] derive: empty/no-data model
+- [ ] server: module returns expected API names
+- [ ] server: key reactive updates do not error</ul>
+
+If you skip tests here, you pay later with debugging time.
+
+---
+
+### Phase 6 — Stabilize with `dev_*_app` (reproducibility)
+The dev app is your safety net and your fastest debugging tool.
+
+#### What it should contain
+- minimal example data (module can initialize)
+- at least 3 scenarios:
+  1) minimal happy path
+  2) empty/no-data
+  3) edge case (invalid flags, multiple selections, etc.)
+- optional debug panel to show module return values
+
+**Checklist**<ul>
+- [ ] starts without DB/infrastructure by default
+- [ ] reproduces bugs quickly
+- [ ] covers edge cases intentionally</ul>
+
+---
+
+## The “golden loop” (how modules evolve)
+
+Modules are never finished; they evolve.
+
+The correct loop for any change is:<ul>
+1) reproduce the issue in `dev_*_app`
+2) locate responsibility:
+   - decision → derive
+   - UI update → apply
+   - wiring → server
+3) fix the smallest responsible unit
+4) add a test if the bug could return
+5) keep the public API stable</ul>
+
+This loop prevents entropy.
+
+---
+
+## Common failure modes (and the fix)
+
+### 1) “It works, but it’s hard to change”
+**Cause:** decisions hidden in observers  
+**Fix:** move decisions into derive
+
+### 2) “Updating input A breaks input B”
+**Cause:** UI updates scattered across server  
+**Fix:** centralize UI effects in apply
+
+### 3) “I can’t reproduce the bug”
+**Cause:** no dev harness scenario  
+**Fix:** add a scenario and use it as a regression case
+
+### 4) “Review takes forever”
+**Cause:** unclear boundaries and mixed responsibilities  
+**Fix:** enforce Do/Don’t and simplify reactive graph
+
+---
+
+## Definition of Done (DoD)
+
+A module is “done” when:
+
+- [ ] UI file is pure structure
+- [ ] derive functions are deterministic and tested
+- [ ] apply functions are side-effect only
+- [ ] server is orchestration only
+- [ ] dev app runs in isolation with scenarios
+- [ ] module returns a stable public API
+- [ ] key behaviors are covered by tests
+
+---
+
+## If you remember one thing
+
+> **Build decisions first.  
+> Apply effects second.  
+> Wire last.  
+> Prove continuously.  
+> Reproduce always.**

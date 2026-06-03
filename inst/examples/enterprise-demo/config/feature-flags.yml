@@ -1,0 +1,25 @@
+schema_version: shinyappkit.features.v1
+app: ShinyAppKit Enterprise Demo
+features:
+  operations_route:
+    enabled: yes
+    description: Expose the operations health screen in generated ShinyAppKit apps.
+    stage: stable
+    environments:
+    - default
+    - quality
+    - production
+    roles:
+    - operator
+    - maintainer
+    - admin
+    rollout: 100.0
+  experimental_workflow:
+    enabled: no
+    description: Reserved rollout lane for upcoming workflow screens.
+    stage: experimental
+    environments: quality
+    roles:
+    - maintainer
+    - admin
+    rollout: 0.0

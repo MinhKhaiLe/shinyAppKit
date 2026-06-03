@@ -1,0 +1,261 @@
+---
+title: "Level 2 — Modular Thinking"
+output: html_document
+---
+
+```{=html}
+<section class="level-hero">
+  <div class="lp-card">
+    <div class="lp-card__body">
+      <div class="level-hero-left">
+        <div class="level-kicker">
+          <span class="badge text-bg-warning">Level 2</span>
+          <span class="ms-2">Modular Thinking &amp; Code Structure</span>
+        </div>
+    
+        <h1 class="level-title">Make change safe. Make ownership clear.</h1>
+    
+        <p class="level-subtitle">
+          Outcome: A coherent, production-ready module system.
+          You can reason about changes instead of “trying and seeing”.
+        </p>
+    
+        <div class="level-cta d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-primary btn-lg" href="#start">Start the sequence</a>
+          <a class="btn btn-outline-secondary btn-lg" href="articles__index.html">Back to overview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">What you will have after this level</h2>
+  <p class="lp-section__hint">Concrete outcomes. This is what “done” means.</p>
+
+  <div class="lp-card__body">
+    <ul class="mb-0">
+      <li>a clear module boundary: what belongs where, and what must not</li>
+      <li>a repeatable workflow to build and evolve modules</li>
+      <li>a test strategy that supports refactoring without fear</li>
+      <li>templates that enforce consistency across developers</li>
+    </ul>
+  </div>
+</section>
+```
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">Who this level is for</h2>
+  <p class="lp-section__hint">
+    If this is your situation, follow the sequence. Otherwise, skim and move on.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li>You maintain a Shiny app that already exists.</li>
+          <li>You need modules that remain understandable over time.</li>
+          <li>You want structure that a team can share — not personal conventions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="start" style="margin-top:156px;">
+  <h2 class="lp-section__title">The shinyAppKit module system (read in order)</h2>
+  <p class="lp-section__hint">
+    This sequence is designed to be read in order. Each guide removes one structural failure mode.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+          <div class="fw-bold">Level 2 sequence</div>
+          <div class="text-muted">Read top to bottom.</div>
+        </div>
+
+        <div class="list-group">
+
+          <div class="list-group-item">
+            <div class="d-flex gap-3">
+              <div>
+                <span class="badge text-bg-secondary">1</span>
+              </div>
+              <div class="flex-grow-1">
+                <h3 class="h5 mb-1">Module Architecture</h3>
+                <p class="text-muted mb-3">
+                  Split responsibilities across UI, server, derive, apply, and dev apps.
+                  This is the backbone of everything else.
+                </p>
+                <a class="btn btn-primary btn-sm" href="articles__01-shinyAppKit-module-architecture.html">Open guide</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-group-item">
+            <div class="d-flex gap-3">
+              <div>
+                <span class="badge text-bg-secondary">2</span>
+              </div>
+              <div class="flex-grow-1">
+                <h3 class="h5 mb-1">Do &amp; Don’t by File</h3>
+                <p class="text-muted mb-3">
+                  Non-negotiable rules. Prevent structural decay. Keep modules reviewable.
+                </p>
+                <a class="btn btn-primary btn-sm" href="articles__02-do-and-dont-by-file.html">Open guide</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-group-item">
+            <div class="d-flex gap-3">
+              <div>
+                <span class="badge text-bg-secondary">3</span>
+              </div>
+              <div class="flex-grow-1">
+                <h3 class="h5 mb-1">Workflow: How to Build a Module</h3>
+                <p class="text-muted mb-3">
+                  The development loop: scaffolding → iterate → validate → integrate.
+                  Build modules that are easy to extend later.
+                </p>
+                <a class="btn btn-primary btn-sm" href="articles__03-workflow-how-to-build-a-module.html">Open guide</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-group-item">
+            <div class="d-flex gap-3">
+              <div>
+                <span class="badge text-bg-secondary">4</span>
+              </div>
+              <div class="flex-grow-1">
+                <h3 class="h5 mb-1">Testing Strategy</h3>
+                <p class="text-muted mb-3">
+                  Logic tests, server tests, and integration tests as one system.
+                  Refactor with confidence.
+                </p>
+                <a class="btn btn-primary btn-sm" href="articles__04-testing-strategy.html">Open guide</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-group-item">
+            <div class="d-flex gap-3">
+              <div>
+                <span class="badge text-bg-secondary">5</span>
+              </div>
+              <div class="flex-grow-1">
+                <h3 class="h5 mb-1">Scaffolding &amp; Templates</h3>
+                <p class="text-muted mb-3">
+                  Enforce consistency across teams. Reduce “style debates”.
+                  Make good structure the default.
+                </p>
+                <a class="btn btn-primary btn-sm" href="articles__05-scaffolding-and-templates.html">Open guide</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="prereq">
+  <h2 class="lp-section__title">Prerequisite: <code>box::use()</code></h2>
+  <p class="lp-section__hint">
+    The module system relies on explicit imports and composable structure.
+    If this is new to you, do this first.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+
+        <h3 class="h5 mb-1"><code>box::use()</code> essentials</h3>
+        <p class="text-muted mb-3">Short intro + language variants. Then the interactive demo.</p>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a class="btn btn-primary btn-sm" href="articles__workshop_box_short.html">Intro</a>
+
+          <span class="text-muted ms-1">Languages:</span>
+          <a class="btn btn-outline-secondary btn-sm" href="articles__workshop_box_de.html">DE</a>
+          <a class="btn btn-outline-secondary btn-sm" href="articles__workshop_box_en.html">EN</a>
+
+          <a class="btn btn-outline-secondary btn-sm" href="articles__update_script_interactive_demo.html">Interactive demo</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="failure-modes">
+  <h2 class="lp-section__title">Common mistakes this level prevents</h2>
+  <p class="lp-section__hint">
+    These are the failure modes the sequence eliminates.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li><strong>“Modules as folders”</strong> → no real boundaries, changes leak everywhere.</li>
+          <li><strong>UI/server mixed with decision logic</strong> → impossible to test, fragile refactoring.</li>
+          <li><strong>Hidden side effects</strong> → nobody can predict impact of changes.</li>
+          <li><strong>Inconsistent module patterns</strong> → every module is its own mini-framework.</li>
+          <li><strong>No scaffolding</strong> → teams drift, reviews become subjective.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="next">
+  <h2 class="lp-section__title">Next step</h2>
+  <p class="lp-section__hint">
+    When repetition starts hurting and the codebase grows, continue with Level 3.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+          <div>
+            <div class="doc-nav-label">Previous</div>
+            <a class="btn btn-outline-secondary" href="articles__level_01_foundations.html">← Level 1</a>
+          </div>
+
+          <div class="text-end ms-auto">
+            <div class="doc-nav-label">Next</div>
+            <a class="btn btn-primary" href="articles__level_03_architecture_automation.html">Continue → Level 3</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+

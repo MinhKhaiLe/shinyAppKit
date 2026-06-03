@@ -1,0 +1,376 @@
+---
+title: "Git Version Bump and Push Workflow"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+    theme: cerulean
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+# library(shinyAppKit)
+```
+
+# Overview
+
+`git_push_version()` standardizes the development workflow for R projects.
+
+The function performs four tasks:
+
+1. Increment the project version in `DESCRIPTION`
+2. Propagate the new version into documentation sources
+3. Commit the changes to Git
+4. Optionally create and push a version tag
+
+The `DESCRIPTION` file is the **single source of truth** for the project version.
+
+All other changes derive from that value.
+
+---
+
+# Version Strategy
+
+Version numbers must represent two different states:
+
+1. **Release identifiers**
+2. **Development iterations**
+
+The project therefore uses a **four-part version scheme**:
+
+```
+MAJOR.MINOR.PATCH.DEV
+```
+
+Release boundaries are defined by the first three segments:
+
+```
+MAJOR.MINOR.PATCH
+```
+
+The `DEV` segment tracks development iterations between releases.
+
+To clearly separate development versions from releases, the project reserves the range:
+
+```
+DEV >= 9000
+```
+
+Example development lifecycle:
+
+```
+0.4.0.9000   start development cycle
+0.4.0.9001
+0.4.0.9002
+0.4.1.9000   start patch cycle
+0.5.0.9000   start feature cycle
+```
+
+This model avoids ambiguous version suffixes such as `-dev` or `-snapshot`.
+
+---
+
+# Version Model
+
+A valid version follows the structure:
+
+```
+MAJOR.MINOR.PATCH.DEV
+```
+
+Example:
+
+```
+1.3.2.9015
+```
+
+Meaning:
+
+| Segment | Purpose               |
+| ------- | --------------------- |
+| MAJOR   | Breaking changes      |
+| MINOR   | New functionality     |
+| PATCH   | Bug fixes             |
+| DEV     | Development iteration |
+
+If the `DESCRIPTION` file contains only three segments:
+
+```
+0.2.1
+```
+
+the function automatically expands it to:
+
+```
+0.2.1.9000
+```
+
+using the default development base.
+
+---
+
+# Version Bump Rules
+
+The `bump` argument determines how the version changes.
+
+| bump      | Result                           |
+| --------- | -------------------------------- |
+| `"dev"`   | `MAJOR.MINOR.PATCH.(DEV+1)`      |
+| `"patch"` | `MAJOR.MINOR.(PATCH+1).DEV_BASE` |
+| `"minor"` | `MAJOR.(MINOR+1).0.DEV_BASE`     |
+| `"major"` | `(MAJOR+1).0.0.DEV_BASE`         |
+
+Example starting version:
+
+```
+1.4.2.9003
+```
+
+| bump  | new version  |
+| ----- | ------------ |
+| dev   | `1.4.2.9004` |
+| patch | `1.4.3.9000` |
+| minor | `1.5.0.9000` |
+| major | `2.0.0.9000` |
+
+---
+
+# Documentation Propagation
+
+After the version bump, the old version string is replaced in documentation sources.
+
+Affected files:
+
+```
+*.md
+*.Rmd
+```
+
+Excluded directories:
+
+```
+docs/
+pkgdown/
+renv/
+.git/
+```
+
+Generated output is intentionally ignored.
+
+This keeps **documentation sources synchronized** while avoiding unnecessary rebuild noise.
+
+---
+
+# Preconditions
+
+The project must satisfy three conditions:
+
+1. A valid **Git repository**
+2. A `DESCRIPTION` file in the project root
+3. A configured **Git remote**
+
+Verify the repository state:
+
+```bash
+git status
+```
+
+Minimal example `DESCRIPTION`:
+
+```{r , eval = FALSE}
+cat(
+"Package: DemoPackage
+Version: 0.1.0.9000
+Title: Demo Package",
+file = "DESCRIPTION"
+)
+```
+
+---
+
+# Basic Usage
+
+```{r example-basic, eval=FALSE}
+git_push_version(
+  commit_msg = "update documentation"
+)
+```
+
+Default behavior:
+
+* increments `DEV`
+* commits the change
+* creates a version tag
+* pushes to branch `"develop"`
+
+---
+
+# Full Example
+
+```{r example-full, eval=FALSE}
+git_push_version(
+  commit_msg = "update charts",
+  branch     = "develop",
+  tag_commit = TRUE,
+  remote     = "origin",
+  bump       = "dev",
+  dev_base   = 9000,
+  verbose    = TRUE
+)
+```
+
+---
+
+# Workflow
+
+Internally the function executes the following sequence:
+
+```
+DESCRIPTION version bump
+        │
+        ▼
+rewrite documentation sources
+        │
+        ▼
+git add --all
+        │
+        ▼
+git commit
+        │
+        ▼
+git tag <version>
+        │
+        ▼
+git push <tag>
+        │
+        ▼
+git push <branch>
+```
+
+---
+
+# Development Workflows
+
+## Continuous development
+
+Typical commit cadence:
+
+```{r , eval = FALSE}
+git_push_version("refactor module")
+git_push_version("improve docs")
+git_push_version("add tests")
+```
+
+Version progression:
+
+```
+0.3.0.9000
+0.3.0.9001
+0.3.0.9002
+```
+
+---
+
+## Patch cycle
+
+```{r , eval = FALSE}
+git_push_version(
+  commit_msg = "bugfix release",
+  bump = "patch"
+)
+```
+
+Example:
+
+```
+0.3.0.9010 → 0.3.1.9000
+```
+
+---
+
+## Feature cycle
+
+```{r , eval = FALSE}
+git_push_version(
+  commit_msg = "start new feature cycle",
+  bump = "minor"
+)
+```
+
+Example:
+
+```
+0.3.2.9050 → 0.4.0.9000
+```
+
+---
+
+# Safe Preview
+
+Use `dry_run = TRUE` to inspect the version change without modifying files or executing Git commands.
+
+```{r example-dryrun, eval=FALSE}
+git_push_version(
+  commit_msg = "test bump",
+  dry_run = TRUE,
+  verbose = TRUE
+)
+```
+
+The function reports:
+
+* current version
+* computed next version
+* documentation files that would be updated
+
+No changes are written.
+
+---
+
+# Side Effects
+
+Running the function modifies:
+
+```
+DESCRIPTION
+*.md
+*.Rmd
+```
+
+and executes the following Git commands:
+
+```
+git add --all
+git commit
+git tag
+git push
+```
+
+---
+
+# Failure Model
+
+The function **does not perform automatic rollback**.
+
+If a Git step fails, the version bump or commit may already exist.
+
+Typical recovery commands:
+
+```
+git reset --hard HEAD~1
+git tag -d <version>
+```
+
+---
+
+# Summary
+
+`git_push_version()` enforces a simple rule:
+
+> The `DESCRIPTION` version defines the project state.
+
+All commits, documentation updates, tags, and pushes derive from that single value.
+

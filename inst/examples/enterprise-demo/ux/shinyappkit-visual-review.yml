@@ -1,0 +1,80 @@
+schema_version: shinyappkit.visual_review.v1
+app: ShinyAppKit Enterprise Demo
+intent:
+  audience: repeated enterprise users who scan operational state and execute governed
+    workflows
+  navigation_model: route registry plus searchable command palette
+  density: comfortable default with compact support for high-information dashboards
+viewports:
+  desktop:
+    width: 1440.0
+    height: 900.0
+    density: comfortable
+  tablet:
+    width: 1024.0
+    height: 768.0
+    density: comfortable
+  mobile:
+    width: 390.0
+    height: 844.0
+    density: compact
+scenarios:
+  overview_default:
+    route: overview
+    viewport: desktop
+    state: default
+    screenshot: visual/overview-desktop.png
+    assertions:
+    - shell header visible
+    - metrics fit without overlap
+    - primary actions visible
+    - active route is clear
+  command_palette_search:
+    route: overview
+    viewport: tablet
+    state: command_search
+    screenshot: visual/command-palette-tablet.png
+    assertions:
+    - command palette search input visible
+    - matching command remains readable
+    - permission metadata present
+    - empty state available
+  operations_health_mobile:
+    route: operations
+    viewport: mobile
+    state: health_snapshot
+    screenshot: visual/operations-mobile.png
+    assertions:
+    - cards stack without horizontal scroll
+    - status badges remain legible
+    - tables do not overlap
+    - focus outline remains visible
+layout:
+  no_overlap_required: yes
+  command_palette_visible: yes
+  touch_target_min_px: 44.0
+  responsive_breakpoints: 3.0
+  density_modes:
+  - comfortable
+  - compact
+accessibility:
+  wcag: WCAG 2.2 AA
+  focus_visible: yes
+  keyboard_path: yes
+  color_contrast_reviewed: yes
+  reduced_motion_safe: yes
+regression_policy:
+  tool: Playwright or shinytest2 screenshot comparison
+  baseline_branch: main
+  diff_threshold_percent: 0.5
+  block_release: yes
+  reviewer: UX Owner
+evidence:
+  artifact_dir: release/visual
+  screenshots_required: yes
+  required_artifacts:
+  - desktop screenshot
+  - mobile screenshot
+  - command palette screenshot
+  owner: UX Owner
+  review_cadence: per release

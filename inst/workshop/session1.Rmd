@@ -1,0 +1,332 @@
+---
+title: "Session 1: Einstieg in RShiny & `box`"
+author: "Khai (MKLE)"
+date: '`r format(Sys.Date(), "%B %d, %Y")`'
+output:
+  ioslides_presentation:
+    widescreen: true
+    incremental: true
+    self_contained: true
+header-includes:
+  - |
+    <style>
+      /* Aktuellen Slide-Titel oben fixieren, andere ausblenden */
+      .present .title {
+        position: absolute !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        transform: none !important;
+      }
+    </style>
+logo: "internal_logo.jpg"
+---
+
+# Willkommen & Lernziele
+##
+_Guten Morgen und herzlich willkommen zur ersten Session!_
+
+**Ziele heute:**
+
+- ![](architecture.png){style="vertical-align:middle;" width="40px"} Wir tauchen in die Grundlagen von Shiny ein und verstehen die App-Architektur.
+- ![](box.png){style="vertical-align:middle;" width="40px"} Wir lernen, wie Modularität mit `box::use()` deinen Code sauber hält.
+- ![](coding.png){style="vertical-align:middle;" width="40px"} Wir entwickeln in der Praxis gemeinsam ein „Hello-box“ Modul.
+- ![](question.png){style="vertical-align:middle;" width="40px"} Am Ende gibt es einen Ausblick und Hausaufgabe.
+
+Lasst uns zuerst einen Blick auf den Aufbau einer klassischen Shiny-App werfen.
+
+---
+
+# Architektur einer klassischen Shiny-App
+##
+In einer Standard-Shiny-App finden wir typischerweise drei Komponenten:
+
+- ![](global.png){style="vertical-align:middle; margin-right:10px;" width="60px"} **global**
+  - Lädt Pakete (`library(shiny)`) und Daten (z.B. `read.csv()`).
+  - Definiert Hilfsfunktionen, die sowohl in UI als auch Server gebraucht werden.
+
+- ![](ui.png){style="vertical-align:middle; margin-right:10px;" width="60px"} **UI** (`ui.R`)
+  - Beschreibt Layout, Inputs und Outputs, z.B. `fluidPage()` und `sidebarLayout()`.
+
+- ![](server.png){style="vertical-align:middle; margin-right:10px;" width="60px"} **Server** (`server.R`)
+  - Implementiert die Logik mit reaktiven Ausdrücken (`reactive()`, `observeEvent()`) und Render-Funktionen (`renderText()`, `renderPlot()`).
+
+---
+
+## Grundstruktur
+
+```{r, eval=FALSE}
+library(shiny)
+data <- read.csv("data/data.csv")
+ui <- fluidPage(# ui.R
+  titlePanel("Meine Shiny-App"),
+  sidebarLayout(
+    sidebarPanel(textInput("txt", "Gib Text ein:")),
+    mainPanel(textOutput("out"))
+  )
+)
+server <- function(input, output, session) {# server.R
+  output$out <- renderText({
+    paste("Du hast eingegeben:", input$txt)
+  })
+}
+```
+
+Als Nächstes sehen wir, wie UI und Server miteinander interagieren.
+
+
+# UI & Server-Interaktion
+##
+In Shiny übernimmt `shinyApp(ui, server)` die Verknüpfung:
+
+- **ui** definiert Inputs (z.B. `textInput`) und Outputs (z.B. `textOutput`).
+- **server** implementiert die Logik und reagiert auf Eingaben via **Input-Object**.
+- **Argumente des `server`-Funktionsaufrufs**:
+  - `input`: Enthält alle Werte der UI-Inputs. Wird wie eine Liste angesprochen (`input$txt`).
+  - `output`: Liste, in die man `render*()`-Funktionen schreibt, um UI-Outputs zu befüllen (`output$out <- renderText(...)`).
+  - `session`: Metadaten & Funktionen zur Steuerung der Sitzung (z.B. Namespacing, `update*()`-Funktionen).
+
+    ```{r, eval=FALSE}
+    server <- function(input, output, session) {
+      output$out <- renderText( paste("Eingabe war:", input$txt) )
+      # session$ns() für modulare IDs, updateTextInput() etc.
+    }
+    ```
+
+
+# Reaktivität in Shiny
+##
+Reaktivität ist das Herzstück von Shiny:
+
+- ![](reactive.png){style="vertical-align:middle;" width="40px"} **`reactive(expr)`**
+  Erzeugt eine reaktive Funktion, die Werte berechnet und nur bei Änderung ihrer Abhängigkeiten erneut ausgeführt wird.
+
+- ![](observe.png){style="vertical-align:middle;" width="40px"} **`observe({ ... })` & `observeEvent(event, handler)`**
+  Führt Seiteneffekte aus (z. B. Logging, Updates von UI-Elementen) und reagiert auf Änderungen oder spezifische Events.
+
+- ![](render.png){style="vertical-align:middle;" width="40px"} **`render*()`-Funktionen**
+  Erstellen reaktive Ausgaben für UI-Elemente, z. B. `renderText`, `renderPlot`, `renderUI`.
+
+--- 
+
+**Kernprinzipien**
+
+  1. **Lazy Evaluation:** Berechnungen laufen erst, wenn sie wirklich gebraucht werden.
+  2. **Invalidation:** Wenn ein Wert sich ändert, verwirft Shiny alte Zwischenergebnisse.
+  3. **Propagation:** Veränderungen werden automatisch an alle abhängigen Elemente weitergereicht.
+
+
+## Herausforderungen klassischer Apps
+
+- Wachsende App-Größe führt zu unübersichtlichem Code
+- Namenskonflikte & globale Variablen
+- Schwierige Zusammenarbeit im Team
+- Limitierte Testbarkeit
+
+
+## Was ist `box`?
+
+
+Eine kurze Einführung in das `box`-Paket für modulare Shiny-Entwicklung.
+
+
+- Modularer Import: `box::use(pkg/module)`
+- Isolation von Namespaces  
+- Klare Abhängigkeitsdefinition
+- Reduziert Namenskonflikte und verbessert Wartbarkeit
+
+
+## `box::use()` vs. `library()`
+
+| Feature               | `library()`         | `box::use()`          |
+|-----------------------|---------------------|-----------------------|
+| Namespace-Isolation   | ❌                  | ✅                    |
+| Gezielte Exporte      | ❌                  | ✅                    |
+| Lesbarkeit            | Mittel              | Hoch                  |
+
+
+
+## Hello-box: Beispielcode
+
+```{r, eval=FALSE}
+# inst/app/hello_box.r
+box::use( shiny [actionButton, fluidPage, moduleServer, NS,
+                 renderText, shinyApp, tagList, textInput, textOutput])
+ui_module <- function(id) {
+  ns <- NS(id)
+  tagList(
+    textInput(ns("txt"), "Gib etwas ein:"),
+    actionButton(ns("btn"), "Anzeigen"),
+    textOutput(ns("out"))
+  )
+}
+server_module <- function(id) {
+  moduleServer(id, function(input, output, session) {
+    output$out <- renderText({
+      paste("Du hast eingegeben:", input$txt)
+    })
+  })
+}
+```
+
+---
+
+```{r, eval=FALSE}
+app <- function() {
+  shinyApp(
+    ui = fluidPage(ui_module("demo")),
+    server = function(input, output, session) {
+      server_module("demo")
+    }
+  )
+}
+if (interactive()) app()
+```
+
+
+## Namespacing mit `NS(id)`
+
+- **Warum?** In modularen Apps können mehrere Instanzen eines Moduls gleichzeitig laufen – jede benötigt eindeutige IDs.
+- **`NS(id)`** erzeugt einen Präfix, z.B. `module1-text` statt nur `text`, damit Input- und Output-IDs nicht kollidieren.
+- **Beispiel:**
+    ```{r, eval=FALSE}
+    ui_module <- function(id) {
+      ns <- NS(id)
+      tagList(
+        textInput(ns("txt"), "Eingabe:"),
+        actionButton(ns("btn"), "Los"),
+        textOutput(ns("out"))
+      )}
+    ```
+- Damit kannst du `ui_module("demo1")` und `ui_module("demo2")` parallel verwenden, ohne Konflikte.
+
+# Aufbau eines Server-Moduls
+##
+Bei modularen Shiny-Komponenten verwenden wir `moduleServer(id, moduleFunc)` so:
+  ```{r, eval=FALSE}
+  server_module <- function(id) {
+    moduleServer(id, function(input, output, session) {
+      # Hier liegt die Logik des Moduls
+    })
+  }
+  ```
+
+## **Warum diese Struktur?**
+
+- **`function(id)`**
+  - Schließt die Modul-ID in die Funktion ein, damit Namespacing konsistent verwendet wird.
+- **`moduleServer(id, ...)`**
+  - Registriert die Server-Funktion unter genau dieser Instanz-ID.
+  - Kapselt `input`, `output`, `session` speziell für dieses Modul.
+- **`input`, `output`, `session`**
+  - Werden auf Modul-Ebene isoliert, sodass sich mehrere Instanzen nicht ins Gehege kommen.
+
+## **Zusammengefasst:** Mit dieser Pattern-Methode
+1. weiß Shiny, welche UI-Elemente (`ui_module(id)`) zur jeweiligen Server-Logik gehören,  
+2. erhält jede Modul-Instanz ihre eigenen `input`/`output`/`session`-Objekte,  
+3. bleibt der Code klar strukturiert und wiederverwendbar.
+Wenn wir verstanden haben, wie Shiny intern reagiert, können wir das Prinzip auf unsere Module übertragen. Als nächstes entwickeln wir unser erstes Modul.
+
+
+# Hands-on: Hello-box-Modul
+##
+
+Jetzt seid ihr dran! Gemeinsam setzen wir die folgenden Schritte um:
+
+**Zielsetzung:**
+Die Teilnehmenden bauen ihr erstes eigenes Modul mit `box::use()` und verstehen, wie UI- und Server-Module zusammenwirken.
+
+**Ablauf (20 Min):**
+
+1. **Projekt vorbereiten** (2 Min)
+   - Öffne in RStudio das shinyAppKit-Projekt, oder kopiere den Ordner `shinyAppKit/inst/app` in dein persönliches Arbeitsverzeichnis.
+   - Navigiere im Projekt-Explorer zu `inst/app`, wo du die Moduldateien anlegst.
+
+2. **Neue Moduldatei anlegen** (3 Min)
+   - Erstelle `mod_echo.R` im `inst/app`-Ordner.
+   - Öffne die Datei in deinem Editor.
+
+##
+
+3. **UI-Funktion implementieren** (5 Min)
+   - Definiere `mod_echo_ui <- function(id) { ... }` mit: `actionButton, NS,tagList, textInput, textOutput `
+     ```{r echo=FALSE}
+      box::use(
+        shiny               [actionButton, fluidPage, moduleServer, NS, renderText, shinyApp, tagList, textInput, textOutput]
+      )
+     ui <- function(id) {
+       ns <- NS(id)
+       tagList(
+         textInput(ns("text"), "Gib Text ein:"),
+         actionButton(ns("btn"), "Echo"),
+         textOutput(ns("out"))
+       )
+     }
+     ```
+   - Achte auf korrekte Namespacing mittels `NS(id)`.
+
+
+
+4. **Server-Funktion implementieren** (5 Min)
+   - Definiere `mod_echo_server <- function(id) { ... }`:`moduleServer, renderText`
+     ```{r echo =FALSE}
+     box::use(
+       shiny[moduleServer, renderText]
+     )
+     server <- function(id) {
+       moduleServer(id, function(input, output, session) {
+         output$out <- renderText({
+           paste("Echo:", input$text)
+         })
+       })
+     }
+     ```
+   - Vergewissere dich, dass `moduleServer(id, ...)` genutzt wird.
+
+5. **Integration und Test** (5 Min)
+   - Öffne `app.R` oder `hello_box.r` und binde dein Modul ein
+     ```{r echo =FALSE, eval =FALSE}
+     ui <- fluidPage(mod_echo_ui("demo"))
+     server <- function(input, output, session) {
+       mod_echo_server("demo")
+     }
+     shinyApp(ui, server)
+     ```
+   - Starte die App (`Run App` in RStudio oder `shiny::runApp("inst/app")`).
+   - Teste: Text eingeben → Klick auf **Echo** → Ausgabe sollte **Echo: \<Text\>** lauten.
+
+
+## Q&A & Hausaufgabe
+
+**Offene Fragen:**
+- Wo siehst du mögliche Erweiterungen für dein Modul?
+- Welche Fehler sind aufgetreten und wie hast du sie gelöst?
+
+**Hausaufgabe:**
+Dokumentiere dein `mod_echo.R` vollständig mit **`roxygen2`**:
+- Titel, Beschreibung, Parameter, Rückgabewerte
+- Beispiel:
+  ```{r echo=FALSE}
+  #' Echo-Modul-UI
+  #'
+  #' Dieses Modul gibt den Inhalt für die UI.
+  #'
+  #' @param id Modul-ID (Char)
+  #' @return tagList
+  #' @export
+  mod_echo_ui <- function(id) { ... }
+
+  #' Echo-Modul-Server
+  #'
+  #' Dieses Modul verarbeitet den Input von Echo-Modul-UI und gibt diese per Output zurück
+  #'
+  #' @param id Modul-ID (Char)
+  #' @export
+  mod_echo_server <- function(id) { ... }
+  ```
+
+
+## Vielen Dank!
+
+- Link zum Repo: <https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit/>
+- box-Dokumentation: <https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit/articles/workshop_box_de.html>
+

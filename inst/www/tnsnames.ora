@@ -1,0 +1,143 @@
+# TNSNAMES.ORA
+# Internal Oracle Network Configuration File
+# Author: GHess,JZd
+# Date: 15.07.2013
+# $Id: tnsnames.ora 396 2022-02-11 06:53:40Z sloe $
+# $URL: http://svn.example.invalid/db/config/db_config/tnsadmin/tnsnames.ora $
+
+TA01,TA01_DB1,DB1,RPLAN =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (load_balance=on)
+      (failover=on)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db1.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db1.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = ta01)
+    )
+  )
+
+DB5,TA01_DB5,TA01DEV =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (load_balance=on)
+      (failover=on)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta01dev.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta01dev.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = ta01dev)
+    )
+  )
+
+DW01,FALORE =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dw01.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dw01.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = dw01)
+    )
+  )
+
+TA01_COPY,TA01COPY =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta01copy.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta01copy.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = ta01copy)
+    )
+  )
+
+TA02 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta02.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta02.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = TA02)
+    )
+  )
+
+E3SUITE,MAESTRIA =
+(DESCRIPTION =
+    (ADDRESS_LIST =
+      (load_balance=on)
+      (failover=on)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = e3suite.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = e3suite.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = e3suite)
+    )
+  )
+
+SPACEDB =
+(DESCRIPTION =
+    (ADDRESS_LIST =
+      (load_balance=on)
+      (failover=on)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = spacedb.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = spacedb.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = spacedb)
+    )
+  )
+
+SPACEDEV =
+(DESCRIPTION =
+    (ADDRESS_LIST =
+      (load_balance=on)
+      (failover=on)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = spacedev.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = spacedev.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = spacedev)
+    )
+  )
+
+TA01QA,QA01 =
+(DESCRIPTION =
+    (ADDRESS_LIST =
+      (load_balance=on)
+      (failover=on)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta01qa.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = ta01qa.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = ta01qa)
+    )
+  )
+
+DMS =
+(DESCRIPTION =
+    (ADDRESS_LIST =
+      (load_balance=on)
+      (failover=on)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dms.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dms.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SID = dms)
+    )
+  )
+
+DW02 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dw02.internal.de)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = dw02.internal.de)(PORT = 1526))
+    )
+    (CONNECT_DATA =
+      (SERVICE_NAME = DW02.INTERNAL.DE)
+    )
+)
+
+# End of file

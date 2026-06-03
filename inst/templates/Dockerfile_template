@@ -1,0 +1,59 @@
+FROM docker.internal.de/internal_shiny_base:1.0.0
+
+LABEL base_image_maintainer="torsten.krueger@internal.com"
+LABEL base_image_commit=$GIT_COMMIT
+LABEL base_image_date=$DATE
+LABEL base_image_name={{APP_NAME_LOWER_CASE}}
+LABEL base_image_repo={{APP_REPO}}
+LABEL base_image_description="{{APP_DESCRIPTION}}"
+
+RUN mkdir -p /var/tmp/{{APP_NAME}}
+RUN chmod {{DATA_RIGHTS}} /var/tmp/{{APP_NAME}}
+RUN mkdir -p /srv/shiny-server/shiny/{{APP_NAME}}
+RUN chmod {{DATA_RIGHTS}} /srv/shiny-server/shiny/{{APP_NAME}}/
+
+COPY renv.lock /srv/shiny-server/shiny/{{APP_NAME}}/
+WORKDIR /srv/shiny-server/shiny/{{APP_NAME}}/
+RUN sed -i 's#git@git.example.invalid:#https://git.example.invalid/#g' renv.lock
+
+RUN mkdir -p ~/.ssh && ssh-keyscan -H git.example.invalid >> ~/.ssh/known_hosts
+ARG GIT_USER
+ARG GIT_PASSWORD
+RUN git config --global credential.helper '!f() { sleep 1; echo "username=${GIT_USER}"; echo "password=${GIT_PASSWORD}"; }; f'
+RUN echo ${GIT_USER}
+
+ENV RENV_PATHS_LIBRARY renv/library
+RUN R -e "remotes::install_version('renv',version='1.1.5',repos='https://package-registry.internal.de/nexus/repository/cran-proxy/', upgrade='never', dependencies=F)"
+RUN R -e "remotes::install_version('git2r',version='0.28.0',repos='https://package-registry.internal.de/nexus/repository/cran-proxy/', upgrade='never', dependencies=T)"
+
+RUN R -e "renv::restore(rebuild=FALSE, prompt=FALSE)"
+
+WORKDIR /srv/shiny-server/shiny/{{APP_NAME}}/
+
+COPY *.Rproj /srv/shiny-server/shiny/{{APP_NAME}}/
+COPY *.R /srv/shiny-server/shiny/{{APP_NAME}}/
+COPY *.md /srv/shiny-server/shiny/{{APP_NAME}}/
+COPY www /srv/shiny-server/shiny/{{APP_NAME}}/www/
+COPY R /srv/shiny-server/shiny/{{APP_NAME}}/R/
+COPY DESCRIPTION /srv/shiny-server/shiny/{{APP_NAME}}/
+COPY tnsnames.ora /opt/oracle/orahome/instantclient_19_3_linux64/network/admin/
+
+ENV NLS_LANG=american_america.utf8
+
+# select port
+EXPOSE 3838
+
+RUN chown -R zshiny /srv/shiny-server
+RUN chown -R zshiny /srv/shiny-server/shiny/{{APP_NAME}}/
+
+COPY shiny-server.conf /etc/shiny-server/
+
+CMD ["/opt/shiny-server/bin/shiny-server"]
+
+USER zshiny
+
+# Build commands:
+# docker build . -t docker.internal.de/{{APP_NAME_LOWER_CASE}}:latest
+# docker push docker.internal.de/{{APP_NAME_LOWER_CASE}}:latest
+# docker run -it --rm -p 3838:3838 docker.internal.de/{{APP_NAME_LOWER_CASE}}:latest
+# docker run -v /common/run/unix/zusers/zshiny:/home/zshiny -it --rm -p 3838:3838 docker.internal.de/{{APP_NAME_LOWER_CASE}}:latest

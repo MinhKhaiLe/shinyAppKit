@@ -1,0 +1,55 @@
+Package: shinyAppKit
+Title: ShinyAppKit Enterprise Framework for Shiny
+Version: 2.0.0
+Authors@R: person(given = "Khai", family = "Le", role = c("aut", "cre"), email = "maintainer@example.invalid")
+Author: Khai Le [aut, cre]
+Maintainer: Khai Le <maintainer@example.invalid>
+Description: Enterprise framework for building modular, observable, tested, and production-ready Shiny applications with ShinyAppKit conventions.
+License: Proprietary
+DB: ta01copy
+isProdRelease: TRUE
+Depends:
+    R (>= 4.1.0)
+Encoding: UTF-8
+LazyData: true
+Imports: 
+    bslib (>= 0.6.0),
+    box (>= 1.2.0),
+    desc,
+    dplyr (>= 1.1.2),
+    fs (>= 1.6.2),
+    jsonlite (>= 1.7.2),
+    logger (>= 0.2.2),
+    magrittr (>= 2.0.1),
+    miniUI (>= 0.1.1.1),
+    purrr (>= 1.0.2),
+    rmarkdown (>= 2.6),
+    renv (>= 1.1.4),
+    roxygen2 (>= 7.1.2),
+    rstudioapi (>= 0.13),
+    shiny,
+    shinyAce (>= 0.4.4),
+    shinyjs (>= 2.1.0),
+    shinyjqui (>= 0.4.1),
+    stringr (>= 1.4.0),
+    tibble (>= 3.2.1),
+    usethis (>= 3.1.0),
+    visNetwork (>= 2.1.2),
+    xfun (>= 0.20),
+    yaml (>= 2.2.1),
+    glue (>= 1.8.0)
+Suggests:
+    DiagrammeR,
+    DT,
+    pkgdown (>= 2.0.2),
+    pkgload,
+    testthat (>= 3.0.0),
+    withr
+Enhances:
+    shiny4internal (>= 1.1.0)
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Config/testthat/edition: 3
+BuildDate: 2026-06-03 11:21:25
+ByteCompile: no
+URL: https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit

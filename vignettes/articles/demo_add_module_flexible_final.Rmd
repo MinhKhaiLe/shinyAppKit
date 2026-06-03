@@ -1,0 +1,160 @@
+---
+title: "Demo: Add Module to Multiple Destination Scripts (Flexible)"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+    theme: cerulean
+    highlight: tango
+runtime: shiny
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(shinyAppKit)
+```
+
+# Introduction
+
+This interactive demo shows how to use `box_module_connection()` in a **flexible, configurable environment**. It demonstrates both manual and interactive modes using a temporary working directory.
+
+---
+
+# Step 1: Setup Working Directory and Options
+
+We create a temporary directory `ex_dir` and configure it for both module and destination discovery.
+
+```{r setup-workdir}
+ex_dir <- file.path(tempdir(), "example_box_module")
+dir.create(ex_dir, recursive = TRUE, showWarnings = FALSE)
+setwd(ex_dir)
+
+# Set global options for module and destination resolution
+options(
+  shinyAppKit.moduleRoot = ex_dir,
+  shinyAppKit.modulePattern = "\\.R$",
+  shinyAppKit.moduleGroups = list(
+    Modules = file.path(ex_dir, "R", "modules", ""),
+    Data    = file.path(ex_dir, "R", "data", ""),
+    Layout  = file.path(ex_dir, "R", "layout", "")
+  ),
+  shinyAppKit.dest_root = ex_dir,
+  shinyAppKit.dest_pattern = "\\.R$",
+  shinyAppKit.dest_exclude = character(0),
+  shinyAppKit.dest_group_patterns = c(),
+  shinyAppKit.dest_ungrouped = character(0)
+)
+```
+
+---
+
+# Step 2: Create Target Scripts
+
+We now create two destination scripts that will be modified later.
+
+```{r create-target-scripts}
+dest_file1 <- file.path(ex_dir, "dest1.R")
+dest_file2 <- file.path(ex_dir, "dest2.R")
+
+writeLines("print('This is target script 1')", dest_file1)
+writeLines("print('This is target script 2')", dest_file2)
+
+cat("📄 Content of dest1.R:
+", paste(readLines(dest_file1), collapse = "
+"))
+cat("
+
+📄 Content of dest2.R:
+", paste(readLines(dest_file2), collapse = "
+"))
+```
+
+---
+
+# Step 3: Create a Module
+
+We add a sample module `sample_module.R` inside `R/modules`.
+
+```{r create-module}
+module_dir <- file.path(ex_dir, "R", "modules")
+dir.create(module_dir, recursive = TRUE, showWarnings = FALSE)
+
+module_file <- file.path(module_dir, "sample_module.R")
+writeLines("sample_fun <- function() cat('Hello from sample module\n')", module_file)
+
+cat("📦 Content of module (R/modules/sample_module.R):
+", 
+    paste(readLines(module_file), collapse = "
+"))
+```
+
+---
+
+# Step 4: Manual Mode – Insert Module into Destination Scripts
+
+We now use the function with all parameters provided manually:
+
+```{r manual-connection}
+module_path <- "R/modules/sample_module"
+alias_name  <- "sample"
+destination <- c(dest_file1, dest_file2)
+
+result <- box_module_connection(
+  module_pathname = module_path,
+  destination = destination,
+  alias_name = alias_name,
+  app = FALSE,
+  config = list()
+)
+print(result)
+
+cat("\n\n✅ Updated content of dest1.R:\n", 
+    paste(readLines(dest_file1), collapse = "\n"))
+cat("\n\n✅ Updated content of dest2.R:\n", 
+    paste(readLines(dest_file2), collapse = "\n"))
+```
+
+---
+
+# Step 5: Interactive Mode (Optional)
+
+To launch the gadget (in RStudio), run this code in the Console:
+
+```{r interactive-mode, eval=FALSE}
+box_module_connection(app = TRUE)
+```
+
+> ⚠️ **Note:** The interactive gadget only works inside a live RStudio session.
+
+---
+
+# Summary
+
+This setup ensures your `Select Destination` dropdown in the gadget is populated correctly:
+
+- **Working Directory:** Set via `setwd(ex_dir)`
+- **Module File:** `R/modules/sample_module.R`
+- **Destinations:** `dest1.R`, `dest2.R` in the root of `ex_dir`
+
+---
+
+# Troubleshooting Tips
+
+**Issue:** Gadget dropdown is empty? Check these:
+
+1. ✅ **Working Directory not set?**  
+   Use `setwd()` to switch to `ex_dir`.
+
+2. ✅ **Destination scripts missing?**  
+   Ensure files like `dest1.R` still exist.
+
+3. ✅ **Exclusion patterns active?**  
+   `dest_exclude` should not block your scripts.
+
+---
+
+# Appendix
+
+This example is designed to make the gadget feature of `shinyAppKit` work **out-of-the-box** in a clean test environment. You can adapt the structure to your own projects by modifying the paths and options accordingly.

@@ -1,0 +1,34 @@
+pandoc: 2.16.2
+pkgdown: 2.1.3
+pkgdown_sha: ~
+articles:
+  articles__01-shinyAppKit-module-architecture: articles__01-shinyAppKit-module-architecture.html
+  articles__02-do-and-dont-by-file: articles__02-do-and-dont-by-file.html
+  articles__03-workflow-how-to-build-a-module: articles__03-workflow-how-to-build-a-module.html
+  articles__04-testing-strategy: articles__04-testing-strategy.html
+  articles__05-scaffolding-and-templates: articles__05-scaffolding-and-templates.html
+  articles__cheat_sheet: articles__cheat_sheet.html
+  articles__demo_add_module_flexible_final: articles__demo_add_module_flexible_final.html
+  articles__demo_build: articles__demo_build.html
+  articles__demo_extract_sql_references: articles__demo_extract_sql_references.html
+  articles__demo_git_push_incremented_version: articles__demo_git_push_incremented_version.html
+  articles__description_readme_management: articles__description_readme_management.html
+  articles__docker_shiny_app_deployment_guide: articles__docker_shiny_app_deployment_guide.html
+  articles__enterprise_positioning: articles__enterprise_positioning.html
+  articles__enterprise_quickstart: articles__enterprise_quickstart.html
+  articles__index: articles__index.html
+  articles__level_01_foundations: articles__level_01_foundations.html
+  articles__level_02_modular_thinking: articles__level_02_modular_thinking.html
+  articles__level_03_architecture_automation: articles__level_03_architecture_automation.html
+  articles__level_04_deployment_production: articles__level_04_deployment_production.html
+  articles__setup_short: articles__setup_short.html
+  articles__streamlined_shiny_setup_de: articles__streamlined_shiny_setup_de.html
+  articles__streamlined_shiny_setup_en: articles__streamlined_shiny_setup_en.html
+  articles__update_script_interactive_demo: articles__update_script_interactive_demo.html
+  articles__workshop_box_de: articles__workshop_box_de.html
+  articles__workshop_box_en: articles__workshop_box_en.html
+  articles__workshop_box_short: articles__workshop_box_short.html
+last_built: 2026-06-03T09:26Z
+urls:
+  reference: https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit/reference
+  article: https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit/articles

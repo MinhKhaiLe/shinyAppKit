@@ -1,0 +1,397 @@
+path: D:/r_project/shinyAppKit
+output_dir: D:/r_project/shinyAppKit/governance
+generated_at: 2026-06-03 11:24:33 +0200
+profile: enterprise
+release_channel: internal
+target_version: 2.0.0
+status: release_ready
+passed: yes
+technical_ready: yes
+blockers: []
+project:
+  root: D:/r_project/shinyAppKit
+  Package: shinyAppKit
+  Title: ShinyAppKit Enterprise Framework for Shiny
+  Version: 2.0.0
+  Description: Enterprise framework for building modular, observable, tested, and
+    production-ready Shiny applications with ShinyAppKit conventions.
+  License: Proprietary
+  URL: https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit
+  BugReports: ''
+  isProdRelease: 'TRUE'
+  BuildDate: 2026-06-03 11:21:25
+git:
+  available: yes
+  clean: no
+  branch: automation/enterprise-framework
+  commit: 2d10b191393b812fb70faa15122767f05b01487e
+  remote: git@git.example.invalid:pi_pkgs/shinyAppKit.git
+  status:
+  - ' M DESCRIPTION'
+  - ' M README.Rmd'
+  - ' M README.md'
+  - ' M compliance/shinyappkit-dependencies.yml'
+  - ' M deploy/shinyappkit-deployment.yml'
+  - ' M governance/shinyappkit-license-strategy.yml'
+  - ' M governance/shinyappkit-release-candidate.md'
+  - ' M governance/shinyappkit-release-candidate.yml'
+  - ' M governance/shinyappkit-release-evidence.md'
+  - ' M governance/shinyappkit-release-evidence.yml'
+  - ' M vignettes/articles/cheat_sheet.Rmd'
+  - ' M vignettes/articles/setup_short.Rmd'
+  - ?? automation.yml
+readiness:
+  score: 100.0
+  level: state_of_the_art_ready
+  profile: enterprise
+quality_gates:
+  score: 100.0
+  passed: yes
+  gates:
+  - gate: parse
+    status: passed
+    passed: yes
+    required: yes
+    evidence: 82 R files parsed
+    remediation: Fix syntax errors before release.
+    output: ''
+  - gate: readiness
+    status: passed
+    passed: yes
+    required: yes
+    evidence: 100% state_of_the_art_ready
+    remediation: Reach at least 90 readiness points before release.
+    output: ''
+  - gate: benchmark
+    status: passed
+    passed: yes
+    required: yes
+    evidence: ShinyAppKit 100%, benchmark best 70%
+    remediation: Close open benchmark gaps before claiming framework parity.
+    output: ''
+  - gate: ops_snapshot
+    status: passed
+    passed: yes
+    required: yes
+    evidence: healthy Healthy
+    remediation: Review operations health, readiness, quality gates, and audit evidence.
+    output: ''
+  - gate: deployment_manifest
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-deployment.yml
+    remediation: Create and fix deploy/shinyappkit-deployment.yml with build_deployment_manifest().
+    output: ''
+  - gate: feature_flags
+    status: passed
+    passed: yes
+    required: yes
+    evidence: feature-flags.yml
+    remediation: Create and fix config/feature-flags.yml with use_feature_flags().
+    output: ''
+  - gate: operations_slo
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-slo.yml
+    remediation: Create and fix ops/shinyappkit-slo.yml with use_operations_slo().
+    output: ''
+  - gate: performance_budget
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-performance.yml
+    remediation: Create and fix ops/shinyappkit-performance.yml with use_performance_budget().
+    output: ''
+  - gate: dependency_inventory
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-dependencies.yml
+    remediation: Create and fix compliance/shinyappkit-dependencies.yml with build_dependency_inventory().
+    output: ''
+  - gate: data_governance
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-data-governance.yml
+    remediation: Create and fix governance/shinyappkit-data-governance.yml with use_data_governance().
+    output: ''
+  - gate: security_controls
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-security.yml
+    remediation: Create and fix security/shinyappkit-security.yml with use_security_controls().
+    output: ''
+  - gate: license_strategy
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-license-strategy.yml
+    remediation: Create and fix governance/shinyappkit-license-strategy.yml with use_license_strategy().
+    output: ''
+  - gate: workflow_contract
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-workflows.yml
+    remediation: Create and fix governance/shinyappkit-workflows.yml with use_workflow_contract().
+    output: ''
+  - gate: design_tokens
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-design-tokens.yml
+    remediation: Create and fix ux/shinyappkit-design-tokens.yml with use_design_tokens().
+    output: ''
+  - gate: experience_contract
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-experience.yml
+    remediation: Create and fix ux/shinyappkit-experience.yml with use_experience_contract().
+    output: ''
+  - gate: visual_review
+    status: passed
+    passed: yes
+    required: yes
+    evidence: shinyappkit-visual-review.yml, 3 artifacts
+    remediation: Create ux/shinyappkit-visual-review.yml and run build_visual_review_artifacts().
+    output: ''
+  - gate: demo_app
+    status: passed
+    passed: yes
+    required: yes
+    evidence: enterprise-demo 100%
+    remediation: Create and fix the maintained enterprise demo app with build_enterprise_demo_app().
+    output: ''
+benchmark:
+  score:
+  - framework: golem
+    score: 42
+  - framework: rhino
+    score: 70
+  - framework: shinyappkit
+    score: 100
+  gaps: []
+release_evidence:
+  passed: yes
+  yaml: D:/r_project/shinyAppKit/governance/shinyappkit-release-evidence.yml
+  markdown: D:/r_project/shinyAppKit/governance/shinyappkit-release-evidence.md
+  readiness_score: 100.0
+pkgdown:
+  passed: yes
+  present:
+  - docs/index.html
+  - docs/reference/index.html
+  - docs/articles/articles__enterprise_quickstart.html
+  - docs/articles/articles__enterprise_positioning.html
+  - docs/reference/build_release_evidence.html
+  - docs/reference/run_enterprise_quality_gates.html
+  - docs/reference/build_enterprise_demo_app.html
+  missing: []
+positioning:
+  passed: yes
+  present:
+  - governance/shinyappkit-enterprise-positioning.md
+  - governance/shinyappkit-enterprise-zwischenfazit.md
+  - vignettes/articles/enterprise_positioning.Rmd
+  - vignettes/articles/enterprise_quickstart.Rmd
+  missing: []
+visual_artifacts:
+  passed: yes
+  file: D:/r_project/shinyAppKit/release/visual/shinyappkit-visual-artifacts.yml
+  artifacts:
+  - id: overview_default
+    route: overview
+    viewport: desktop
+    state: default
+    contract_screenshot: visual/overview-desktop.png
+    file: D:/r_project/shinyAppKit/release/visual/overview-desktop.png
+    relative_path: release/visual/overview-desktop.png
+    width: 1440
+    height: 900
+    action: existing
+    source: captured_or_existing_screenshot
+    exists: yes
+    size: 21878
+    sha256: 02f30d8b3f3d9f300e1251b2c7d764da8fe43c9825a2536f9686974a111bf2dd
+  - id: command_palette_search
+    route: overview
+    viewport: tablet
+    state: command_search
+    contract_screenshot: visual/command-palette-tablet.png
+    file: D:/r_project/shinyAppKit/release/visual/command-palette-tablet.png
+    relative_path: release/visual/command-palette-tablet.png
+    width: 1024
+    height: 768
+    action: existing
+    source: captured_or_existing_screenshot
+    exists: yes
+    size: 20221
+    sha256: 447a79c4178fb9d9fe0bc89da31ece5dccd0dbdd094e1bf166a19eab36fa2e25
+  - id: operations_health_mobile
+    route: operations
+    viewport: mobile
+    state: health_snapshot
+    contract_screenshot: visual/operations-mobile.png
+    file: D:/r_project/shinyAppKit/release/visual/operations-mobile.png
+    relative_path: release/visual/operations-mobile.png
+    width: 390
+    height: 844
+    action: existing
+    source: captured_or_existing_screenshot
+    exists: yes
+    size: 14705
+    sha256: 10a8c00675e179d39f15006e03f80fa9355c4d427f29ae9a69918c6874ecf758
+demo_app:
+  required: yes
+  passed: yes
+  manifest: D:/r_project/shinyAppKit/inst/examples/enterprise-demo/shinyappkit-demo.yml
+  readiness: 100.0
+  quality_gates: 100.0
+license_strategy:
+  passed: yes
+  file: D:/r_project/shinyAppKit/governance/shinyappkit-license-strategy.yml
+  external_release_allowed: no
+  checks:
+  - id: file
+    label: License strategy YAML exists
+    passed: yes
+    evidence: shinyappkit-license-strategy.yml
+    remediation: Generate governance/shinyappkit-license-strategy.yml with use_license_strategy().
+  - id: parse
+    label: License strategy YAML is readable
+    passed: yes
+    evidence: shinyappkit.license_strategy.v1
+    remediation: Fix governance/shinyappkit-license-strategy.yml so it can be parsed.
+  - id: schema
+    label: License strategy schema is current
+    passed: yes
+    evidence: shinyappkit.license_strategy.v1
+    remediation: Use schema_version shinyappkit.license_strategy.v1.
+  - id: package
+    label: Package license metadata and expected R CMD check NOTE policy are captured
+    passed: yes
+    evidence: shinyAppKit / Proprietary
+    remediation: Define package.name, package.version, package.license, package.non_standard_license,
+      and package.r_cmd_check_note_expected.
+  - id: audience
+    label: Distribution audience, owner, and review cadence are explicit
+    passed: yes
+    evidence: Legal Owner / per release
+    remediation: Define audience.internal_use, audience.external_distribution, audience.commercial_distribution,
+      audience.owner, and audience.review_cadence.
+  - id: decision
+    label: Release license decision and approver role are recorded
+    passed: yes
+    evidence: approved_internal / Legal Owner
+    remediation: Define decision.status, decision.approver_role, decision.evidence,
+      and external_release_blocked_until for non-standard licenses.
+  - id: obligations
+    label: License notice, dependency review, and R CMD check NOTE obligations are
+      defined
+    passed: yes
+    evidence: license_notice, dependency_license_review, r_cmd_check_note_review,
+      external_distribution_review
+    remediation: Define license_notice, dependency_license_review, and r_cmd_check_note_review
+      obligations with labels, required flags, and evidence.
+  - id: release_controls
+    label: Release controls cover license NOTE review, dependency licenses, and legal
+      approval
+    passed: yes
+    evidence: R CMD check license NOTE reviewed, dependency inventory license review,
+      legal approval before external release
+    remediation: Define release_controls.required_checks with R CMD check NOTE, dependency,
+      and legal review; block external release for non-standard licenses.
+  - id: external_distribution_guard
+    label: Non-standard licenses cannot be externally distributed without explicit
+      approval
+    passed: yes
+    evidence: approved_internal
+    remediation: Set audience.external_distribution to false or decision.status to
+      approved_external after legal approval.
+checks:
+- id: version
+  label: Package version meets the release target
+  passed: yes
+  required: yes
+  evidence: 2.0.0 >= 2.0.0
+  remediation: Set DESCRIPTION Version to the target release version before promotion.
+- id: prod_release
+  label: Production release flag is set when required
+  passed: yes
+  required: yes
+  evidence: isProdRelease=TRUE
+  remediation: Set DESCRIPTION isProdRelease to TRUE for a production release candidate.
+- id: readiness
+  label: Enterprise readiness reaches the required threshold
+  passed: yes
+  required: yes
+  evidence: 100% state_of_the_art_ready
+  remediation: Reach at least 90 readiness points and state_of_the_art_ready.
+- id: quality_gates
+  label: Enterprise quality gates pass
+  passed: yes
+  required: yes
+  evidence: 100% across 17 gates
+  remediation: Run run_enterprise_quality_gates() and fix failing required gates.
+- id: benchmark
+  label: ShinyAppKit remains ahead of Golem and Rhino with no open gaps
+  passed: yes
+  required: yes
+  evidence: ShinyAppKit 100%, Rhino 70%, Golem 42%
+  remediation: Close benchmark gaps before making a framework superiority claim.
+- id: release_evidence
+  label: Release evidence YAML and Markdown are present in the bundle
+  passed: yes
+  required: yes
+  evidence: shinyappkit-release-evidence.yml, shinyappkit-release-evidence.md
+  remediation: Run build_release_candidate_bundle() so embedded release evidence is
+    generated.
+- id: pkgdown_site
+  label: pkgdown documentation site includes enterprise release pages
+  passed: yes
+  required: yes
+  evidence: docs/index.html, docs/reference/index.html, docs/articles/articles__enterprise_quickstart.html,
+    docs/articles/articles__enterprise_positioning.html, docs/reference/build_release_evidence.html,
+    docs/reference/run_enterprise_quality_gates.html, docs/reference/build_enterprise_demo_app.html
+  remediation: Build pkgdown and include enterprise quickstart, positioning, and reference
+    pages in docs/.
+- id: positioning
+  label: Release positioning and enterprise summary are documented
+  passed: yes
+  required: yes
+  evidence: governance/shinyappkit-enterprise-positioning.md, governance/shinyappkit-enterprise-zwischenfazit.md,
+    vignettes/articles/enterprise_positioning.Rmd, vignettes/articles/enterprise_quickstart.Rmd
+  remediation: Update governance positioning, enterprise summary, and positioning
+    vignette before release.
+- id: visual_artifacts
+  label: Visual review artifacts are manifest-backed and checksum-validated
+  passed: yes
+  required: yes
+  evidence: 3 visual artifacts
+  remediation: Run build_visual_review_artifacts() and validate_visual_review_artifacts().
+- id: demo_app
+  label: Packaged enterprise demo app is present and valid when required
+  passed: yes
+  required: yes
+  evidence: readiness 100%, gates 100%
+  remediation: Run build_enterprise_demo_app() and validate_enterprise_demo_app().
+- id: license_strategy
+  label: License strategy validates for the selected release channel
+  passed: yes
+  required: yes
+  evidence: approved_internal / channel=internal / external_allowed=no
+  remediation: Resolve legal approval or standardize DESCRIPTION License before external
+    release.
+- id: git_state
+  label: Git state is available and clean when required
+  passed: yes
+  required: no
+  evidence: automation/enterprise-framework / clean=no
+  remediation: Commit or intentionally exclude pending changes before the final release
+    gate.
+schema_version: shinyappkit.release_candidate.v1

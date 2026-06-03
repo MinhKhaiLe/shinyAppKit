@@ -1,0 +1,32 @@
+snippet SQL
+	#' Title
+	#'
+	#' @param ${2:args}
+	#' @param ${4:args}
+	#' @param db database, ta01copy as default
+	#'
+	#' @return data.table ${0}
+	#' @name ${1:sqlName}.sql
+	#' @export
+	${1:sqlName}.sql <- function(${2:args} = ${3:NULL}
+															, ${4:args} = ${5:NULL}
+															, db   = getOption("internalOracle.ta01database",ta01copy)
+	) {
+	  dt <-setDT(sql(
+	    file     = box::file("${1:sqlName}.sql"),
+	    db       = db,
+	    bindData = data.frame(${2:args} = ${2:args}
+	    											, ${4:args} = ${4:args}
+	    )
+	  ))
+	  dt
+	}
+
+	attr(${1:sqlName}.sql,"defaultDB")<-"ta01copy"
+	attr(${1:sqlName}.sql,"testDB")<-"ta01copy"
+	attr(${1:sqlName}.sql,"zeroTest")<-"${1:sqlName}.sql()"
+
+snippet BOX
+	box::use(
+		${1:pkgOrPath}
+	)

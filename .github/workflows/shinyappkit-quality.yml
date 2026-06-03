@@ -1,0 +1,47 @@
+name: ShinyAppKit Framework Quality
+
+on:
+  push:
+    branches: [main, master, develop, "automation/**"]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+
+    env:
+      APP_ENV: quality
+      R_KEEP_PKG_SOURCE: yes
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install quality dependencies
+        run: |
+          Rscript -e 'install.packages(setdiff(c("bslib", "box", "desc", "roxygen2", "yaml", "testthat", "withr", "lintr"), rownames(installed.packages())))'
+
+      - name: Parse all R sources
+        run: |
+          Rscript -e 'files <- list.files("R", pattern = "\\.R$", recursive = TRUE, full.names = TRUE); invisible(lapply(files, parse)); cat("Parsed", length(files), "R files\n")'
+
+      - name: Validate framework readiness
+        run: |
+          Rscript -e 'source("R/enterprise_blueprint.R"); source("R/enterprise_readiness.R"); x <- validate_enterprise_readiness(".", quiet = TRUE); print(x); stopifnot(x$score >= 80)'
+
+      - name: Lint framework sources
+        run: |
+          Rscript -e 'lintr::lint_package(error = TRUE)'
+
+      - name: Generate documentation
+        run: |
+          Rscript -e 'roxygen2::roxygenise(load = "source")'
+
+      - name: Run package tests when private dependencies are available
+        run: |
+          Rscript -e 'if (requireNamespace("shiny4internal", quietly = TRUE)) testthat::test_local() else message("Skipping test_local(): private dependency shiny4internal is not installed in this runner.")'
+

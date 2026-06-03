@@ -1,0 +1,187 @@
+---
+title: "Level 1 — Foundations"
+output: html_document
+---
+
+```{=html}
+	<section class="level-hero">
+  <div class="lp-card">
+      <div class="lp-card__body">
+  <div class="level-hero-left">
+    <div class="level-kicker">
+      <span class="badge text-bg-success">Level 1</span>
+      <span class="ms-2">Foundations</span>
+    </div>
+        <h1 class="level-title">Start correctly. Avoid structural debt.</h1>
+    
+        <p class="level-subtitle">
+        Build a project structure that stays understandable as the app grows.
+          You’ll know what goes where — and why.
+        </p>
+    
+        <div class="level-cta d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-primary btn-lg" href="#start">Start with the first guide</a>
+          <a class="btn btn-outline-secondary btn-lg" href="ariticles__index.html">Back to overview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">What you will have after this level</h2>
+  <p class="lp-section__hint">Concrete outcomes. This is what “done” means.</p>
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li>a clean project structure for long-lived Shiny apps</li>
+          <li>a predictable place for UI, server, logic, and configuration</li>
+          <li>fewer “mystery fixes” and fewer accidental breaking changes</li>
+        </ul>
+      </div>
+</section>
+```
+
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">Who this level is for</h2>
+  <p class="lp-section__hint">
+    If this is your situation, continue. Otherwise, skim and move on.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li>You start a new Shiny app.</li>
+          <li>You inherit a codebase that has no clear structure.</li>
+          <li>You want to avoid architecture that becomes expensive later.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="start" style="margin-top:156px;">
+  <h2 class="lp-section__title">Start here</h2>
+  <p class="lp-section__hint">One correct entry point. Do this first.</p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+
+        <h3 class="h5 mb-1">Getting Started with Shiny Projects</h3>
+        <p class="text-muted mb-3">
+          The minimal setup that prevents the most common structural mistakes.
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a class="btn btn-primary btn-sm" href="articles__setup_short.html">
+            Start (Short)
+          </a>
+
+          <span class="text-muted ms-1">Languages:</span>
+          <a class="btn btn-outline-secondary btn-sm"
+             href="articles__streamlined_shiny_setup_de.html">DE</a>
+          <a class="btn btn-outline-secondary btn-sm"
+             href="articles__streamlined_shiny_setup_en.html">EN</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section">
+  <h2 class="lp-section__title">Keep your package metadata correct</h2>
+  <p class="lp-section__hint">
+    Prevent drift. Make correctness the default.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <h3 class="h5 mb-1">Managing DESCRIPTION and README</h3>
+        <p class="text-muted mb-3">
+          Stop maintaining metadata manually. Prevent drift as the code evolves.
+        </p>
+        <a class="btn btn-primary btn-sm"
+           href="articles__description_readme_management.html">
+          Open guide
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+```{=html}
+<section class="lp-section">
+  <h2 class="lp-section__title">
+    Common mistakes this level prevents
+  </h2>
+  <p class="lp-section__hint">
+    This is what you’re buying by doing the basics properly.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li><strong>Everything in one app.R</strong> → risky changes</li>
+          <li><strong>Hidden dependencies</strong> → unsafe refactoring</li>
+          <li><strong>Ad-hoc structure</strong> → growing entropy</li>
+          <li><strong>Documentation drift</strong> → expensive onboarding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+```{=html}
+<section class="lp-section">
+  <h2 class="lp-section__title">Next step</h2>
+  <p class="lp-section__hint">
+    Move forward once the entry guide is done.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+          <div>
+            <div class="doc-nav-label">Previous</div>
+            <a class="btn btn-outline-secondary"
+               href="articles__index.html">← Overview</a>
+          </div>
+
+          <div class="text-end ms-auto">
+            <div class="doc-nav-label">Next</div>
+            <a class="btn btn-primary"
+               href="articles__level_02_modular_thinking.html">
+              Continue → Level 2
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```

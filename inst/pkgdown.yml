@@ -1,0 +1,31 @@
+pandoc: '3.4'
+pkgdown: 2.2.0
+pkgdown_sha: ~
+articles:
+  01-shinyAppKit-module-architecture: 01-shinyAppKit-module-architecture.html
+  02-do-and-dont-by-file: 02-do-and-dont-by-file.html
+  03-workflow-how-to-build-a-module: 03-workflow-how-to-build-a-module.html
+  04-testing-strategy: 04-testing-strategy.html
+  05-scaffolding-and-templates: 05-scaffolding-and-templates.html
+  cheat_sheet: cheat_sheet.html
+  demo_add_module_flexible_final: demo_add_module_flexible_final.html
+  demo_extract_sql_references: demo_extract_sql_references.html
+  demo_git_push_incremented_version: demo_git_push_incremented_version.html
+  description_readme_management: description_readme_management.html
+  docker_shiny_app_deployment_guide: docker_shiny_app_deployment_guide.html
+  index: index.html
+  level_01_foundations: level_01_foundations.html
+  level_02_modular_thinking: level_02_modular_thinking.html
+  level_03_architecture_automation: level_03_architecture_automation.html
+  level_04_deployment_production: level_04_deployment_production.html
+  setup_short: setup_short.html
+  streamlined_shiny_setup_de: streamlined_shiny_setup_de.html
+  streamlined_shiny_setup_en: streamlined_shiny_setup_en.html
+  update_script_interactive_demo: update_script_interactive_demo.html
+  workshop_box_de: workshop_box_de.html
+  workshop_box_en: workshop_box_en.html
+  workshop_box_short: workshop_box_short.html
+last_built: 2026-02-17T14:28Z
+urls:
+  reference: https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit/reference
+  article: https://intranet.example.invalid/leitstand/pi/rdocs/shinyAppKit/articles

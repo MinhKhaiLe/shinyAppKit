@@ -1,0 +1,172 @@
+---
+output: github_document
+---
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+# {{title}}
+
+{{description}}
+
+<!-- Badges: replace links if required -->
+
+```{=html}
+<div class="badge-row"><a href="{{repo_url}}"><img src="man/figures/icon_gitea.svg" alt="Repository"></a><a href="{{confluence_url}}"><img src="man/figures/icon_confluence.svg" alt="Documentation"></a><a href="{{jira_url}}"><img src="man/figures/icon_jira.svg" alt="Issue Tracker"></a><a href="{{framework_docs}}"><img class="framework" src="reference/figures/shinyAppKit_badges_transparent.png" alt="shinyAppKit"></a></div>
+```
+
+---
+
+# About
+
+{{title}} is an internal **Shiny application** built with the **shinyAppKit framework**.
+
+The application provides interactive tools for **exploration, analysis, and visualization of data**.
+
+Typical use cases include:
+
+* exploring datasets interactively
+* analyzing trends or patterns
+* supporting operational or analytical workflows
+* presenting results through interactive dashboards
+
+---
+
+# Screenshots
+
+> Replace the example images with screenshots of the real application.
+
+![Application overview](man/figures/screenshot_overview.png)
+
+![Detailed view](man/figures/screenshot_detail.png)
+
+---
+
+# Key Features
+
+* **Interactive user interface** built with Shiny
+* **Dynamic data exploration and visualization**
+* **Modular architecture** using the shinyAppKit framework
+* **Consistent UI components** aligned with internal design guidelines
+
+---
+
+# Architecture
+
+| Layer          | Technology                         |
+| -------------- | ---------------------------------- |
+| Framework      | `shinyAppKit`                      |
+| Frontend       | Shiny + Plotly + Bootstrap         |
+| Backend        | SQL / APIs / internal data sources |
+| Authentication | internal user authentication       |
+| Build          | `shinyAppKit::build()`             |
+
+---
+
+# Usage
+
+## Clone repository
+
+```{r, eval = FALSE}
+system("git clone git@git.example.invalid:pi_apps/{{package_name}}.git")
+```
+
+## Run the application locally
+
+```{r, eval = FALSE}
+shiny::runApp()
+```
+
+---
+
+# Development
+
+This section is relevant for developers and contributors.
+
+## Branching model
+
+| Branch    | Purpose                 |
+| --------- | ----------------------- |
+| `develop` | main development branch |
+| `master`  | production branch       |
+
+Feature branches follow the naming convention:
+
+```text
+feat/<feature-name>
+```
+
+Typical workflow:
+
+1. Create a feature branch
+2. Implement the feature
+3. Open a pull request to `develop`
+4. After review, merge the change
+
+---
+
+## Prerequisites
+
+Development requires:
+
+* R ≥ 4.2
+* Git
+* VPN connection to the internal network
+* database or API access rights if required
+
+---
+
+## Coding Guidelines
+
+Follow the development conventions defined by **shinyAppKit**:
+
+* Use a modular Shiny architecture
+* Document functions with `{roxygen2}`
+* Keep modules small and reusable
+* Always include examples using
+
+```{r, eval = FALSE}
+if (interactive()) { ... }
+```
+
+---
+
+## Build
+
+Use the framework build pipeline:
+
+```{r, eval = FALSE}
+shinyAppKit::build()
+```
+
+The build process:
+
+* generates documentation using `roxygen2`
+* builds the pkgdown site
+* deploys documentation to the intranet
+
+---
+
+# Support & Improvement
+
+Suggestions, bug reports, or feature requests are welcome.
+
+Please include:
+
+* reproduction steps
+* expected vs. actual behavior
+* screenshots if applicable
+
+Contact:
+
+**{{team_name}}**
+
+📧 {{email}}
+
+---
+
+<sub>© Proprietary — Internal use only</sub>

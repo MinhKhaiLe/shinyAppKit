@@ -1,0 +1,134 @@
+---
+title: "The Journey to a Perfect Shiny App Deployment with Docker"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The Journey to a Perfect Shiny App Deployment with Docker}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+<!-- Add a representative image -->
+<img class="lazy" src="shinyAppKit_badges.png" alt="ShinyAppKit Badges" align="right" width="150" height="150"/>
+
+
+## The Beginning: A Shiny App Ready for the World
+
+You've built your Shiny app, and it's a masterpiece. It solves a critical problem, is beautifully designed, and runs perfectly on your local machine. But now comes the challenge: how do you package this app, deploy it seamlessly across environments, and make it accessible to your team or even your organization?
+
+You need to ensure that your app runs consistently in development, testing, and production environments. That’s where **Docker** comes in. And luckily, with **shinyAppKit**, setting up Docker for your Shiny app is simple.
+
+
+
+## The Cast: Key Players in the Docker Setup
+
+Imagine deploying your app is like setting off on an adventure. To succeed, you'll need a team of essential tools and files to get you there. Each of these plays a crucial role in ensuring that your app is deployed and runs smoothly. Let’s meet the key players:
+
+- **Dockerfile**: Think of this as your app’s blueprint. It tells Docker how to build your Shiny app as a containerized image.
+- **Jenkinsfile**: This file configures your **CI/CD (Continuous Integration/Continuous Deployment)** pipeline, automating the process of building, testing, and deploying your app.
+- **shiny-server.conf**: This file configures how the **Shiny Server** will serve your app, ensuring it’s available to users.
+- **quality.yml**: Used for testing and development, this file ensures your app runs smoothly in these environments.
+- **productive.yml**: This file prepares your app for its final destination: production.
+
+Each of these files serves a specific purpose, and together they form a powerful setup that automates your deployment and testing pipeline. And guess what? You don’t have to manually create any of them. That’s where **shinyAppKit** comes to the rescue.
+
+
+
+## Setting the Stage: Creating These Files Step-by-Step
+
+Before we dive into how you can generate all of these files in one go, let's walk through the functions that will help you create each one individually. If you prefer to take control and create these files step-by-step, **shinyAppKit** provides several convenient functions:
+
+### 1. **Dockerfile: Building the Blueprint**
+
+The **Dockerfile** is the heart of your app’s container. It defines how to build your app’s Docker image. To generate this file, use the `set_dockerfile()` function:
+
+```{r  include=T,eval = FALSE}
+# Generate Dockerfile
+set_dockerfile(path = "path/to/MyShinyApp", data_rights = 755)
+```
+
+This creates a Dockerfile in your project directory, ensuring your app is ready to be containerized with the right file permissions.
+
+
+
+### 2. **Jenkinsfile: Automating the Deployment Pipeline**
+
+Next, you’ll need the **Jenkinsfile**, which sets up your CI/CD pipeline, allowing your app to be automatically built and deployed with every code update.
+
+```{r  include=T,eval = FALSE}
+# Generate Jenkinsfile
+build_jenkinsfile(path = "path/to/MyShinyApp")
+```
+
+This Jenkinsfile ensures a streamlined process for building and deploying your app across environments.
+
+
+
+### 3. **shiny-server.conf: Configuring the Server**
+
+The **shiny-server.conf** file defines how the Shiny Server will run your app. It configures the port and other settings needed to serve your app to users.
+
+```{r  include=T,eval = FALSE}
+# Generate shiny-server.conf
+set_shiny_conf(path = "path/to/MyShinyApp", app_port = 3838)
+```
+
+This ensures your app is served on the correct port with the appropriate configuration.
+
+
+
+### 4. **quality.yml: Preparing for Development and Testing**
+
+For development and testing, the **quality.yml** file configures your app to run in non-production environments. This file contains settings that ensure smooth testing and quality assurance.
+
+```{r  include=T,eval = FALSE}
+# Generate quality.yml
+build_quality_yml(path = "path/to/MyShinyApp")
+```
+
+With this file, your app can be easily deployed and tested in development environments before going live.
+
+
+
+### 5. **productive.yml: Ready for Production**
+
+Finally, the **productive.yml** file prepares your app for its journey into production. It includes all the settings and configurations necessary to deploy your app to a production environment.
+
+```{r  include=T,eval = FALSE}
+# Generate productive.yml
+build_productive_yml(path = "path/to/MyShinyApp")
+```
+
+This file ensures your app is fully production-ready, with the necessary configurations for a smooth deployment.
+
+
+
+## The Shortcut: One Command to Rule Them All
+
+Now, while you can create each of these files individually, what if you just want to get your app deployment-ready in one simple step? That’s where the real magic of **shinyAppKit** comes in with the **`init_docker_setup()`** function. 
+
+With just one command, you can generate **all** the files we've just walked through. Here’s how:
+
+```{r  include=T,eval = FALSE}
+# Initialize Docker setup for the Shiny project
+init_docker_setup(path = "path/to/MyShinyApp", data_rights = 755, app_port = 3838)
+```
+
+This function:
+
+- Creates the **Dockerfile**.
+- Generates the **Jenkinsfile** for your CI/CD pipeline.
+- Configures the **shiny-server.conf**.
+- Sets up **quality.yml** for development/testing.
+- Prepares **productive.yml** for production.
+
+In just one step, your Shiny app is ready to be deployed across environments with Docker!
+
+
+
+## Wrapping Up: Your Shiny App, Ready for Action
+
+In this journey, we've gone from setting up individual files like the **Dockerfile**, **Jenkinsfile**, and **shiny-server.conf**, to automating the entire process with one simple command using `init_docker_setup()`.
+
+By leveraging **shinyAppKit**, you ensure that your Shiny app is not only beautifully developed but also professionally deployed. Whether you're in development, testing, or ready to go live, you have a robust, repeatable setup to ensure your app runs smoothly in any environment.
+
+Now, go ahead and deploy your Shiny app with confidence—Docker and **shinyAppKit** have got your back!

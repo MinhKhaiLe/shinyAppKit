@@ -1,0 +1,256 @@
+---
+title: "Level 3 — Architecture & Automation"
+output: html_document
+---
+
+```{=html}
+<section class="level-hero">
+  <div class="lp-card">
+    <div class="lp-card__body">
+      <div class="level-hero-left">
+        <div class="level-kicker">
+          <span class="badge text-bg-info">Level 3</span>
+          <span class="ms-2">Architecture &amp; Automation</span>
+        </div>
+    
+        <h1 class="level-title">Automate consistency. Reduce manual risk.</h1>
+    
+        <p class="level-subtitle">
+          Outcome: Professional workflows that keep large Shiny systems coherent.
+          You’ll standardize repetitive work and remove “human error” from critical steps.
+        </p>
+    
+        <div class="level-cta d-flex flex-wrap gap-2 mt-2">
+          <a class="btn btn-primary btn-lg" href="#start">Start here</a>
+          <a class="btn btn-outline-secondary btn-lg" href="articles__index.html">Back to overview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">What you will have after this level</h2>
+  <p class="lp-section__hint">Concrete outcomes. This is what “done” means.</p>
+
+  <div class="lp-card__body">
+    <ul class="mb-0">
+      <li>automation for recurring structural tasks (imports, module wiring, scripts)</li>
+      <li>fewer one-off fixes and fewer “tribal knowledge” steps</li>
+      <li>enforceable conventions across teams and repositories</li>
+      <li>tooling that turns architecture into repeatable operations</li>
+    </ul>
+  </div>
+</section>
+```
+
+```{=html}
+<section class="lp-section" style="margin-top:18px;">
+  <h2 class="lp-section__title">Who this level is for</h2>
+  <p class="lp-section__hint">
+    If this is your situation, follow the sequence. Otherwise, skim and move on.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li>Your codebase has multiple apps, scripts, or teams working in parallel.</li>
+          <li>Manual steps cause drift (imports, structure, versioning, documentation).</li>
+          <li>You want predictable outcomes, not “best effort”.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+
+```{=html}
+<section class="lp-section" id="start" style="margin-top:156px;">
+  <h2 class="lp-section__title">Start with the mental model</h2>
+  <p class="lp-section__hint">
+    Automation follows one rule: if a step must be correct every time, it must be automatable.
+    Humans are for decisions. Tools are for consistency.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <h3 class="h5 mb-2">Principles</h3>
+        <ul class="mb-0">
+          <li><strong>Make the correct path the easy path.</strong> Tools should enforce structure by default.</li>
+          <li><strong>Prefer idempotent operations.</strong> Running a tool twice should not break anything.</li>
+          <li><strong>Version what matters.</strong> Releases are artifacts, not feelings.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+```{=html}
+<section class="lp-section" id="demos">
+  <h2 class="lp-section__title">Tooling demos (apply-first)</h2>
+  <p class="lp-section__hint">
+    Use these demos as reference implementations. They show how the framework turns architecture into actions.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+
+        <div class="list-group">
+
+          <div class="list-group-item">
+            <h3 class="h5 mb-1">Add Modules to Multiple Scripts</h3>
+            <p class="text-muted mb-3">
+              Automate consistent module imports across large codebases. Use this when multiple entry points
+              must stay aligned.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge text-bg-light">Imports</span>
+              <span class="badge text-bg-light">Consistency</span>
+              <span class="badge text-bg-light">Scale</span>
+            </div>
+
+            <a class="btn btn-primary btn-sm" href="articles__demo_add_module_flexible_final.html">Open demo</a>
+          </div>
+
+          <div class="list-group-item">
+            <h3 class="h5 mb-1">Extract SQL Table References</h3>
+            <p class="text-muted mb-3">
+              Automatically audit and document database usage across SQL scripts.
+              Use this when you need traceability and impact analysis.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge text-bg-light">Audit</span>
+              <span class="badge text-bg-light">Traceability</span>
+              <span class="badge text-bg-light">Impact</span>
+            </div>
+
+            <a class="btn btn-primary btn-sm" href="articles__demo_extract_sql_references.html">Open demo</a>
+          </div>
+
+          <div class="list-group-item">
+            <h3 class="h5 mb-1">Git Push with Versioning</h3>
+            <p class="text-muted mb-3">
+              Enforce clean versioning and reproducible releases.
+              Use this when “what’s running in prod?” must be answerable.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge text-bg-light">Release</span>
+              <span class="badge text-bg-light">Reproducibility</span>
+              <span class="badge text-bg-light">Governance</span>
+            </div>
+
+            <a class="btn btn-primary btn-sm" href="articles__demo_git_push_incremented_version.html">Open demo</a>
+          </div>
+          
+          <div class="list-group-item">
+            <h3 class="h5 mb-1">Build (Sandbox + Offline pkgdown + Deploy)</h3>
+            <p class="text-muted mb-3">
+              Build roxygen docs and a pkgdown site in a sandbox, enforce offline mode,
+              and deploy the result to the intranet. Use this when builds must be reproducible
+              and the repository must never be mutated.
+            </p>
+          
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge text-bg-light">Build</span>
+              <span class="badge text-bg-light">Offline</span>
+              <span class="badge text-bg-light">Sandbox</span>
+              <span class="badge text-bg-light">Deploy</span>
+            </div>
+          
+          <a class="btn btn-primary btn-sm" href="articles__demo_build.html">Open demo</a>
+        </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+```{=html}
+<section class="lp-section" id="decision-guide">
+  <h2 class="lp-section__title">When to use which tool</h2>
+  <p class="lp-section__hint">A decision guide. Pick the tool based on the failure mode you want to eliminate.</p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li><strong>Multiple scripts need the same module imports</strong> → Use <em>Add Modules to Multiple Scripts</em>.</li>
+          <li><strong>You need to understand database impact</strong> → Use <em>Extract SQL Table References</em>.</li>
+          <li><strong>You want repeatable releases</strong> → Use <em>Git Push with Versioning</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+---
+
+```{=html}
+<section class="lp-section" id="failure-modes">
+  <h2 class="lp-section__title">Common mistakes this level prevents</h2>
+  <p class="lp-section__hint">These are the failure modes the tooling is designed to remove.</p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <ul class="mb-0">
+          <li><strong>Manual sync work</strong> → teams drift, imports diverge, bugs multiply.</li>
+          <li><strong>Non-idempotent scripts</strong> → tools are scary to run; people stop using them.</li>
+          <li><strong>“Release by hope”</strong> → nobody can reconstruct what changed.</li>
+          <li><strong>Automation without boundaries</strong> → tools mutate too much; trust collapses.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+```
+---
+
+```{=html}
+<section class="lp-section" id="next">
+  <h2 class="lp-section__title">Next step</h2>
+  <p class="lp-section__hint">
+    If you ship and operate Shiny apps, continue with Level 4 — Deployment &amp; Production.
+  </p>
+
+  <div class="lp-section__body">
+    <div class="lp-card">
+      <div class="lp-card__body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+          <div>
+            <div class="doc-nav-label">Previous</div>
+            <a class="btn btn-outline-secondary" href="articles__level_02_modular_thinking.html">← Level 2</a>
+          </div>
+
+          <div class="text-end ms-auto">
+            <div class="doc-nav-label">Next</div>
+            <a class="btn btn-primary" href="articles__level_04_deployment_production.html">Continue → Level 4</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+

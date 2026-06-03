@@ -1,0 +1,35 @@
+default:
+  app:
+    name: "ShinyAppKit Enterprise Demo"
+    env: "default"
+    log_level: "INFO"
+  features:
+    beta: false
+    diagnostics_panel: false
+  security:
+    secrets_provider: "environment"
+    require_authenticated_user: true
+
+quality:
+  app:
+    name: "ShinyAppKit Enterprise Demo"
+    env: "quality"
+    log_level: "DEBUG"
+  features:
+    beta: true
+    diagnostics_panel: true
+  security:
+    secrets_provider: "environment"
+    require_authenticated_user: true
+
+production:
+  app:
+    name: "ShinyAppKit Enterprise Demo"
+    env: "production"
+    log_level: "WARN"
+  features:
+    beta: false
+    diagnostics_panel: false
+  security:
+    secrets_provider: "environment"
+    require_authenticated_user: true

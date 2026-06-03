@@ -1,0 +1,49 @@
+schema_version: shinyappkit.deployment.v1
+metadata:
+  app_name: shinyAppKit
+  version: 2.0.0
+  generated_at: '2026-06-03T09:22:57.467Z'
+  source: shinyAppKit
+image:
+  name: registry.example.com/shinyappkit
+  tag: 2.0.0
+  pull_policy: if_not_present
+runtime:
+  app_env_variable: APP_ENV
+  port: 3838
+  healthcheck:
+    path: /
+    expected_status: 200.0
+    timeout_seconds: 10.0
+  audit_log_env: SHINYAPPKIT_AUDIT_LOG
+environments:
+- name: quality
+  app_env: quality
+  url_path: /apps/shinyAppKit
+  image: registry.example.com/shinyappkit:2.0.0
+  replicas: 1
+  promotion_gate: quality gates passed
+- name: production
+  app_env: production
+  url_path: /apps/shinyAppKit
+  image: registry.example.com/shinyappkit:2.0.0
+  replicas: 2
+  promotion_gate: quality evidence approved
+secrets:
+  provider: environment
+  required:
+  - SHINYAPPS_TOKEN
+  - SHINYAPPKIT_AUDIT_LOG
+  policy: names_only_no_values
+quality_evidence:
+  readiness: validate_enterprise_readiness('.')
+  gates: run_enterprise_quality_gates('.')
+  operations: shinyappkit_ops_snapshot('.')
+  release: build_release_evidence('.')
+rollback:
+  strategy: redeploy_previous_image
+  required_artifacts:
+  - previous image tag
+  - release evidence
+  - deployment manifest
+  decision_owner: app owner

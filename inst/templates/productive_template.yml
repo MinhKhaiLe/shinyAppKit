@@ -1,0 +1,29 @@
+version: "3.7"
+
+services:
+  webapp:
+    image: "${IMAGE}:${VERSION}"
+    hostname: "{{.Service.Name}}.{{.Node.Hostname}}"
+    networks:
+      - webapps
+    environment:
+      - INTERNAL_ENV=prod
+    volumes:
+      - "/common/run/unix/zusers/zshiny:/home/zshiny"
+      - "/common/project/r_projects/shiny_logs/prod:/var/log/shiny-server"
+    deploy:
+      restart_policy:
+        condition: any
+      placement:
+        constraints: [node.role == worker]
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.{{APP_NAME_LOWER_CASE}}.rule=PathPrefix(`/apps/{{APP_NAME}}`)"
+        - "traefik.http.routers.{{APP_NAME_LOWER_CASE}}.entrypoints=web"
+        - "traefik.http.services.{{APP_NAME_LOWER_CASE}}.loadbalancer.server.port=3838"
+volumes:
+  log:
+networks:
+  webapps:
+    external: true
+    name: webapps
